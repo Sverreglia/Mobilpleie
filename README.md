@@ -1,16 +1,19 @@
-#Prosjektoppgave for webutvikling, utvikler/forbededring av mobilpleie.no
+# Prosjektoppgave for webutvikling-emne. Videreutvikling og forbedring av fullstack nettsiden, mobilpleie.no
 
-Dette er både nettsiden som brukes av Mobilpleie, samt webapplikasjon som er til prosjektoppgaven i emne webutvikling.
+## Dette er både nettsiden som brukes av Mobilpleie, samt webapplikasjon som er til prosjektoppgaven i emne webutvikling.
 
-Hovedinnhold:
+### Prosjektstruktur
 
-- Backend
-- Frontend
+- Frontend: React og TypeScript
+- Backend: Kotlin og Spring Boot
 
-- Oppgaver:
+### Oppgaver:
+
 - Bruke spring boot rammeverk til å lage API endepunkter som skal returnere JSON til bruker, samt ta imot bestillinger og lagre i database
 - Admin-panel som skal vise alle ordrer, inneholde filtrerings-funksjon, samt kunne opprette et utkast av faktura som deretter kommuniserer med Fiken API-faktura endepunkt
 - Migrering fra ren HTML, JavaScript og CSS til React rammeverk v.b.a TypeScript
-- Fullstendig refaktorering 
+- Fullstendig refaktorering
+
+### Nettside
 
 Lenke: [mobilpleie.no](https://mobilpleie.no)
