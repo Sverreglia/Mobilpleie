@@ -1,0 +1,167 @@
+/* Kun header-styling. Felles variabler ligger i variables.css. */
+
+
+.site-header {
+  position: relative;
+  z-index: 100;
+  width: 100%;
+  height: 120px;
+  background: var(--header-backgroundColor);
+  color: #fff;
+}
+
+.social-icons {
+  width: 20px;
+}
+
+.header-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 1600px;
+  height: 100%;
+  padding: 0 5%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.header-logo { justify-self: start; display: block; }
+.header-logo img { display: block; width: 135px; max-width: 100%; height: auto; }
+.header-navigation { justify-self: center; }
+.header-navigation ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(15px, 2.5vw, 38px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.header-navigation a {
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 1.6rem;
+  letter-spacing: 2px;
+  transition: color 0.2s ease;
+}
+.header-navigation a:hover { color: var(--navigation-hover); }
+.header-navigation .orderButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 62px;
+  padding: 0 30px;
+  border-radius: 6px;
+  background: var(--color);
+  color: #fff;
+  box-sizing: border-box;
+}
+.header-navigation .orderButton:hover { background: #1ba9c1; color: #fff; }
+.header-socials {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: 14px;
+}
+.header-socials a, .sidebar-socials a { color: #fff; text-decoration: none; font-size: 1.3rem; }
+.header-socials a:hover, .sidebar-socials a:hover { color: var(--color); }
+
+/* Beholder den originale tre-streker-til-X-animasjonen. */
+.hamburger-menu {
+  --x-width: calc(var(--hamburger-height) * 1.41421356237);
+  display: none;
+  flex-direction: column;
+  gap: var(--hamburger-gap);
+  width: max-content;
+  cursor: pointer;
+  z-index: 310;
+}
+.hamburger-menu::before, .hamburger-menu::after, .hamburger-menu input {
+  content: '';
+  display: block;
+  width: var(--bar-width);
+  height: var(--bar-height);
+  background: var(--color);
+  border-radius: 9999px;
+  transform-origin: left center;
+  transition: opacity var(--animation-timing), width var(--animation-timing),
+    rotate var(--animation-timing), translate var(--animation-timing);
+}
+.hamburger-menu input { appearance: none; padding: 0; margin: 0; cursor: pointer; }
+.hamburger-menu input:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.hamburger-menu:has(input:checked)::before {
+  rotate: 45deg;
+  width: var(--x-width);
+  translate: 0 calc(var(--bar-height) / -2);
+}
+.hamburger-menu:has(input:checked)::after {
+  rotate: -45deg;
+  width: var(--x-width);
+  translate: 0 calc(var(--bar-height) / 2);
+}
+.hamburger-menu input:checked { opacity: 0; width: 0; }
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 300;
+  width: min(300px, 85vw);
+  height: 100dvh;
+  padding: 110px 25px 30px;
+  box-sizing: border-box;
+  background: var(--alternativeBackgroundColorDarkBlueNOTGRADIENT);
+  box-shadow: -3px 0 20px rgba(40, 194, 221, 0.25);
+  transform: translateX(110%);
+  transition: transform 0.3s ease-in-out;
+  visibility: hidden;
+  overflow-y: auto;
+}
+.sidebar ul { list-style: none; padding: 0; margin: 0; }
+.sidebar li { margin-bottom: 16px; }
+.sidebar nav a { display: block; color: #fff; text-decoration: none; font-size: 1.7rem; line-height: 1.5; }
+.sidebar nav a:hover { color: var(--color); }
+.sidebar nav .orderButtonSidebar {
+  display: inline-block;
+  padding: 12px 16px;
+  background: var(--color);
+  border-radius: 6px;
+  color: #fff;
+}
+.sidebar-socials { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
+.sidenav_overlay { display: none; }
+
+@media (max-width: 1250px) {
+  .header-navigation ul { gap: 16px; }
+  .header-navigation a { font-size: 1.4rem; letter-spacing: 1px; }
+  .header-navigation .orderButton { padding: 0 18px; }
+  .header-socials { gap: 8px; }
+  .header-socials a { font-size: 1.1rem; }
+}
+
+@media (max-width: 1100px) {
+  .site-header { height: 95px; }
+  .header-container { grid-template-columns: 1fr auto; padding: 0 25px; }
+  .header-logo img { width: 110px; }
+  .header-navigation, .header-socials { display: none; }
+  .hamburger-menu { display: flex; justify-self: end; }
+  .site-header:has(.hamburger-menu input:checked) .sidebar {
+    visibility: visible;
+    transform: translateX(0);
+  }
+  .site-header:has(.hamburger-menu input:checked) .sidenav_overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0, 0, 0, 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hamburger-menu::before, .hamburger-menu::after, .hamburger-menu input, .sidebar {
+    transition: none;
+  }
+}
