@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 
+import Order from './pages/Order';
+
 import Home from './pages/Home';
 
 import './styles/variables.css'
@@ -23,8 +25,8 @@ function App() {
             <Route path="/priser" element={<Home />}/>
 
 
-            <Route path="/bestill" element={<Home />}/>
-
+            <Route path="/bestill" element={<Order />}/>
+              
 
             <Route path="/om-oss" element={<Home />}/>
 
