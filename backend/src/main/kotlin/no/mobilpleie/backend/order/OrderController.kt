@@ -1,0 +1,23 @@
+
+@RestController
+@RequestMapping("/api")
+
+//Når et objekt av OrderController opprettes, vil Spring automatisk injisere et objekt av type OrderService
+//Normalt sett må dette gjøres manuelt i vanlig OOP, men i spring skjer det automatisk 
+class OrderController(
+    private val orderService: OrderService
+) {
+    //RequestBody er annotasjon som ber spring hente data fra https forespørselen sin payload
+    //Denne dataen blir automatisk satt inn i konstruktøren til et objekt av typen CreateOrderRequest
+    //Derfor må body sine verdier samsvare med egenskapene til CreateOrderReqeust 
+    @PostMapping("/order")
+    fun recieve(
+        
+        @RequestBody request: CreateOrderRequest
+    ): String {
+        
+        orderService.createOrder(request)
+
+        return "Bestilling motatt!"
+    }
+}

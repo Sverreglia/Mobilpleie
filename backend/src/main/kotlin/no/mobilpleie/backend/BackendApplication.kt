@@ -15,6 +15,21 @@ data class Bestilling (
 	val tjenesteId: Int,  
 ) 
 
+
+data class Order (
+	
+
+	
+) {
+
+
+
+
+
+
+}
+
+
 @RestController
 @RequestMapping("/api")
 class OrderHandler(
@@ -22,7 +37,9 @@ class OrderHandler(
 ) {
 	@PostMapping("/bestilling")
 	fun motta(@RequestBody bestilling: Bestilling): String {
-		return "HEi"	
+			
+
+
 	}
 
 }
