@@ -1,7 +1,13 @@
+package no.mobilpleie.backend.detailingService
 
-interface ServiceRepository :  JpaRepository<Customer, Long> (
+import no.mobilpleie.backend.customer.Customer
+import org.springframework.data.jpa.repository.JpaRepository
+import org.springframework.data.jpa.repository.Query
+import org.springframework.data.repository.query.Param
+import org.springframework.stereotype.Repository
 
-) {
+
+interface ServiceRepository :  JpaRepository<Customer, Long> {
 
     @Query(
         //Henter alle rader som samsvaerer med bilstørrelse -og tjeneste id
@@ -12,7 +18,7 @@ interface ServiceRepository :  JpaRepository<Customer, Long> (
             INNER JOIN services as s ON sp.service_id = s.id
             INNER JOIN vehicle_sizes as vs ON sp.vehicle_size_id = vs.id
             WHERE s.id IN (:products) AND vs.id = :carSize
-            """
+            """,
         nativeQuery = true
     )
     //Paramter av gitt type, metoden skal returnere en liste med type ServiceDetails

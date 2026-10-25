@@ -1,4 +1,16 @@
-import jakarta.validation.constraints
+package no.mobilpleie.backend.order
+
+
+import jakarta.validation.constraints.NotBlank
+import jakarta.validation.constraints.Email
+import jakarta.validation.constraints.Positive
+import jakarta.validation.constraints.NotEmpty
+import jakarta.validation.constraints.AssertTrue
+import jakarta.validation.constraints.Pattern
+import java.time.LocalDateTime
+
+
+
 
 data class CreateOrderRequest(
 
@@ -11,7 +23,7 @@ data class CreateOrderRequest(
     val address: String,
 
     @field:Pattern(
-		regexp = "[0-9]{8}"
+		regexp = "[0-9]{8}",
 		message = "Telefonnummer må være 8 tall")
     val number: String,
 
@@ -25,17 +37,19 @@ data class CreateOrderRequest(
     val carModel: String,
 
     @field:Positive(message = "Bilstørrelse må være positiv")
-    val carSize: Int,
+    val carSize: Long,
 
     @field:NotBlank(message = "Registreringsnummer må oppgis")
     val plate: String,
 
     @field:NotEmpty(message = "Du må velge minst ett produkt")
-    val products: List<Int>,
+    val products: List<Long>,
 
     @field:AssertTrue(message = "Vilkårene må godkjennes")
     val termsAcceptetd: Boolean,
 
     @field:AssertTrue(message = "Du må bekrefte informasjonen")
-    val utilitesConfirmed: Boolean
+    val utilitesConfirmed: Boolean,
+
+	val appointmentAt: LocalDateTime
 )
