@@ -12,7 +12,7 @@ interface ServiceRepository :  JpaRepository<Customer, Long> {
     @Query(
         //Henter alle rader som samsvaerer med bilstørrelse -og tjeneste id
         value = """
-            SELECT sp.id as id, sp.price as price, sp.duration as durationMinutes, s.id as serviceId, 
+            SELECT sp.id as id, sp.price as price, sp.duration_minutes as durationMinutes, s.id as serviceId, 
             s.name as ServiceName, vs.id as vehicleSizeId, vs.name as vehicleName 
             FROM service_prices as sp 
             INNER JOIN services as s ON sp.service_id = s.id
@@ -23,7 +23,7 @@ interface ServiceRepository :  JpaRepository<Customer, Long> {
     )
     //Paramter av gitt type, metoden skal returnere en liste med type ServiceDetails
     fun getServiceDetails(
-        @Param("carSize") carSize: Long, 
-        @Param("products") products: List<Long>): List<ServiceDetails>
+        @Param("carSize") carSize: Int, 
+        @Param("products") products: List<Int>): List<ServiceDetails>
         
 }

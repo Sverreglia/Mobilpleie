@@ -6,14 +6,14 @@ import org.springframework.data.jpa.repository.Query
 import org.springframework.data.jpa.repository.Modifying
 import org.springframework.data.repository.query.Param
 
-interface CustomerRepository : JpaRepository<Customer, Long>{
+interface CustomerRepository : JpaRepository<Customer, Int>{
     @Query(
-        value ="SELECT id FROM customers WHERE epost = :email",
+        value ="SELECT id FROM customers WHERE email = :email",
         nativeQuery = true     
     )
 
     //@param sier til spring at parameteren skal brukes i sql spørringen over, samtidig som parametern lagres som en string variabel kalt email 
-    fun getCustomerId(@Param("email") email: String): Long?
+    fun getCustomerId(@Param("email") email: String): Int?
 
     @Modifying
     @Query(
@@ -21,6 +21,6 @@ interface CustomerRepository : JpaRepository<Customer, Long>{
         nativeQuery = true
     )
         
-    fun insertNewCustomer(@Param("customer") customer: Customer): Long?
+    fun insertNewCustomer(@Param("customer") customer: Customer): Int?
     
 }

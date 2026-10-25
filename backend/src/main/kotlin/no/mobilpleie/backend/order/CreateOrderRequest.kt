@@ -37,19 +37,19 @@ data class CreateOrderRequest(
     val carModel: String,
 
     @field:Positive(message = "Bilstørrelse må være positiv")
-    val carSize: Long,
+    val carSize: Int,
 
     @field:NotBlank(message = "Registreringsnummer må oppgis")
     val plate: String,
 
     @field:NotEmpty(message = "Du må velge minst ett produkt")
-    val products: List<Long>,
+    val products: List<Int>,
 
     @field:AssertTrue(message = "Vilkårene må godkjennes")
-    val termsAcceptetd: Boolean,
+    val termsAcceptet: Boolean,
 
     @field:AssertTrue(message = "Du må bekrefte informasjonen")
     val utilitesConfirmed: Boolean,
 
-	val appointmentAt: LocalDateTime
+	  val appointmentAt: LocalDateTime
 )

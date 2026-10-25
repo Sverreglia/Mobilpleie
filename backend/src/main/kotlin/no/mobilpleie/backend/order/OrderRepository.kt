@@ -8,7 +8,7 @@ import org.springframework.data.repository.query.Param
 
 
 @Repository
-interface OrderRepository : JpaRepository<Order, Long> {
+interface OrderRepository : JpaRepository<Orders, Long> {
 
 //Egen spørring for læring, men mer komplisert å få returnert order id som ble opprettet
     // @Query(
@@ -49,7 +49,7 @@ interface OrderRepository : JpaRepository<Order, Long> {
         nativeQuery = true
     )
     fun insertNewServiceLines(
-        @Param("orderId") orderId: Long,
+        @Param("orderId") orderId: Int,
         @Param("products") products: List<Long>,
     ): Int
 

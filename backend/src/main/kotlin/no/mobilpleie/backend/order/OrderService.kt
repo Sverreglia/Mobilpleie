@@ -21,9 +21,8 @@ class OrderService (
     //createOrder skal returnere et Order objekt
     //STEG 1, Sjekk om kunde finnes, returner kundeId, hvis ikke opprett kunde
     @Transactional
-    fun createOrder(request: CreateOrderRequest): Order {
-        val order: Order
-        val products = request.products
+    fun createOrder(request: CreateOrderRequest): Orders {
+        val order: Orders
         var customerId = customerRepository.getCustomerId(request.email)
             
 
@@ -64,7 +63,7 @@ class OrderService (
         //STEG 3, insert ny ordre
         //STEG 4, isnert tjenester som peker til ordren
         //Oppretter et order objekt, med all riktig informasjon, klar for innsetting
-        order = Order(
+        order = Orders(
             customerId,
             request.message,
 
@@ -72,9 +71,9 @@ class OrderService (
             request.address,
 
             request.carModel,
-            request.carSize,
+            // request.carSize,
             request.plate,
-            request.termsAcceptetd,
+            request.termsAcceptet,
             request.utilitesConfirmed
         )
 
@@ -85,7 +84,7 @@ class OrderService (
         //sjekke at tjenste og størrles finnes, id som kobler sammen, prisen check
         //Kunde info check
         //INsert order i tabell
-        val orderId: Long = orderRepository.save(order).id!!
+        val orderId: Int = orderRepository.save(order).id!!
         orderRepository.insertNewServiceLines(orderId, services.map { it.serviceId })
         
 
