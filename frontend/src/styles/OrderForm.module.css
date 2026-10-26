@@ -10,3 +10,10 @@
 .order-container {
     border:1px solid grey;
 }
+
+
+
+.carModel {
+    text-transform: capitalize;
+}
+

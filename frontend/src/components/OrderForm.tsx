@@ -1,5 +1,6 @@
 
 import type { SubmitEvent } from "react";
+import { useState } from "react";
 
 import type { ChangeEvent } from "react";
 import styles from './../styles/OrderForm.module.css';
@@ -9,6 +10,7 @@ import { checkRegNummer } from "../api/get/checkRegNummer";
 
 function OrderForm() {
 
+    const [carModel, setCarModell] = useState("");
     //Submit event som kjører når bruker trykker på submit
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
 
@@ -16,7 +18,7 @@ function OrderForm() {
         event.preventDefault();
 
         const formData = new FormData(event.currentTarget);
-        
+        console.log(Object.fromEntries(formData.entries()));
         //Se bestillingAPI.ts for informasjon 
         await sendBestilling(formData);
 
@@ -26,11 +28,17 @@ function OrderForm() {
 
 
 
-    function handleRegnummerChange(event: ChangeEvent<HTMLInputElement>) {
+    async function handleRegnummerChange(event: ChangeEvent<HTMLInputElement>) {
         let regInput = event.target.value;
+        
 
         if (regInput.length == 7) {
-            checkRegNummer(regInput);
+            const data = await checkRegNummer(regInput);
+            setCarModell(`${data.merke} ${data.modell}`);
+
+            console.log(data.merke);
+            console.log(data.modell);
+
         }
         
 
@@ -38,12 +46,6 @@ function OrderForm() {
     }
 
 
-
-
-
-
-
-    
     return (
         <div>
 
@@ -66,6 +68,7 @@ function OrderForm() {
 
                             <div>
                                 <p>Utvendig vcask som gir et fresht utstende</p>
+                                <input type="text" name="products" placeholder="Tjeneste" />
                             </div>
 
                             <div>
@@ -80,7 +83,6 @@ function OrderForm() {
                                 <div>
 
                                 </div>
-                                <input type='text' placeholder='Reg nummmer' onChange={handleRegnummerChange}></input>
                             </div>
 
                         </div>
@@ -99,25 +101,59 @@ function OrderForm() {
 
 
                     {/* Kalender*/}
-                    <div className={styles["order-container"]}>
 
+                    <div className={styles["order-container"]}>
+                        <h2>Bilinformasjon</h2>
+                        <input type="text" name="carModel" placeholder="Bilmodell" className={styles.carModel} value={carModel.toLowerCase()} />
+
+                        <input type="number" name="carSize" placeholder="Bilstørrelse"  />
+                        <input type='text' name="plate" placeholder='Reg nummmer' onChange={handleRegnummerChange}></input>
+
+                    </div>
+
+                    <div className={styles["order-container"]}>
+                        <h2>Når passer det?</h2>
+                        <input type="datetime-local" name="appointmentAt" />
+                        
+                    </div>
 
                     <div className={styles["order-container"]}>
                         <h2>Informasjon</h2>
                         <div>
-                            <input type="text" placeholder='Ola Normann'></input>
-                            <input type="text" placeholder='Eksempelveien 123'></input>
-                            <input type="text" placeholder='123 45 678'></input>
-                            <input type="text" placeholder='ola@normann'></input>
+
+                            
+
+                            {/* Bekreftelser */}
+                            
+
+                            {/* Tidspunkt */}
+                            
+
+                            {/* Melding */}
+                            <input type="text" name="message" placeholder="Melding" />
+
+                            {/* Kunde */}
+                            <input type="text" name="name" placeholder="Ola Nordmann" />
+                            <input type="text" name="address" placeholder="Eksempelveien 123" />
+                            <input type="tel" name="number" placeholder="12345678" />
+                            <input type="email" name="email" placeholder="ola@example.com" />
 
                         </div>
                     </div>
 
-
-
+                    <div className={styles["order-container"]}>
+                        <h2>Bekreft booking</h2>
+                        
+                        <input type="checkbox" name="termsAccepted"></input>
+                        <input type="checkbox" name="utilitesConfirmed"></input>
+                        <input type="submit" value="Send bestilling"></input>
                     </div>
+
+
+
                     
-                    <input type="submit" value="Send bestilling"></input>
+                    
+                    
                 </section>
     
                 

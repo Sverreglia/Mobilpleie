@@ -1,5 +1,5 @@
 
-export async function checkRegNummer(regNummer: string) {
+export async function checkRegNummer(regNummer: string): Promise<Record<string, string>> {
     const response = await fetch(
         `http://localhost:8080/find/${encodeURIComponent(regNummer)}`
     );
@@ -8,5 +8,15 @@ export async function checkRegNummer(regNummer: string) {
         throw new Error("Registreringsnummer ikke funnet");
     }
 
-    return await response.json();
+    const data = await response.json();
+    const root = data.kjoretoydataListe[0]
+    .godkjenning.tekniskGodkjenning.tekniskeData.generelt;
+
+    const filtered = {
+        "merke" : root.merke[0].merke,
+        "modell" : root.handelsbetegnelse[0]
+    };
+    
+
+    return await filtered;
 }
