@@ -1,7 +1,7 @@
 
 export async function checkRegNummer(regNummer: string): Promise<Record<string, string>> {
     const response = await fetch(
-        `http://localhost:8080/find/${encodeURIComponent(regNummer)}`
+        `http://localhost:8081/find/${encodeURIComponent(regNummer)}`
     );
 
     if (!response.ok) {
