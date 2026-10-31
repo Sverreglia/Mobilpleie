@@ -23,11 +23,10 @@ class OrderService (
     @Transactional
     fun createOrder(request: CreateOrderRequest): Orders {
         val order: Orders
-        var customerId = customerRepository.getCustomerId(request.email)
-            
 
-        if (customerId == null) {
-            //Opprett ny kunde i database, id autoincrement er på
+    val customerId = customerRepository.getCustomerId(request.email)
+        ?: run {
+            // Opprett ny kunde hvis kunden ikke finnes
             val newCustomer = Customer(
                 request.name,
                 request.email,
@@ -36,10 +35,17 @@ class OrderService (
             )
 
             customerRepository.insertNewCustomer(newCustomer)
-            customerId = customerRepository.getCustomerId(request.email)
-        }
 
-        customerId = customerId ?: error("Kunne ikke finne eller opprette kunde")
+            customerRepository.getCustomerId(request.email)
+                ?: error("Kunne ikke opprette kunde")
+        }
+            
+
+        
+            
+                
+        
+
 
 
 
@@ -85,6 +91,7 @@ class OrderService (
         //Kunde info check
         //INsert order i tabell
         val orderId: Int = orderRepository.save(order).id!!
+        
         orderRepository.insertNewServiceLines(orderId, services.map { it.serviceId })
         
 

@@ -17,7 +17,7 @@ interface CustomerRepository : JpaRepository<Customer, Int>{
 
     @Modifying
     @Query(
-        value = "INSERT INTO customers (name, phone, email) VALUES (:#{#customer.name}, :#{#customer.phone}, :#{#customer.email})",
+        value = "INSERT INTO customers (name, phone_number, email, address) VALUES (:#{#customer.name}, :#{#customer.phone_number}, :#{#customer.email}, :#{#customer.address})",
         nativeQuery = true
     )
         
