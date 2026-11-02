@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -13,51 +13,30 @@ import './styles/variables.css'
 import './styles/fonts.css';
 import './App.css'
 
-function App() {
+
+
+function AppLayout() {
+  const location = useLocation();
+  const isAdmin = location.pathname.startsWith("/admin");
+
+
   return (
-    
-      <BrowserRouter>
-        <Header/>
+      //Fjerner footer og header når bruker er på Admin side
+       <>
+            {!isAdmin && <Header />}
 
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/priser" element={<Home />} />
+                <Route path="/bestill" element={<Order />} />
+                <Route path="/om-oss" element={<Home />} />
+                <Route path="/referanser-anmeldelser" element={<Home />} />
 
-        
-          <Routes>
-            <Route path="/" element={<Home />}/>
+                <Route path="/admin" element={<Admin />} />
+            </Routes>
 
-            <Route path="/priser" element={<Home />}/>
-
-
-            <Route path="/bestill" element={<Order />}/>
-              
-
-            <Route path="/om-oss" element={<Home />}/>
-
-
-            <Route path="/referanser-anmeldelser" element={<Home />}/>
-
-
-
-            <Route path="/" element={<Home />}/>
-
-
-            <Route path="/admin" element={<Admin />}/>
-
-
-
-
-
-            
-          </Routes>
-
-
-
-        
-
-        <Footer />
-      
-      
-      
-      </BrowserRouter>
+            {!isAdmin && <Footer />}
+        </>
       
     
    
@@ -65,6 +44,14 @@ function App() {
 
 
   )
+}
+
+function App() {
+    return (
+        <BrowserRouter>
+            <AppLayout />
+        </BrowserRouter>
+    );
 }
 
 export default App

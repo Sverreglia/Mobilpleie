@@ -1,0 +1,11 @@
+.container {
+    border-radius: 20px;
+    border: 2px solid grey;
+    min-height: 100px;
+    flex: 1 1 100px;
+    gap: 10px;
+    display: flex;
+    justify-content: left;
+    padding: 20px;
+
+}
