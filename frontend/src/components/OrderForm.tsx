@@ -6,29 +6,35 @@ import type { ChangeEvent } from "react";
 import styles from './../styles/OrderForm.module.css';
 import { sendBestilling } from "../api/bestillingAPI";
 import { checkRegNummer } from "../api/get/checkRegNummer";
+import type Service from "./../data/Service"
 
+interface OrderFormProps {
+    onClose: () => void;
+    selectedService: Service;
+}
 
-function OrderForm() {
+function OrderForm({ onClose, selectedService }: OrderFormProps) {
     const [carModel, setCarModell] = useState("");
     const [currentStep, setCurrentStep] = useState(0);
+
     const orderSteps = [
         <div className={styles["order-container"]}>
             <div>
                 <h2>Tjeneste</h2>
-                <button>Bytt tjeneste</button>
+                <button onClick={onClose}>Bytt tjeneste</button>
             </div>
 
             
             <div>
                 {/* Infromasjon om tjenste */}
                 <div>
-                    <h2>Utvendig vask</h2>
-                    <h2>2000kr</h2>
+                    <h2 >{selectedService.name}</h2>
+                    <h2>{selectedService.cost.size.mellomstor.price},-</h2>
                 </div>
 
                 <div>
-                    <p>Utvendig vcask som gir et fresht utstende</p>
-                    <input type="text" name="products" placeholder="Tjeneste" />
+                    <p>{selectedService.description}</p>
+                    <input type="hidden" name="products" placeholder="Tjeneste" value={selectedService.id} />
                 </div>
 
                 <div>
@@ -45,7 +51,7 @@ function OrderForm() {
                     </div>
                 </div>
 
-            </div>,
+            </div>
             
 
         </div>,
@@ -62,9 +68,9 @@ function OrderForm() {
 
         <div className={styles["order-container"]}>
             <h2>Bilinformasjon</h2>
-            <input type="text" name="carModel" placeholder="Bilmodell" className={styles.carModel} value={carModel.toLowerCase()} />
+            <input type="text" name="carModel" placeholder="Bilmodell" className={styles.carModel} value={carModel.toLowerCase()} onChange={(e) => setCarModell(e.target.value)} />
 
-            <input type="number" name="carSize" placeholder="Bilstørrelse"  />
+            <input type="number" name="carSize" placeholder="Bilstørrelse" value="1"  />
             <input type='text' name="plate" placeholder='Reg nummmer' onChange={handleRegnummerChange}></input>
 
         </div>,
@@ -101,9 +107,16 @@ function OrderForm() {
 
         <div className={styles["order-container"]}>
             <h2>Bekreft booking</h2>
+            <label>
+                <input type="checkbox" name="termsAccepted"/>
+                Aksepterer du vilkår?
+
+            </label>
+            <label>
+                <input type="checkbox" name="utilitesConfirmed"/>
+                Har du vann og strøm?
+            </label>
             
-            <input type="checkbox" name="termsAccepted"></input>
-            <input type="checkbox" name="utilitesConfirmed"></input>
             <input type="submit" value="Send bestilling"></input>
         </div>
     ]
@@ -152,7 +165,14 @@ function OrderForm() {
 
             <form className={styles["form"]} onSubmit={handleSubmit}> 
                 <section>
-                    {orderSteps[currentStep]}
+                    {orderSteps.map((step, index) => (
+                        <div
+                            key={index}
+                            style={{ display: currentStep === index ? "block" : "none" }}
+                        >
+                            {step}
+                        </div>
+                    ))}
                     
 
 
@@ -174,8 +194,10 @@ function OrderForm() {
                 </section>
 
             </form>
+            <button onClick={()=>setCurrentStep(currentStep-1)}>Tilbake</button>
 
             <button onClick={()=>setCurrentStep(currentStep+1)}>Neste</button>
+
 
         </div>
         

@@ -3,4 +3,8 @@
 
     --color: rgb(40, 194, 221);
     --header-backgroundColor: #050c1d;
+    --mainRadius: 20px;
+
+
+    --mainBackground: linear-gradient(to bottom, #020814, #050c1d);
 }

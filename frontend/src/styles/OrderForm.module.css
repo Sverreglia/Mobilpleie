@@ -9,6 +9,8 @@
 
 .order-container {
     border:1px solid grey;
+    border-radius: var(--mainRadius);
+    padding:10px;
     
 }
 

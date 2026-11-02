@@ -7,6 +7,8 @@ import Order from './pages/Order';
 
 import Home from './pages/Home';
 
+import Admin from './pages/Admin';
+
 import './styles/variables.css'
 import './styles/fonts.css';
 import './App.css'
@@ -18,7 +20,7 @@ function App() {
         <Header/>
 
 
-        <main>
+        
           <Routes>
             <Route path="/" element={<Home />}/>
 
@@ -38,6 +40,9 @@ function App() {
             <Route path="/" element={<Home />}/>
 
 
+            <Route path="/admin" element={<Admin />}/>
+
+
 
 
 
@@ -46,7 +51,7 @@ function App() {
 
 
 
-        </main>
+        
 
         <Footer />
       
