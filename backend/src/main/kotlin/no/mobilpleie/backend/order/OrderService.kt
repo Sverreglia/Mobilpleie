@@ -24,6 +24,9 @@ class OrderService (
     fun createOrder(request: CreateOrderRequest): Orders {
         val order: Orders
 
+    
+
+
     val customerId = customerRepository.getCustomerId(request.email)
         ?: run {
             // Opprett ny kunde hvis kunden ikke finnes
@@ -109,4 +112,75 @@ class OrderService (
         
     }
 
+
+
+
+
+    fun getOrders(): List<OrderResponse> {
+
+    val orderRows: List<OrderRow> = orderRepository.getOrders()
+
+    // Grupper alle rader etter orderId
+    val groupedOrders = orderRows.groupBy { it.orderId }
+
+    println(groupedOrders)
+
+    val orders = groupedOrders.map { (id, row) ->
+
+        val firstRow = row.first()
+
+        // Oppretter kundeinformasjon som et objekt
+        val customer = CustomerResponse(
+            name = firstRow.customerName,
+            email = firstRow.customerEmail,
+            address = firstRow.customerAddress,
+            phone = firstRow.customerPhone
+        )
+
+        // Oppretter en liste med unike tjenester
+        val services: List<ServiceResponse> = row
+            .filter { it.servicePriceId != null }
+            .distinctBy { it.servicePriceId }
+            .map { serviceRow ->
+                ServiceResponse(
+                    serviceName = serviceRow.serviceName,
+                    price = serviceRow.servicePrice,
+                    durationMinutes = serviceRow.durationMinutes
+                )
+            }
+
+        // Oppretter en liste med unike e-poster
+        val emails = row
+            .filter { it.sentEmailId != null }
+            .distinctBy { it.sentEmailId }
+            .map { emailRow ->
+                EmailResponse(
+                    status = emailRow.emailStatus,
+                    templateName = emailRow.emailTemplateName,
+                    openedAt = emailRow.emailOpenedAt
+                )
+            }
+
+        // Samler alt i ett ordreobjekt
+        OrderResponse(
+            orderId = id,
+            carModel = firstRow.carModel,
+            carSize = firstRow.carSize,
+            orderStatus = firstRow.orderStatus,
+            discount = firstRow.discount,
+            notes = firstRow.notes,
+            appointmentAt = firstRow.appointmentAt,
+            serviceAddress = firstRow.serviceAddress,
+            customer = customer,
+            services = services,
+            emails = emails
+        )
+    }
+
+    return orders
 }
+
+}
+
+
+
