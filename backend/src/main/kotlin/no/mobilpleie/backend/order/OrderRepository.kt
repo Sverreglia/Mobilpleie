@@ -126,5 +126,42 @@ interface OrderRepository : JpaRepository<Orders, Long> {
     )
     fun getOrders(): List<OrderRow>
 
+
+
+    
+    @Modifying
+    @Query (
+        """
+            UPDATE orders
+            SET status = :status
+            WHERE id = :id
+
+
+
+        """,
+
+        nativeQuery = true
+    )
+    fun UpdateOrderStatus(
+        @Param("id") id: Int,
+        @Param("status") status: String,
+    ) 
+
+    @Modifying
+    @Query (
+        """
+            DELETE FROM orders WHERE id = :id;
+
+
+        """,
+
+        nativeQuery = true
+    )
+    fun DeleteOrder(
+        @Param("id") id: Int,
+    )
+    
+    
+
 }
 //Objekt opprettes til denne som siste steg før sending til database, definerer som entity da denne dataten vil være lik som tabell i database

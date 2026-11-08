@@ -13,8 +13,9 @@ import OrderCard from "@/features/dashboard/components/orderCard/OrderCard"
 
 
 function DashBoardStats() {
+    
     const { orders, error, loading } = useOrders();
-
+    
 
     return (
         <>
@@ -52,7 +53,7 @@ function DashBoardStats() {
         <section>
             {orders !== null && orders.map((order) => (
                 <OrderCard
-                    key={order.id}
+                    key={order.orderId}
                     order={order}
                 />
             ))}

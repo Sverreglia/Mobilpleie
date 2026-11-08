@@ -2,7 +2,7 @@ import type Customer from "./Customer"
 import type Product from "./Product"
 
 interface OrderService {
-    name : string;
+    serviceName : string;
     price : number;
     duration : number;
     
@@ -11,15 +11,15 @@ interface OrderService {
 
 
 export default interface Order {
-    id: number;
+    orderId: number;
     created_at: string;
     appointment_at: string;
-    car_model: string;
+    carModel: string;
     status: string;
     discount: number;
 
     //Produkter
-    products: Product[];
+    services: Product[];
 
     //Kundeinfo
     customer: Customer;

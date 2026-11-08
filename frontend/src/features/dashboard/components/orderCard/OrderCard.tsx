@@ -16,8 +16,8 @@ function OrderCard({ order }: { order: Order }){
       </div>
 
       {/* Bilinformasjon */}
-      <div className={styles.vehicle}>
-        <h3>{order.car_model}</h3>
+      <div className={styles.car}>
+        <h3>{order.carModel}</h3>
         <p>suv</p>
 
 
@@ -25,14 +25,14 @@ function OrderCard({ order }: { order: Order }){
 
 
         {/*Lister alle produkter fra JSON response */}
-        {order.products.map((product) => (
-            <span className={styles.service}>{product.price}</span>
+        {order.services.map((product) => (
+            <span className={styles.service}>{product.serviceName}</span>
         ))}
         
       </div>
 
       {/* Tidspunkt */}
-      <div className={styles.schedule}>
+      <div className={styles.time}>
         <div className={styles.scheduleItem}>
           <CalendarDays size={20} />
           <span>{order.appointment_at}</span>

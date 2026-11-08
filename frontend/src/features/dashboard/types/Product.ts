@@ -1,5 +1,5 @@
 export default interface Product {
-    name: string;
+    serviceName: string;
     price: number;
     duration: number;
 }

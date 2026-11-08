@@ -1,0 +1,183 @@
+
+.container {
+    display: grid;
+    grid-template-columns: 1.1fr 1.1fr 1.5fr 1fr;
+    align-items: stretch;
+
+    background: #fff;
+    border: 1px solid #e9edf3;
+    border-radius: 18px;
+    box-shadow: 0 3px 12px rgba(20, 35, 60, 0.05);
+
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.customer,
+.car,
+.time,
+.payment {
+    position: relative;
+    padding: 24px;
+    min-width: 0;
+}
+
+/* Vertikale skillelinjer */
+.customer::after,
+.car::after,
+.time::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 15%;
+    height: 70%;
+    width: 1px;
+    background: #e5e9f0;
+}
+
+/* Kunde */
+.customer h3 {
+    font-size: 16px;
+    color: #172033;
+    margin: 12px 0;
+}
+
+.customer p {
+    font-size: 13px;
+    color: #738096;
+    margin: 8px 0;
+}
+
+/* Booking-ID */
+.bookingId {
+    display: inline-block;
+    background: #f1f5ff;
+    color: #4169db;
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Bil */
+.car h3 {
+    font-size: 16px;
+    color: #172033;
+}
+
+.car p {
+    color: #738096;
+    font-size: 13px;
+}
+
+/* Tjenester */
+.service {
+    display: inline-flex;
+    background: #eef4ff;
+    color: #4169c8;
+    padding: 7px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 4px;
+}
+
+/* Tidspunkt */
+.time {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+}
+
+.scheduleItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #738096;
+    font-size: 13px;
+}
+
+/* Pris og status */
+.payment {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.payment h2 {
+    color: #16a34a;
+    font-size: 22px;
+    margin: 0;
+}
+
+.status {
+    background: #eaf8ef;
+    color: #159447;
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.menuButton {
+    border: none;
+    background: transparent;
+    color: #738096;
+    cursor: pointer;
+}
+
+/* Nettbrett */
+@media (max-width: 1000px) {
+    .container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .customer::after,
+    .time::after {
+        display: none;
+    }
+
+    .car::after {
+        display: block;
+    }
+
+    .time,
+    .payment {
+        border-top: 1px solid #edf0f5;
+    }
+}
+
+/* Mobil */
+@media (max-width: 600px) {
+    .container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .customer,
+    .car,
+    .time,
+    .payment {
+        padding: 17px;
+    }
+
+    .customer::after,
+    .car::after,
+    .time::after {
+        display: none;
+    }
+
+    .customer,
+    .car,
+    .time {
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .payment {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}

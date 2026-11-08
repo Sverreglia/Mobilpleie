@@ -117,6 +117,7 @@ class OrderService (
 
 
     fun getOrders(): List<OrderResponse> {
+    
 
     val orderRows: List<OrderRow> = orderRepository.getOrders()
 
@@ -126,7 +127,8 @@ class OrderService (
     println(groupedOrders)
 
     val orders = groupedOrders.map { (id, row) ->
-
+        var price = 0.0
+        var duration = 0
         val firstRow = row.first()
 
         // Oppretter kundeinformasjon som et objekt
@@ -148,6 +150,12 @@ class OrderService (
                     durationMinutes = serviceRow.durationMinutes
                 )
             }
+        for (service in services) {
+            price += service.price ?: 0.0
+            duration += service.durationMinutes ?: 0
+        }
+        
+
 
         // Oppretter en liste med unike e-poster
         val emails = row
@@ -173,13 +181,40 @@ class OrderService (
             serviceAddress = firstRow.serviceAddress,
             customer = customer,
             services = services,
-            emails = emails
+            emails = emails,
+
+            price = price,
+            duration = duration
         )
     }
 
     return orders
 }
 
+
+
+
+
+    
+
+
+    @Transactional
+    fun updateOrderStatus(
+        id: Int,
+        status: String,
+        ) {
+        orderRepository.UpdateOrderStatus(id, status)
+    }
+
+
+
+
+    @Transactional
+    fun DeleteOrder(
+        id: Int,
+    ) {
+        orderRepository.DeleteOrder(id)
+    }
 }
 
 

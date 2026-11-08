@@ -15,7 +15,10 @@ data class OrderResponse(
     val customer: CustomerResponse?,
 
     val services: List<ServiceResponse>,
-    val emails: List<EmailResponse>
+    val emails: List<EmailResponse>,
+
+    val price: Double?,
+    val duration: Int? 
 )
 
 data class CustomerResponse(
