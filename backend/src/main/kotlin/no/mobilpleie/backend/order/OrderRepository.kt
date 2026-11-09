@@ -160,6 +160,23 @@ interface OrderRepository : JpaRepository<Orders, Long> {
     fun DeleteOrder(
         @Param("id") id: Int,
     )
+
+
+
+
+
+
+    @Query(
+        """
+            SELECT * FROM orders
+            INNER JOIN customers ON orders.customer_id = customers.id
+            WHERE orders.id = :id
+        """,
+        nativeQuery = true
+    )
+    fun getOrder(
+        @Param("id") id: Int
+    ): SingleOrder
     
     
 

@@ -1,0 +1,11 @@
+package no.mobilpleie.backend.order.invoice
+
+
+data class InvoiceDraftLine(
+    val description: String,
+    val unitPrice: Double,
+    val vatType: String,
+    val quantity: Double,
+    val incomeAccount: String = "3220"
+    
+)

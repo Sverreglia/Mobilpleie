@@ -1,4 +1,6 @@
 package no.mobilpleie.backend.order
+import no.mobilpleie.backend.order.invoice.InvoiceService
+import no.mobilpleie.backend.order.invoice.InvoiceResponse
 
 import org.springframework.web.bind.annotation.RestController
 import org.springframework.web.bind.annotation.RequestMapping
@@ -16,6 +18,16 @@ import org.springframework.web.bind.annotation.CrossOrigin
 data class UpdateOrderStatus(
     val status: String
 )
+
+
+data class CreateInvoiceRequest(
+    val id: Int
+)
+
+
+
+
+
 @RestController
 @RequestMapping("/api")
 @CrossOrigin(origins = ["http://localhost:5173"])
@@ -23,7 +35,8 @@ data class UpdateOrderStatus(
 //Når et objekt av OrderController opprettes, vil Spring automatisk injisere et objekt av type OrderService
 //Normalt sett må dette gjøres manuelt i vanlig OOP, men i spring skjer det automatisk 
 class OrderController(
-    private val orderService: OrderService
+    private val orderService: OrderService,
+    private val invoiceService: InvoiceService
 ) {
     //RequestBody er annotasjon som ber spring hente data fra https forespørselen sin payload
     //Denne dataen blir automatisk satt inn i konstruktøren til et objekt av typen CreateOrderRequest
@@ -38,6 +51,17 @@ class OrderController(
 
         return "Bestilling motatt!"
     }
+
+
+    @PostMapping("/invoice")
+    fun createInvoiceDraft(
+        @RequestBody request: CreateInvoiceRequest
+    ): InvoiceResponse {
+        return invoiceService.createDraft(request.id)
+    }
+
+
+
 
     @GetMapping("/orders")
     fun sendOrders(): List<OrderResponse> {
