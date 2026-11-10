@@ -2,6 +2,8 @@ package no.mobilpleie.backend.order
 import no.mobilpleie.backend.order.invoice.InvoiceService
 import no.mobilpleie.backend.order.invoice.InvoiceResponse
 import no.mobilpleie.backend.order.invoice.ProductResponse
+import no.mobilpleie.backend.application.OrderApplicationService
+import no.mobilpleie.backend.email.EmailService
 
 
 import org.springframework.web.bind.annotation.RestController
@@ -10,6 +12,8 @@ import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PatchMapping
 import org.springframework.web.bind.annotation.DeleteMapping
+import org.springframework.http.ResponseEntity
+import org.springframework.http.HttpStatus
 
 import org.springframework.web.bind.annotation.PathVariable
 
@@ -39,7 +43,9 @@ data class CreateInvoiceRequest(
 @CrossOrigin(origins = ["http://localhost:5173"])
 class OrderController(
     private val orderService: OrderService,
-    private val invoiceService: InvoiceService
+    private val invoiceService: InvoiceService,
+    private val orderApplicationService: OrderApplicationService
+   
 ) {
     //RequestBody er annotasjon som ber spring hente data fra https forespørselen sin payload
     //Denne dataen blir automatisk satt inn i konstruktøren til et objekt av typen CreateOrderRequest
@@ -48,11 +54,15 @@ class OrderController(
     fun recieve(
         
         @RequestBody request: CreateOrderRequest
-    ): String {
+    ): ResponseEntity<Void> {
         
-        orderService.createOrder(request)
-
-        return "Bestilling motatt!"
+        orderApplicationService.createOrderAndSendEmail(request)
+        
+        //Sender HTTP 201 CREATED for å vise at ordren ble opprettet
+        return ResponseEntity
+            .status(HttpStatus.CREATED)
+            .build()
+            
     }
 
 
@@ -70,11 +80,11 @@ class OrderController(
     //     return invoiceService.showDraft(request.id)
     // }
 
-    @GetMapping("/services")
-    fun getServices(): List<ProductResponse> {
+    // @GetMapping("/services")
+    // fun getServices(): List<ProductResponse> {
 
-        return invoiceService.getServiceDetails()
-    }
+    //     return invoiceService.getServiceDetails()
+    // }
 
 
 

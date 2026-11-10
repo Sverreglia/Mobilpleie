@@ -83,6 +83,7 @@ interface OrderRepository : JpaRepository<Orders, Long> {
             c.address AS customer_address,
 
             -- Tjenester
+            s.description as description,
             sp.fiken_product_id AS fiken_product_id,
             sp.id AS service_price_id,
             sp.price AS service_price,
@@ -146,6 +147,10 @@ interface OrderRepository : JpaRepository<Orders, Long> {
         @Param("id") id: Int,
         @Param("status") status: String,
     ) 
+
+
+
+    
 
     @Modifying
     @Query (

@@ -21,9 +21,10 @@ function InvoiceForm({ order, hideInvoice }: InvoiceFormProps) {
 
             {/* Header */}
             <header className={styles.header}>
-                <button type="button" className={styles.dropdownButton}>
-                    Ny faktura <span>⌄</span>
-                </button>
+                <select className={styles.dropdownButton} defaultValue="invoice">
+                    <option value="invoice">Ny faktura</option>
+                    <option value="receipt">Ny kvittering</option>
+                </select>
 
                 <button
                     type="button"
@@ -225,7 +226,7 @@ function InvoiceForm({ order, hideInvoice }: InvoiceFormProps) {
                     Avbryt
                 </button>
 
-                <button type="submit" className={styles.submitButton}>
+                <button type="submit" className={styles.dropdownButton}>
                     Opprett fakturautkast
                 </button>
             </div>

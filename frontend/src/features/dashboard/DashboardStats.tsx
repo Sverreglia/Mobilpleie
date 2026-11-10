@@ -105,35 +105,35 @@ function DashBoardStats() {
                     <section className={styles.ordersContainer}>
                         <header className={styles.headerButtons}>
                             <button
-                                className={`${styles.filterButton} ${styles.buttonActive}`}
+                                className={`${styles.filterButton} ${filter === "all" ? styles.buttonActive : ""}`}
                                 onClick={() => setFilter("all")}
                             >
                                 Alle
                             </button>
 
                             <button
-                                className={styles.filterButton}
+                                className={`${styles.filterButton} ${filter === "upcoming" ? styles.buttonActive : ""}`}
                                 onClick={() => setFilter("upcoming")}
                             >
                                 Kommende
                             </button>
 
                             <button
-                                className={styles.filterButton}
+                                className={`${styles.filterButton} ${filter === "completed" ? styles.buttonActive : ""}`}
                                 onClick={() => setFilter("completed")}
                             >
                                 Fullførte
                             </button>
 
                             <button
-                                className={styles.filterButton}
+                                className={`${styles.filterButton} ${filter === "cancelled" ? styles.buttonActive : ""}`}
                                 onClick={() => setFilter("cancelled")}
                             >
                                 Avbestilte
                             </button>
 
                             <button
-                                className={styles.filterButton}
+                                className={`${styles.filterButton} ${filter === "new" ? styles.buttonActive : ""}`}
                                 onClick={() => setFilter("new")}
                             >
                                 +Ny bestilling

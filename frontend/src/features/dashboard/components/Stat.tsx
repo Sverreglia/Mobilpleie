@@ -1,25 +1,33 @@
+import type { LucideIcon } from "lucide-react";
 import styles from "./stats.module.css";
 
-
-type props = {
-    title:string;
-    value:number;
-    icon:string;
+interface StatProps {
+    title: string;
+    value: number;
+    icon: LucideIcon | null;
+    color: string;
+    symbol?: string;
 }
 
-function Stat(props: props) {
+function Stat({ title, value, icon: Icon, color, symbol }: StatProps) {
     return (
         <div className={styles.container}>
-            <div>
-                <img src={props.icon}></img>
-            </div>
-            <div>
-                <h2>{props.title}</h2>
-                <h2>{props.value}</h2>
-            </div>
-        </div>
-    )
-}
 
+            <div className={`${styles.icon} ${styles[color]}`}>
+                {Icon ? (
+                    <Icon size={24} />
+                ) : (
+                    <span>{symbol}</span>
+                )}
+            </div>
+
+            <div>
+                <p>{title}</p>
+                <h2>{value.toLocaleString("nb-NO")}</h2>
+            </div>
+
+        </div>
+    );
+}
 
 export default Stat;

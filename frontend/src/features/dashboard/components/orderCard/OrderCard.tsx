@@ -63,12 +63,12 @@ function OrderCard({ order, showOrder }: OrderCardProps) {
 
       {/* Pris og status */}
       <div className={styles.payment}>
-        <h2>{order.price}</h2>
+        <h2>{order.price} kr</h2>
 
         <span className={`${styles.status} ${styles[order.orderStatus]}`}>{translateStatus(order.orderStatus)}</span>
 
-        <button className={styles.menuButton} onClick={()=>showOrder(order)} >
-          <ChevronRight size={20} />
+        <button className={styles.dropdownButton} onClick={()=>showOrder(order)} >
+           <ChevronRight size={20} />
         </button>
       </div>
 

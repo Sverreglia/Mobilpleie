@@ -9,3 +9,50 @@
     padding: 20px;
 
 }
+
+.icon_container {
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    
+    align-items: center;
+}
+
+
+.container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.blue {
+    background-color: #eaf2ff;
+    color: #2563eb;
+}
+
+.purple {
+    background-color: #f3edff;
+    color: #9333ea;
+}
+
+.green {
+    background-color: #e8f7ec;
+    color: #16a34a;
+}
+
+.yellow {
+    background-color: #fff6e5;
+    color: #f59e0b;
+}

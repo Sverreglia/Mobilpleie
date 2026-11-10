@@ -39,12 +39,18 @@ function orderDetails({ order, showInvoice }: orderDetailsProps) {
             {/*Handling*/}
             <div>
                 <h3>Handlinger</h3>
-                <div>
-                    <button onClick={() => showInvoice(order)}>Faktura utkast</button>
-                    <button>Send kvittering</button>
-                    <button>Send takkemail</button>
-                    <button>Marker som fullført</button>
-                    <button>Slett bestilling</button>
+                <div className={styles.button_container}>
+                    <div>
+                        <button onClick={() => showInvoice(order)} className={styles.buttonAction}>Faktura utkast</button>
+                        <button onClick={() => sendThankYouEmail(order.orderId)} className={styles.buttonAction}>Send kvittering</button>
+                        <button onClick={() => showInvoice(order.orderId)} className={styles.buttonAction}>Send takkemail</button>
+                    </div>
+                    <div>
+                        <button onClick={() => markAsComplete(order.orderId)} className={styles.buttonAction}>Marker som fullført</button>
+                        <button onClick={() => deleteorder(order.orderId)} className={styles.buttonAction}>Slett bestilling</button>
+                    </div>
+                    
+
                 </div>
             </div>
 

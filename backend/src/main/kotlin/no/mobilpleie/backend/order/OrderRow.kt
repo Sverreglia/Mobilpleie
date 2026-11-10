@@ -18,6 +18,8 @@ interface OrderRow {
     val customerAddress: String?
 
     val fiken_product_id: Long
+    val description: String?
+    val bulletpoints: String?
     val servicePriceId: Long?
     val servicePrice: Double?
     val durationMinutes: Int?

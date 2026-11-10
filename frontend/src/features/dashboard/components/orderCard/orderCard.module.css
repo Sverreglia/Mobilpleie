@@ -196,3 +196,17 @@
         justify-content: space-between;
     }
 }
+
+
+
+
+
+.dropdownButton {
+  background: #ededee;
+  border: none;
+  border-radius: 24px;
+  padding: 10px 18px;
+  font-size: 17px;
+  cursor: pointer;
+  display: flex;
+}

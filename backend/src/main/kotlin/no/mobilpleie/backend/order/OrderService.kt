@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional
 class OrderService (
     private val customerRepository: CustomerRepository,
     private val serviceRepository: ServiceRepository,
-    private val orderRepository: OrderRepository,
+    private val orderRepository: OrderRepository
 
     ){
 
@@ -21,39 +21,25 @@ class OrderService (
     //createOrder skal returnere et Order objekt
     //STEG 1, Sjekk om kunde finnes, returner kundeId, hvis ikke opprett kunde
     @Transactional
-    fun createOrder(request: CreateOrderRequest): Orders {
+    fun createOrder(request: CreateOrderRequest): OrderResponse {
         val order: Orders
 
-    
+        val customerId = customerRepository.getCustomerId(request.email)
+            ?: run {
+                // Opprett ny kunde hvis kunden ikke finnes
+                val newCustomer = Customer(
+                    request.name,
+                    request.email,
+                    request.number,
+                    request.address
+                )
 
+                customerRepository.insertNewCustomer(newCustomer)
 
-    val customerId = customerRepository.getCustomerId(request.email)
-        ?: run {
-            // Opprett ny kunde hvis kunden ikke finnes
-            val newCustomer = Customer(
-                request.name,
-                request.email,
-                request.number,
-                request.address
-            )
-
-            customerRepository.insertNewCustomer(newCustomer)
-
-            customerRepository.getCustomerId(request.email)
-                ?: error("Kunne ikke opprette kunde")
-        }
+                customerRepository.getCustomerId(request.email)
+                    ?: error("Kunne ikke opprette kunde")
+            }
             
-
-        
-            
-                
-        
-
-
-
-
-
-
         //STEG 2, Hent alle tjenester
         //Sjekk om tjenste og bilstørrelse Id finnes, returner stringen de peker på
         val services: List<ServiceDetails> = 
@@ -62,13 +48,6 @@ class OrderService (
                 request.products
             )
          
-
-
-
-
-
-
-
         //STEG 3, insert ny ordre
         //STEG 4, isnert tjenester som peker til ordren
         //Oppretter et order objekt, med all riktig informasjon, klar for innsetting
@@ -87,9 +66,6 @@ class OrderService (
         )
 
 
-      
-        
-
         //sjekke at tjenste og størrles finnes, id som kobler sammen, prisen check
         //Kunde info check
         //INsert order i tabell
@@ -98,17 +74,9 @@ class OrderService (
         orderRepository.insertNewServiceLines(orderId, services.map { it.serviceId })
         
 
-
-
-        //Email loggikk ------->
-
-
-
+        //Send email ---> 
+        return getOrder(orderId)
         
-
-
-
-        return order
         
     }
 
@@ -164,6 +132,8 @@ class OrderService (
                 .distinctBy { it.servicePriceId }
                 .map { serviceRow ->
                     ServiceResponse(
+                        description = serviceRow.description,
+                        bulletpoints = serviceRow.bulletpoints,
                         fiken_product_id = serviceRow.fiken_product_id,
                         serviceName = serviceRow.serviceName,
                         price = serviceRow.servicePrice,

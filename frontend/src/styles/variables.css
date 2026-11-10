@@ -24,4 +24,8 @@
 
     /*Containere border ADmin*/
     --standardBorder: 2px solid #E8E9ED;
+
+
+    /*Standar knapp*/
+    --buttonRadius: 24px;
 }
