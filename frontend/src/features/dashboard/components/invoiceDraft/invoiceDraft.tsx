@@ -1,0 +1,237 @@
+
+import styles from "./InvoiceDraft.module.css";
+import type Order from "./../../types/Order";
+import { createInvoiceDraft } from "./../../../../api/post/sendInvoice"
+ 
+
+interface InvoiceFormProps {
+    order: Order;
+    hideInvoice: () => void;
+    
+}
+
+function InvoiceForm({ order, hideInvoice }: InvoiceFormProps) {
+    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        createInvoiceDraft(order.orderId);
+    };
+
+    return (
+        <form className={styles.invoicePage} onSubmit={handleSubmit}>
+
+            {/* Header */}
+            <header className={styles.header}>
+                <button type="button" className={styles.dropdownButton}>
+                    Ny faktura <span>⌄</span>
+                </button>
+
+                <button
+                    type="button"
+                    className={styles.dropdownButton}
+                    onClick={hideInvoice}
+                >
+                    Tilbake til bestillinger
+                </button>
+            </header>
+
+            {/* Top section */}
+            <div className={styles.topGrid}>
+
+                {/* Invoice settings */}
+                <section className={styles.card}>
+                    <h2>Faktura</h2>
+
+                    <div className={styles.settingsGrid}>
+                        <div className={styles.field}>
+                            <label htmlFor="dueDate">Dager til forfall</label>
+                            <input
+                                id="dueDate"
+                                name="daysUntilDueDate"
+                                type="number"
+                                defaultValue={14}
+                            />
+                        </div>
+
+                        <div className={styles.field}>
+                            <label htmlFor="issueDate">Dato</label>
+                            <input
+                                id="issueDate"
+                                name="issueDate"
+                                type="date"
+                            />
+                        </div>
+                    </div>
+
+                    <div className={styles.field}>
+                        <label htmlFor="bankAccount">Kontonummer</label>
+                        <input
+                            id="bankAccount"
+                            name="bankAccount"
+                            type="text"
+                            defaultValue="1502020222"
+                        />
+                    </div>
+
+                    <div className={styles.field}>
+                        <label htmlFor="comment">Kommentar</label>
+                        <textarea
+                            id="comment"
+                            name="invoiceText"
+                            rows={4}
+                        />
+                    </div>
+                </section>
+
+                {/* Customer */}
+                <section className={styles.card}>
+                    <h2>Kunde</h2>
+
+                    <div className={styles.field}>
+                        <label htmlFor="customerName">Navn</label>
+                        <input
+                            id="customerName"
+                            name="customerName"
+                            type="text"
+                            defaultValue={order.customer.name}
+                        />
+                    </div>
+
+                    <div className={styles.field}>
+                        <label htmlFor="customerEmail">E-post</label>
+                        <input
+                            id="customerEmail"
+                            name="customerEmail"
+                            type="email"
+                            defaultValue={order.customer.email}
+                        />
+                    </div>
+
+                    <div className={styles.field}>
+                        <label htmlFor="customerPhone">Telefon</label>
+                        <input
+                            id="customerPhone"
+                            name="customerPhone"
+                            type="text"
+                            defaultValue={order.customer.phone_number}
+                        />
+                    </div>
+
+                    <div className={styles.field}>
+                        <label htmlFor="customerAddress">Adresse</label>
+                        <input
+                            id="customerAddress"
+                            name="customerAddress"
+                            type="text"
+                            defaultValue={order.customer.address}
+                        />
+                    </div>
+
+                    <div className={styles.field}>
+                        <label htmlFor="postalPlace">Poststed</label>
+                        <input
+                            id="postalPlace"
+                            name="postalPlace"
+                            type="text"
+                        />
+                    </div>
+
+                    <div className={styles.field}>
+                        <label htmlFor="postalCode">Postkode</label>
+                        <input
+                            id="postalCode"
+                            name="postalCode"
+                            type="text"
+                        />
+                    </div>
+                </section>
+            </div>
+
+            {/* Invoice lines */}
+            <section className={styles.card}>
+                <h2>Fakturalinjer</h2>
+
+                <div className={styles.invoiceTable}>
+                    <div className={styles.tableHeader}>
+                        <span>Beskrivelse</span>
+                        <span>Pris</span>
+                        <span>Antall</span>
+                        <span>Rabatt</span>
+                        <span></span>
+                    </div>
+
+                    {order.services.map((service, index) => (
+                        <div
+                            className={styles.invoiceRow}
+                            key={service.serviceName?? index}
+                        >
+                            <div className={styles.productSelect}>
+                                <input
+                                    type="text"
+                                    name={`lines[${index}].description`}
+                                    defaultValue={service.serviceName}
+                                />
+                            </div>
+
+                            <input
+                                type="number"
+                                name={`lines[${index}].unitPrice`}
+                                defaultValue={service.price ?? 0}
+                                step="0.01"
+                            />
+
+                            <input
+                                type="number"
+                                name={`lines[${index}].quantity`}
+                                defaultValue={1}
+                                min="1"
+                                step="1"
+                            />
+
+                            <input
+                                type="number"
+                                name={`lines[${index}].discount`}
+                                defaultValue={0}
+                                min="0"
+                                step="0.01"
+                            />
+
+                            <span className={styles.rowTotal}>
+                                {service.price ?? 0},00
+                            </span>
+                        </div>
+                    ))}
+                </div>
+
+                <div className={styles.invoiceFooter}>
+                    <div className={styles.lineButtons}></div>
+
+                    <div className={styles.invoiceSummary}>
+                        <span>Avrunding: Ingen avrunding</span>
+                        <span>Total rabatt: 0,00</span>
+                        <strong>
+                            {order.price * 0.8} ({order.price} inkl. mva)
+                        </strong>
+                    </div>
+                </div>
+            </section>
+
+            {/* Submit */}
+            <div className={styles.formActions}>
+                <button
+                    type="button"
+                    className={styles.dropdownButton}
+                    onClick={hideInvoice}
+                >
+                    Avbryt
+                </button>
+
+                <button type="submit" className={styles.submitButton}>
+                    Opprett fakturautkast
+                </button>
+            </div>
+
+        </form>
+    );
+}
+
+export default InvoiceForm;

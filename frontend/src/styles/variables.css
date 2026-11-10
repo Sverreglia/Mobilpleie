@@ -2,9 +2,26 @@
 
 
     --color: rgb(40, 194, 221);
+    --green: rgb(24, 180, 48);
+    --grey: #6C7484;
+    --greenBackground: #E8F7EB;
     --header-backgroundColor: #050c1d;
     --mainRadius: 20px;
 
 
     --mainBackground: linear-gradient(to bottom, #020814, #050c1d);
+
+    --standardBoxShadow:rgba(0, 0, 0, 0.08) 0px 2px 8px;
+    --activeBlue: #144DCA;
+
+    /*Status farger*/
+    --status-red-back: rgb(254, 242, 242);
+    --status-red: rgb(220, 38, 38);
+
+    --status-blue-back: #E7F1FF;
+    --status-blue: #3A6EE2;
+
+
+    /*Containere border ADmin*/
+    --standardBorder: 2px solid #E8E9ED;
 }

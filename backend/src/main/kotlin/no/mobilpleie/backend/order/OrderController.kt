@@ -1,6 +1,8 @@
 package no.mobilpleie.backend.order
 import no.mobilpleie.backend.order.invoice.InvoiceService
 import no.mobilpleie.backend.order.invoice.InvoiceResponse
+import no.mobilpleie.backend.order.invoice.ProductResponse
+
 
 import org.springframework.web.bind.annotation.RestController
 import org.springframework.web.bind.annotation.RequestMapping
@@ -28,12 +30,13 @@ data class CreateInvoiceRequest(
 
 
 
-@RestController
-@RequestMapping("/api")
-@CrossOrigin(origins = ["http://localhost:5173"])
+
 
 //Når et objekt av OrderController opprettes, vil Spring automatisk injisere et objekt av type OrderService
 //Normalt sett må dette gjøres manuelt i vanlig OOP, men i spring skjer det automatisk 
+@RestController
+@RequestMapping("/api")
+@CrossOrigin(origins = ["http://localhost:5173"])
 class OrderController(
     private val orderService: OrderService,
     private val invoiceService: InvoiceService
@@ -60,6 +63,19 @@ class OrderController(
         return invoiceService.createDraft(request.id)
     }
 
+    // @PostMapping("/invoice/draft")
+    // fun showInvoiceDraft(
+    //     @RequestBody request: CreateInvoiceRequest
+    // ): InvoiceResponse {
+    //     return invoiceService.showDraft(request.id)
+    // }
+
+    @GetMapping("/services")
+    fun getServices(): List<ProductResponse> {
+
+        return invoiceService.getServiceDetails()
+    }
+
 
 
 
@@ -68,6 +84,18 @@ class OrderController(
 
         return orderService.getOrders()
     }
+
+
+
+    @GetMapping("/order/{id}")
+    fun getOrder(
+        @PathVariable id: Int
+    ): OrderResponse {
+
+        return orderService.getOrder(id)
+    }
+
+
 
 
     @PatchMapping("/update/{id}")

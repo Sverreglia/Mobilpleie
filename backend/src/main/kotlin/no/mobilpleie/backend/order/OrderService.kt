@@ -119,77 +119,91 @@ class OrderService (
     fun getOrders(): List<OrderResponse> {
     
 
-    val orderRows: List<OrderRow> = orderRepository.getOrders()
+        val orderRows: List<OrderRow> = orderRepository.getOrders()
 
-    // Grupper alle rader etter orderId
-    val groupedOrders = orderRows.groupBy { it.orderId }
+        // Grupper alle rader etter orderId
+        return mapOrderRowsToResponse(orderRows)
 
-    println(groupedOrders)
-
-    val orders = groupedOrders.map { (id, row) ->
-        var price = 0.0
-        var duration = 0
-        val firstRow = row.first()
-
-        // Oppretter kundeinformasjon som et objekt
-        val customer = CustomerResponse(
-            name = firstRow.customerName,
-            email = firstRow.customerEmail,
-            address = firstRow.customerAddress,
-            phone = firstRow.customerPhone
-        )
-
-        // Oppretter en liste med unike tjenester
-        val services: List<ServiceResponse> = row
-            .filter { it.servicePriceId != null }
-            .distinctBy { it.servicePriceId }
-            .map { serviceRow ->
-                ServiceResponse(
-                    serviceName = serviceRow.serviceName,
-                    price = serviceRow.servicePrice,
-                    durationMinutes = serviceRow.durationMinutes
-                )
-            }
-        for (service in services) {
-            price += service.price ?: 0.0
-            duration += service.durationMinutes ?: 0
-        }
-        
-
-
-        // Oppretter en liste med unike e-poster
-        val emails = row
-            .filter { it.sentEmailId != null }
-            .distinctBy { it.sentEmailId }
-            .map { emailRow ->
-                EmailResponse(
-                    status = emailRow.emailStatus,
-                    templateName = emailRow.emailTemplateName,
-                    openedAt = emailRow.emailOpenedAt
-                )
-            }
-
-        // Samler alt i ett ordreobjekt
-        OrderResponse(
-            orderId = id,
-            carModel = firstRow.carModel,
-            carSize = firstRow.carSize,
-            orderStatus = firstRow.orderStatus,
-            discount = firstRow.discount,
-            notes = firstRow.notes,
-            appointmentAt = firstRow.appointmentAt,
-            serviceAddress = firstRow.serviceAddress,
-            customer = customer,
-            services = services,
-            emails = emails,
-
-            price = price,
-            duration = duration
-        )
+    
     }
 
-    return orders
-}
+
+    fun getOrder(
+        id: Int
+    ): OrderResponse {
+
+        val orderRows: List<OrderRow> = orderRepository.getOrder(id)
+        return mapOrderRowsToResponse(orderRows).first()
+    }
+
+    
+
+
+
+
+    fun mapOrderRowsToResponse(
+        rows: List<OrderRow>
+    ): List<OrderResponse> {
+
+        return rows.groupBy { it.orderId }.map { (id, row) ->
+
+            var price = 0.0
+            var duration = 0
+
+            val firstRow = row.first()
+
+            val customer = CustomerResponse(
+                name = firstRow.customerName,
+                email = firstRow.customerEmail,
+                address = firstRow.customerAddress,
+                phone = firstRow.customerPhone
+            )
+
+            val services = row
+                .filter { it.servicePriceId != null }
+                .distinctBy { it.servicePriceId }
+                .map { serviceRow ->
+                    ServiceResponse(
+                        fiken_product_id = serviceRow.fiken_product_id,
+                        serviceName = serviceRow.serviceName,
+                        price = serviceRow.servicePrice,
+                        durationMinutes = serviceRow.durationMinutes
+                    )
+                }
+
+            for (service in services) {
+                price += service.price ?: 0.0
+                duration += service.durationMinutes ?: 0
+            }
+
+            val emails = row
+                .filter { it.sentEmailId != null }
+                .distinctBy { it.sentEmailId }
+                .map { emailRow ->
+                    EmailResponse(
+                        status = emailRow.emailStatus,
+                        templateName = emailRow.emailTemplateName,
+                        openedAt = emailRow.emailOpenedAt
+                    )
+                }
+
+            OrderResponse(
+                orderId = id,
+                carModel = firstRow.carModel,
+                carSize = firstRow.carSize,
+                orderStatus = firstRow.orderStatus,
+                discount = firstRow.discount,
+                notes = firstRow.notes,
+                appointmentAt = firstRow.appointmentAt,
+                serviceAddress = firstRow.serviceAddress,
+                customer = customer,
+                services = services,
+                emails = emails,
+                price = price,
+                duration = duration
+            )
+        }
+    }
 
 
 

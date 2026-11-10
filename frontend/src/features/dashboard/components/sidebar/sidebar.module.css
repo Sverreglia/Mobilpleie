@@ -1,0 +1,89 @@
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    left: 0;
+
+    width: 250px;
+    height: 100vh;
+
+    background: #050d20;
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 20px 12px;
+    box-sizing: border-box;
+
+    z-index: 1000;
+}
+
+/* Logo */
+.logo {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 85px;
+}
+
+.logo img {
+    width: 145px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Navigasjon */
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+}
+
+/* Menyknapper */
+.navItem {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    width: 100%;
+    min-height: 63px;
+
+    padding: 0 12px;
+
+    background: transparent;
+    border: none;
+    border-radius: 13px;
+
+    color: white;
+
+    font-size: 18px;
+    font-weight: 600;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.navItem svg {
+    width: 25px;
+    height: 25px;
+    stroke-width: 1.7;
+    flex-shrink: 0;
+}
+
+.navItem:hover {
+    background: #14264a;
+}
+
+/* Aktiv side */
+.active {
+    background: #194ed0;
+}
+
+.active:hover {
+    background: #194ed0;
+}

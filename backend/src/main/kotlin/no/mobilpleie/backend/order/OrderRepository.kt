@@ -83,7 +83,7 @@ interface OrderRepository : JpaRepository<Orders, Long> {
             c.address AS customer_address,
 
             -- Tjenester
-            
+            sp.fiken_product_id AS fiken_product_id,
             sp.id AS service_price_id,
             sp.price AS service_price,
             sp.duration_minutes,
@@ -168,15 +168,59 @@ interface OrderRepository : JpaRepository<Orders, Long> {
 
     @Query(
         """
-            SELECT * FROM orders
-            INNER JOIN customers ON orders.customer_id = customers.id
-            WHERE orders.id = :id
+              SELECT
+            -- Ordre
+            o.id AS order_id,
+            o.created_at AS order_created_at,
+            o.car_model,
+            o.car_size,
+            o.status AS order_status,
+            o.discount,
+            o.notes,
+            o.appointment_at,
+            o.service_address,
+
+            -- Kunde
+            c.id AS customer_id,
+            c.name AS customer_name,
+            c.phone_number AS customer_phone,
+            c.email AS customer_email,
+            c.address AS customer_address,
+
+            -- Tjenester
+            sp.fiken_product_id AS fiken_product_id,
+            sp.id AS service_price_id,
+            sp.price AS service_price,
+            sp.duration_minutes,
+            s.id AS service_id,
+            s.name AS service_name
+
+            -- E-post
+            
+
+        FROM orders AS o
+
+        LEFT JOIN customers AS c
+            ON o.customer_id = c.id
+
+        LEFT JOIN order_items AS oi
+            ON o.id = oi.order_id
+
+        LEFT JOIN service_prices AS sp
+            ON oi.service_price_id = sp.id
+
+        LEFT JOIN services AS s
+            ON sp.service_id = s.id
+
+        
+            WHERE o.id = :id;
+
         """,
         nativeQuery = true
     )
     fun getOrder(
         @Param("id") id: Int
-    ): SingleOrder
+    ): List<OrderRow>
     
     
 

@@ -1,7 +1,59 @@
+.body {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+}
+
+
 .stats {
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
     padding: 20px;
     gap: 20px;
+}
+
+.ordersContainer {
+    
+}
+
+.container {
+    box-shadow: var(--standardBoxShadow);
+    border: var(--standardBorder);
+}
+
+.overview_container {
+    display: grid;
+    gap: 10px;
+    padding: 10px;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+}
+
+
+
+
+
+
+
+
+
+.headerButtons {
+    border-radius: var(--mainRadius);
+    margin-bottom: 15px;
+    padding: 10px;
+    box-shadow: var(--standardBoxShadow);
+    border: var(--standardBorder);
+    color: var(--grey);
+}
+
+.filterButton {
+    all: unset;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: var(--mainRadius);
+    color: var(--grey);
+}
+
+.buttonActive {
+    background-color: var(--activeBlue);
+    color: white;
 }

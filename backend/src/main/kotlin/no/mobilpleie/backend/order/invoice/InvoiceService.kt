@@ -2,38 +2,57 @@ package no.mobilpleie.backend.order.invoice
 
 import org.springframework.stereotype.Service
 import no.mobilpleie.backend.order.OrderRepository
-import no.mobilpleie.backend.order.SingleOrder
+import no.mobilpleie.backend.order.OrderResponse
+import no.mobilpleie.backend.order.OrderService
 
 @Service
 class InvoiceService(
     private val fikenClient: FikenClient,
-    private val orderRepository: OrderRepository
+    private val orderRepository: OrderRepository,
+    private val orderService: OrderService
 ) {
 
     fun createDraft(orderId: Int): InvoiceResponse {
-        val order: SingleOrder = orderRepository.getOrder(orderId)
-        val invoiceProducts: List<InvoiceDraftLine> = listOf(
-            InvoiceDraftLine(
-                description = "Innvendig bilpleie",
-                unitPrice = 1500.0,
-                vatType = "OUTSIDE",
-                quantity = 1.0
-                
-            )
-        )
+        val order: OrderResponse = orderService.getOrder(orderId)
+        val invoiceProducts: List<Long> = order.services.map { service ->
+            service.fiken_product_id
+        }
         
 
         //Sjekker om kunde finnes med å bruke fikenClient klassen sine metoder
-        val customerId = fikenClient.getCustomerIdByEmail(order.email)
+
+        
+
+                // Hent kundeinformasjon
+        val customerInfo = order.customer
+            ?: throw RuntimeException("Ordren mangler kundeinformasjon")
+
+        // Hent e-post
+        val email = customerInfo.email
+            ?: throw RuntimeException("Kunden mangler e-postadresse")
+
+        val name = customerInfo.name
+            ?: throw RuntimeException("Kunden mangler navn")
+
+        val phone = customerInfo.phone
+            ?: throw RuntimeException("Kunden mangler telefonnummer")
+
+        val address = customerInfo.address
+            ?: throw RuntimeException("Kunden mangler adresse")
+
+
+
+
+        val customerId = fikenClient.getCustomerIdByEmail(email)
         ?: run {
             val customer = FikenContactRequest(
-                name = order.name,
-                email = order.email,
-                phoneNumber = order.phone_number,
+                name = name,
+                email = email,
+                phoneNumber = phone,
                 customer = true,
                 
                 address = Address(
-                    streetAddress = order.address,
+                    streetAddress = address,
                     
                     
                     country = "Norway"
@@ -48,7 +67,15 @@ class InvoiceService(
         }
 
 
-
+        val invoiceLines: List<InvoiceDraftLine> = order.services.map { service ->
+            InvoiceDraftLine(
+                productId = service.fiken_product_id,
+                description = service.serviceName ?: "Bilpleietjeneste",
+                   
+                vatType = "OUTSIDE",
+                quantity = 1.0
+            )
+        }
 
 
 
@@ -58,8 +85,10 @@ class InvoiceService(
             daysUntilDueDate = 14,
             currency = "NOK",
             type = "invoice",
-            lines = invoiceProducts
+            lines = invoiceLines
         )
+
+        
 
         return fikenClient.createDraft(invoiceDraftRequest)
         
@@ -67,6 +96,13 @@ class InvoiceService(
         // 5. Hent fakturautkastet
 
         
+    }
+
+
+
+
+    fun getServiceDetails(): List<ProductResponse> {
+        return fikenClient.getServices()
     }
 }
 

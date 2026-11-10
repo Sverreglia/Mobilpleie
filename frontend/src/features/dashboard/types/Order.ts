@@ -13,10 +13,10 @@ interface OrderService {
 export default interface Order {
     orderId: number;
     created_at: string;
-    appointment_at: string;
+    appointmentAt: string;
     carModel: string;
-    status: string;
     discount: number;
+    orderStatus: string;
 
     //Produkter
     services: Product[];

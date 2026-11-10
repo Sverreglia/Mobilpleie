@@ -1,8 +1,25 @@
-import { CalendarDays, Clock, MoreVertical } from "lucide-react";
+import { CalendarDays, Clock, ChevronRight } from "lucide-react";
 import styles from "./orderCard.module.css";
 import type Order from "@/features/dashboard/types/Order"
 
-function OrderCard({ order }: { order: Order }){
+interface OrderCardProps {
+  order: Order;
+  showOrder: (order: Order) => void;
+}
+
+function OrderCard({ order, showOrder }: OrderCardProps) {
+
+  function translateStatus(status: string): string {
+        const translations: Record<string, string> = {
+            upcoming : "Kommende",
+            completed : "Fullført",
+            cancelled : "Avbestilt"
+        }
+
+        return translations[status];
+    }
+
+
   return (
     <div className={styles.container}>
 
@@ -35,7 +52,7 @@ function OrderCard({ order }: { order: Order }){
       <div className={styles.time}>
         <div className={styles.scheduleItem}>
           <CalendarDays size={20} />
-          <span>{order.appointment_at}</span>
+          <span>{order.appointmentAt}</span>
         </div>
 
         <div className={styles.scheduleItem}>
@@ -48,10 +65,10 @@ function OrderCard({ order }: { order: Order }){
       <div className={styles.payment}>
         <h2>{order.price}</h2>
 
-        <span className={styles.status}>Fullført</span>
+        <span className={`${styles.status} ${styles[order.orderStatus]}`}>{translateStatus(order.orderStatus)}</span>
 
-        <button className={styles.menuButton}>
-          <MoreVertical size={20} />
+        <button className={styles.menuButton} onClick={()=>showOrder(order)} >
+          <ChevronRight size={20} />
         </button>
       </div>
 

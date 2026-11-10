@@ -113,12 +113,27 @@
 }
 
 .status {
-    background: #eaf8ef;
-    color: #159447;
+    
     padding: 7px 11px;
     border-radius: 8px;
     font-size: 12px;
     font-weight: 700;
+}
+
+.completed {
+    background: var(--greenBackground);
+    color: var(--green);
+}
+
+.cancelled {
+
+    color: var(--status-red);
+    background: var(--status-red-back);
+}
+
+.upcoming {
+    color: var(--status-blue);
+    background: var(--status-blue-back)
 }
 
 .menuButton {

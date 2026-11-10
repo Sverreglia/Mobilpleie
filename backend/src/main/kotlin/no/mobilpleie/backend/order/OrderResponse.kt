@@ -32,6 +32,7 @@ data class CustomerResponse(
 data class ServiceResponse(
     // val servicePriceId: Long?,
     // val serviceId: Long?,
+    val fiken_product_id: Long,
     val serviceName: String?,
     val price: Double?,
     val durationMinutes: Int?

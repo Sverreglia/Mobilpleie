@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Value
 import org.springframework.http.MediaType
 import org.springframework.stereotype.Service
 import org.springframework.web.client.RestClient
+import org.springframework.core.ParameterizedTypeReference
 
 @Service
 class FikenClient(
@@ -106,5 +107,25 @@ class FikenClient(
         .retrieve()
         .body(InvoiceResponse::class.java)
         ?: throw RuntimeException("Fiken returnerte ikke noe fakturautkast")
+    }
+
+
+
+
+    fun getServices(): List<ProductResponse> {
+        return client.get()
+            .uri { uriBuilder ->
+                uriBuilder
+                    .scheme("https")
+                    .host("api.fiken.no")
+                    .path("/api/v2/companies/{companySlug}/products")
+                    .queryParam("page", 0)
+                    .queryParam("pageSize", 100)
+                    .build(companySlug)
+            }
+            .header("Authorization", "Bearer $apiToken")
+            .retrieve()
+            .body(object : ParameterizedTypeReference<List<ProductResponse>>() {})
+            ?: throw RuntimeException("Tom respons fra Fiken")
     }
 }
