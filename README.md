@@ -15,6 +15,6 @@
 - Migrering fra ren HTML, JavaScript og CSS til React rammeverk v.b.a TypeScript
 - Fullstendig refaktorering
 
-### Nettside
+### Nettsiden under er den gamle
 
 Lenke: [mobilpleie.no](https://mobilpleie.no)
