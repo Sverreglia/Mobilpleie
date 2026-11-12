@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.CrossOrigin
 
+
 data class UpdateOrderStatus(
     val status: String
 )
@@ -108,7 +109,7 @@ class OrderController(
 
 
 
-    @PatchMapping("/update/{id}")
+    @PatchMapping("/order/update/{id}")
     fun updateOrder(
         @PathVariable id: Int,
         @RequestBody request: UpdateOrderStatus

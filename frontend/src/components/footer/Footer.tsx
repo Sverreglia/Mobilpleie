@@ -1,5 +1,13 @@
-import navigation from './../data/navigation'
-import styles from "./../styles/Footer.module.css";
+//Style
+import navigation from '@/data/navigation';
+
+//Data
+import styles from "./Footer.module.css";
+
+
+
+
+
 
 function Footer() {
     return (

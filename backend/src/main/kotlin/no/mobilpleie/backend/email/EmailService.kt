@@ -27,16 +27,13 @@ class EmailService (
             context: Context
         ) {
 
-            // Hent kundens e-postadresse
             val to = order.customer?.email
                 ?: throw IllegalStateException("Kunden mangler e-postadresse")
-            // Behandle HTML-malen
             val htmlContent = templateEngine.process(
                 templateName,
                 context
             )
 
-            // Opprett e-posten
             val message = mailSender.createMimeMessage()
             val helper = MimeMessageHelper(message, true, "UTF-8")
 
@@ -45,7 +42,6 @@ class EmailService (
             helper.setSubject(subject)
             helper.setText(htmlContent, true)
 
-            // Send e-posten
             mailSender.send(message)
         }
 
@@ -54,16 +50,13 @@ class EmailService (
         fun sendThankYouMail(order: OrderResponse) {
                     // Hent ordren fra databasen
 
-            // Opprett kontekst for Thymeleaf
             val context = Context()
 
-            // Legg kundenavnet inn i konteksten
             context.setVariable("customerName", order.customer?.name)
 
             
 
 
-            //Bruker send epost
             sendHtmlEmail(
                 order=order,
                 subject="Takk for at du valgte oss!",
@@ -74,19 +67,13 @@ class EmailService (
 
 
         fun sendOrderConfirmation(order: OrderResponse) {
-                    // Hent ordren fra databasen
             
 
-            // Opprett kontekst for Thymeleaf
             val context = Context()
 
-            // Legg kundenavnet inn i konteksten
             context.setVariable("order", order)
 
             
-
-
-            //Bruker send epost
             sendHtmlEmail(
                 order=order,
                 subject="Takk for din bestilling.",

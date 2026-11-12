@@ -3,9 +3,12 @@ package no.mobilpleie.backend.email
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 import no.mobilpleie.backend.application.OrderApplicationService
+import org.springframework.web.bind.annotation.CrossOrigin
+
 
 @RestController
 @RequestMapping("/api/email/send")
+@CrossOrigin(origins = ["http://localhost:5173"])
 class EmailController(
     private val orderApplicationService: OrderApplicationService
 ) {

@@ -44,6 +44,7 @@ interface OrderRepository : JpaRepository<Orders, Long> {
                 sp.duration_minutes
             FROM service_prices AS sp
             WHERE sp.service_id IN (:products)
+            AND sp.vehicle_size_id = :carSize
            
         """,
         nativeQuery = true
@@ -51,6 +52,7 @@ interface OrderRepository : JpaRepository<Orders, Long> {
     fun insertNewServiceLines(
         @Param("orderId") orderId: Int,
         @Param("products") products: List<Long>,
+        @Param("carSize") carSize: Int
     ): Int
 
 
@@ -150,7 +152,7 @@ interface OrderRepository : JpaRepository<Orders, Long> {
 
 
 
-    
+
 
     @Modifying
     @Query (

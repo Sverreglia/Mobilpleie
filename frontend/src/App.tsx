@@ -1,13 +1,13 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 
-import Header from './components/Header';
-import Footer from './components/Footer';
+import Header from './components/header/Header';
+import Footer from './components/footer/Footer';
 
-import Order from './pages/Order';
+import Order from './pages/order/Order';
 
-import Home from './pages/Home';
+import Home from './pages/home/home';
 
-import Admin from './pages/Admin';
+import Admin from './pages/admin/Admin';
 
 import './styles/variables.css'
 import './styles/fonts.css';

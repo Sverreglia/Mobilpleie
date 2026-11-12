@@ -1,11 +1,11 @@
 
-import OrderForm from "../components/OrderForm";
-import ServiceContainer from "../components/order/ServiceContainer";
+import OrderForm from "@/features/booking/components/orderForm/OrderForm";
+import ServiceContainer from "@/features/booking/components/serviceContainer/ServiceContainer";
 import { useState, useEffect } from "react";
-import styles from "../styles/Order.module.css";
+import styles from "./Order.module.css";
 
-import services from '../data/services';
-import type Service from '../data/Service';
+import services from '@/data/services';
+import type Service from '@/data/Service';
 
 
 

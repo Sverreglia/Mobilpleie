@@ -1,6 +1,8 @@
-import styles from './../styles/Header.module.css';
-import navigation from '../data/navigation';
+//Styling
+import styles from './Header.module.css';
 
+//Data
+import navigation from '@/data/navigation';
 
 
 function Header() {

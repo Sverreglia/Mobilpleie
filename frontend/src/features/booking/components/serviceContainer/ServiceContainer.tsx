@@ -1,5 +1,5 @@
-import styles from "./../../styles/serviceContainer.module.css";
-import type Service from "./../../data/Service";
+import styles from "./serviceContainer.module.css";
+import type Service from "@/data/Service";
 
 
 

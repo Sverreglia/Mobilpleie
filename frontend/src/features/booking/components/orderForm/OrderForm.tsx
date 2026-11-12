@@ -3,25 +3,43 @@ import type { SubmitEvent } from "react";
 import { useState } from "react";
 
 import type { ChangeEvent } from "react";
-import styles from './../styles/OrderForm.module.css';
-import { sendBestilling } from "../api/bestillingAPI";
-import { checkRegNummer } from "../api/get/checkRegNummer";
-import type Service from "./../data/Service"
+import styles from './OrderForm.module.css';
+import { sendBestilling } from "@/api/post/bestillingAPI";
+import { checkRegNummer } from "@/api/get/checkRegNummer";
+import services from "@/data/services"
+
+import type Service from "@/data/Service"
+
+
+import AdditionalService from "../additionalService/additionalService";
 
 interface OrderFormProps {
     onClose: () => void;
     selectedService: Service;
 }
 
+
+
 function OrderForm({ onClose, selectedService }: OrderFormProps) {
     const [carModel, setCarModell] = useState("");
     const [currentStep, setCurrentStep] = useState(0);
+    const [selectedServices, setSelectedService] = useState<number[]>([selectedService.id]);
+
+    function resetSelectedServices() {
+        setSelectedService([]);
+    }
+
+    {/*Lager en hjelpefunksjkon slik at å sette inn nye id i lista er enklere syntaks. lista må opprettes på nytt for at useState skal fungerer*/}
+    function addService(id: number) {
+        setSelectedService(prev => [...prev, id]);
+    }
+    
 
     const orderSteps = [
         <div className={styles["order-container"]}>
             <div>
                 <h2>Tjeneste</h2>
-                <button onClick={onClose}>Bytt tjeneste</button>
+                <button onClick={() => {onClose(); resetSelectedServices();}}>Bytt tjeneste</button>
             </div>
 
             
@@ -34,7 +52,13 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
 
                 <div>
                     <p>{selectedService.description}</p>
-                    <input type="hidden" name="products" placeholder="Tjeneste" value={selectedService.id} />
+
+                    {/*Når bruker trykker på flere tjenester, oppdateres denne lista med input*/}
+                    {selectedServices?.map((service) => (
+                            <input type="hidden" value={service}></input>
+                    ))
+                        
+                    }
                 </div>
 
                 <div>
@@ -59,8 +83,21 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
 
         <div className={styles["order-container"]}>
             <h2>Ønsker du noe ekstra?</h2>
-            <div>
-                {/* <input></input> */}
+            <div className={styles.additionalServiceContainer}>
+                {services.map((service) => (
+                    <AdditionalService
+                        key={service.id}
+                        service={service}
+                        size="mellomstor"
+                        onClick={() => addService(service.id)}
+
+                        />
+                    ))}
+                        
+                        
+                            
+                        
+                       
             </div>
         </div>,
 

@@ -1,17 +1,12 @@
 package no.mobilpleie.backend.detailingService
 
-import java.math.BigDecimal
-
-
-interface ServiceDetails {
-    val id: Long
-    val price: BigDecimal
-    val durationMinutes: Long
-    val serviceId: Long
-    val serviceName: String
-    val vehicleSizeId: Long
-    val vehicleName: String
-}
-   
-
-
+data class ServiceDetails1(
+    // val servicePriceId: Long?,
+    // val serviceId: Long?,
+    val bulletpoints: String? = null,
+    val description: String? = null,
+    val fiken_product_id: Long,
+    val serviceName: String?,
+    val price: Double?,
+    val durationMinutes: Int?
+)

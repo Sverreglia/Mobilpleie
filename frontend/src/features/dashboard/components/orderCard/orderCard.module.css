@@ -13,6 +13,8 @@
     margin-bottom: 14px;
 }
 
+/* Felles styling */
+
 .customer,
 .car,
 .time,
@@ -22,7 +24,8 @@
     min-width: 0;
 }
 
-/* Vertikale skillelinjer */
+/* Skillelinjer */
+
 .customer::after,
 .car::after,
 .time::after {
@@ -36,6 +39,7 @@
 }
 
 /* Kunde */
+
 .customer h3 {
     font-size: 16px;
     color: #172033;
@@ -49,6 +53,7 @@
 }
 
 /* Booking-ID */
+
 .bookingId {
     display: inline-block;
     background: #f1f5ff;
@@ -60,6 +65,7 @@
 }
 
 /* Bil */
+
 .car h3 {
     font-size: 16px;
     color: #172033;
@@ -71,6 +77,7 @@
 }
 
 /* Tjenester */
+
 .service {
     display: inline-flex;
     background: #eef4ff;
@@ -82,11 +89,24 @@
     margin: 4px;
 }
 
+/* Ekstrainformasjon */
+
+.extraInfo {
+    display: block;
+}
+
 /* Tidspunkt */
+
 .time {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    gap: 15px;
+}
+
+.timeInner {
+    display: flex;
+    flex-direction: column;
     gap: 15px;
 }
 
@@ -99,6 +119,7 @@
 }
 
 /* Pris og status */
+
 .payment {
     display: flex;
     flex-direction: column;
@@ -113,7 +134,6 @@
 }
 
 .status {
-    
     padding: 7px 11px;
     border-radius: 8px;
     font-size: 12px;
@@ -126,24 +146,38 @@
 }
 
 .cancelled {
-
     color: var(--status-red);
     background: var(--status-red-back);
 }
 
 .upcoming {
     color: var(--status-blue);
-    background: var(--status-blue-back)
+    background: var(--status-blue-back);
 }
 
-.menuButton {
+/* Utvid-knapp */
+
+.dropdownButton {
+    background: #ededee;
     border: none;
-    background: transparent;
-    color: #738096;
+    border-radius: 24px;
+    padding: 10px 18px;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chevron {
+    transition: transform 0.35s ease-in-out;
+}
+
+.rotated {
+    transform: rotate(90deg);
 }
 
 /* Nettbrett */
+
 @media (max-width: 1000px) {
     .container {
         grid-template-columns: 1fr 1fr;
@@ -164,19 +198,29 @@
     }
 }
 
+
+.actions {
+    display: none;
+}
+
 /* Mobil */
-@media (max-width: 600px) {
+
+@media (max-width: 800px) {
+
     .container {
-        display: flex;
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
     }
 
     .customer,
     .car,
     .time,
     .payment {
-        padding: 17px;
+        padding: 14px;
+        min-width: 0;
     }
+
+    /* Fjern skillelinjer */
 
     .customer::after,
     .car::after,
@@ -184,29 +228,106 @@
         display: none;
     }
 
+    /* Kunde og bil */
+
     .customer,
-    .car,
-    .time {
+    .car {
         border-bottom: 1px solid #edf0f5;
     }
 
+    .customer h3,
+    .car h3 {
+        font-size: 14px;
+    }
+
+    /* Skjul telefon, adresse og tjenester */
+
+    .extraInfo {
+        display: none;
+    }
+
+    /* Tidspunkt: skjult som standard */
+
+    .time {
+        display: grid;
+        grid-template-rows: 0fr;
+        padding-top: 0;
+        padding-bottom: 0;
+        border: none;
+        overflow: hidden;
+        transition:
+            grid-template-rows 0.35s ease-in-out,
+            padding 0.35s ease-in-out;
+    }
+
+    .timeInner {
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    /* Åpnet kort */
+
+    .expanded .time {
+        grid-template-rows: 1fr;
+        padding: 14px;
+        border-top: 1px solid #edf0f5;
+    }
+
+    .expanded .extraInfo {
+        display: block;
+    }
+
+    .actions {
+        display: none;
+    }
+    .expanded .actions {
+        display: block;
+    }
+
+    /* Pris og status vises alltid */
+
     .payment {
+        grid-column: 1 / -1;
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
+        border-top: none;
+        flex-wrap: wrap;
+    }
+
+    .payment h2 {
+        font-size: 18px;
+    }
+
+    /* Tidspunkt */
+
+    .scheduleItem {
+        font-size: 11px;
+        gap: 6px;
+    }
+
+    .scheduleItem span {
+        overflow-wrap: anywhere;
+    }
+
+    /* Utvidet betaling */
+
+    .expanded .payment {
+        border-top: 1px solid #edf0f5;
+    }
+
+    /* Pilen */
+
+    .dropdownButton {
+        display: flex;
     }
 }
 
+/* Respekter redusert animasjon */
 
-
-
-
-.dropdownButton {
-  background: #ededee;
-  border: none;
-  border-radius: 24px;
-  padding: 10px 18px;
-  font-size: 17px;
-  cursor: pointer;
-  display: flex;
+@media (prefers-reduced-motion: reduce) {
+    .chevron,
+    .time {
+        transition: none;
+    }
 }

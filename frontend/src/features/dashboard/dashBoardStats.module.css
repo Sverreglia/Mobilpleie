@@ -57,3 +57,33 @@
     background-color: var(--activeBlue);
     color: white;
 }
+
+
+/*Mobile*/
+/* Ipad */
+@media (max-width: 1200px) {
+
+    .body {
+    
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+
+
+    .sidebarWrapper {
+        display: none;
+    }
+
+
+
+}
+
+@media (max-width: 800px) {
+    .orderContainerMobile {
+        display: none;
+    }
+
+    .overview_container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

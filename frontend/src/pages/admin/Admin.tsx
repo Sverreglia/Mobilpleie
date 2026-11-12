@@ -1,15 +1,10 @@
 
-import DashBoardStats from "@/features/dashboard/DashboardStats";
+import DashBoardStats from "@/features/dashboard/DashBoard";
 
 function Admin() {
     return (
         <>
             <DashBoardStats/>
-
-
-
-
-
         </>
     )
 }

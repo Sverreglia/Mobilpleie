@@ -71,7 +71,11 @@ class OrderService (
         //INsert order i tabell
         val orderId: Int = orderRepository.save(order).id!!
         
-        orderRepository.insertNewServiceLines(orderId, services.map { it.serviceId })
+        orderRepository.insertNewServiceLines(
+            orderId, 
+            services.map { it.serviceId },
+            request.carSize
+            )
         
 
         //Send email ---> 
