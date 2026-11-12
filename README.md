@@ -4,17 +4,18 @@
 
 ### Prosjektstruktur
 
-- Frontend: React og TypeScript
-- Backend: Kotlin og Spring Boot
+* Frontend: React og TypeScript
+* Backend: Kotlin og Spring Boot
 
 ### Oppgaver:
 
-- Bruke spring boot rammeverk til å lage API endepunkter som skal returnere JSON til bruker, samt ta imot bestillinger og lagre i database
-- Kunder skal kunne finne bilmerke, modell og størrelse v.b.a statens vegvesen sitt API for registreringsnummer. 
-- Admin-panel som skal vise alle ordrer, inneholde filtrerings-funksjon, samt kunne opprette et utkast av faktura som deretter kommuniserer med Fiken API-faktura endepunkt
-- Migrering fra ren HTML, JavaScript og CSS til React rammeverk v.b.a TypeScript
-- Fullstendig refaktorering
+* Bruke spring boot rammeverk til å lage API endepunkter som skal returnere JSON til bruker, samt ta imot bestillinger og lagre i database
+* Kunder skal kunne finne bilmerke, modell og størrelse v.b.a statens vegvesen sitt API for registreringsnummer.
+* Admin-panel som skal vise alle ordrer, inneholde filtrerings-funksjon, samt kunne opprette et utkast av faktura som deretter kommuniserer med Fiken API-faktura endepunkt
+* Migrering fra ren HTML, JavaScript og CSS til React rammeverk v.b.a TypeScript
+* Fullstendig refaktorering
 
-### Nettside
+### Utdatert nettside
 
 Lenke: [mobilpleie.no](https://mobilpleie.no)
+
