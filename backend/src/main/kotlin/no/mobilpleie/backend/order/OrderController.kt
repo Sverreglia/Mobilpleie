@@ -44,7 +44,7 @@ data class CreateInvoiceRequest(
 @CrossOrigin(
     origins = [
         "http://localhost:5173",
-        "https://mobilpleie.no/ny/admin/"
+        "https://mobilpleie.no"
     ]
 )
 

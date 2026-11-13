@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.CrossOrigin
 @CrossOrigin(
     origins = [
         "http://localhost:5173",
-        "https://mobilpleie.no/ny/admin/"
+        "https://mobilpleie.no"
     ]
 )
 class EmailController(

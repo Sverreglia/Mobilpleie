@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.PathVariable
 @CrossOrigin(
     origins = [
         "http://localhost:5173",
-        "https://mobilpleie.no/ny/bestill/"
+        "https://mobilpleie.no"
     ]
 )
 class BilController(
