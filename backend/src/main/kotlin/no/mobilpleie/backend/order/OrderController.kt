@@ -74,6 +74,10 @@ class OrderController(
     }
 
 
+
+    //API ENDEPUNKTER UNDER SKAL KUN VÆRE TILGJENGELIGE FOR ADMIN SIDE
+
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/invoice")
     fun createInvoiceDraft(
         @RequestBody request: CreateInvoiceRequest
@@ -107,6 +111,7 @@ class OrderController(
 
 
     @GetMapping("/order/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     fun getOrder(
         @PathVariable id: Int
     ): OrderResponse {
@@ -118,6 +123,7 @@ class OrderController(
 
 
     @PatchMapping("/order/update/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     fun updateOrder(
         @PathVariable id: Int,
         @RequestBody request: UpdateOrderStatus
@@ -131,6 +137,7 @@ class OrderController(
 
 
     @DeleteMapping("delete/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     fun DeleteOrder(
         @PathVariable id: Int,
     ) {
