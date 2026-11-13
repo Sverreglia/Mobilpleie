@@ -21,34 +21,28 @@ function AppLayout() {
 
 
   return (
-      //Fjerner footer og header når bruker er på Admin side
-       <>
-            {!isAdmin && <Header />}
+    <>
+        {!isAdmin && <Header />}
 
-            <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/priser" element={<Home />} />
-                <Route path="/bestill" element={<Order />} />
-                <Route path="/om-oss" element={<Home />} />
-                <Route path="/referanser-anmeldelser" element={<Home />} />
+        <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/bestill/" element={<Order />} />
+        <Route path="/tjenester-priser/" element={<Home />} />
+        <Route path="/kontakt/" element={<Home />} />
+        <Route path="/referanser-anmeldelser/" element={<Home />} />
+        <Route path="/om-oss/" element={<Home />} />
 
-                <Route path="/admin" element={<Admin />} />
-            </Routes>
+        <Route path="/admin/" element={<Admin />} />
+        </Routes>
 
-            {!isAdmin && <Footer />}
-        </>
-      
-    
-   
-
-
-
-  )
+        {!isAdmin && <Footer />}
+    </>
+    );
 }
 
 function App() {
     return (
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.PROD ? "/ny" : "/"}>
             <AppLayout />
         </BrowserRouter>
     );

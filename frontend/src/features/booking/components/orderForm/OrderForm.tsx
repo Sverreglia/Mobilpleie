@@ -7,6 +7,7 @@ import styles from './OrderForm.module.css';
 import { sendBestilling } from "@/api/post/bestillingAPI";
 import { checkRegNummer } from "@/api/get/checkRegNummer";
 import services from "@/data/services"
+import validateForm from "@/features/booking/utilities/validate"
 
 import type Service from "@/data/Service"
 
@@ -24,28 +25,60 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
     const [carModel, setCarModell] = useState("");
     const [currentStep, setCurrentStep] = useState(0);
     const [selectedServices, setSelectedService] = useState<number[]>([selectedService.id]);
+    const [carSize, setCarSize] = useState(1);
+    let total = 0;
 
     function resetSelectedServices() {
         setSelectedService([]);
     }
 
     {/*Lager en hjelpefunksjkon slik at å sette inn nye id i lista er enklere syntaks. lista må opprettes på nytt for at useState skal fungerer*/}
+    {/*Dersom bruker trykker flere ganger på samme tjenste blir den toglet av og på*/}
     function addService(id: number) {
-        setSelectedService(prev => [...prev, id]);
+        
+        if (selectedServices.includes(id)) {
+            setSelectedService(prev => prev.filter(item => item !== id));
+
+        } else {
+            setSelectedService(prev => [...prev, id]);
+        }
+
+        
+
+        
+        
     }
+
+    for (const id of selectedServices) {
+            const service = services.find(service => service.id === id);
+            const mapToId = carSize === 1 ? "mellomstor": carSize === 2 ? "stor" : "mellomstor";
+            if (service) {
+                total += service.cost.size[mapToId].price;
+            }
+        }
+
+
+    
+
+
+    {/*Beregner total*/}
+    
+
+
+
     
 
     const orderSteps = [
-        <div className={styles["order-container"]}>
-            <div>
+        <div className={styles.orderContainer}>
+            <div className={styles.selectedServiceContainer}>
                 <h2>Tjeneste</h2>
-                <button onClick={() => {onClose(); resetSelectedServices();}}>Bytt tjeneste</button>
+                <button className={styles.backButton} onClick={() => {onClose(); resetSelectedServices();}}>Bytt tjeneste</button>
             </div>
 
             
             <div>
                 {/* Infromasjon om tjenste */}
-                <div>
+                <div className={styles.serviceInfo}>
                     <h2 >{selectedService.name}</h2>
                     <h2>{selectedService.cost.size.mellomstor.price},-</h2>
                 </div>
@@ -81,15 +114,17 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
         </div>,
 
 
-        <div className={styles["order-container"]}>
+        <div className={styles.orderContainer}>
             <h2>Ønsker du noe ekstra?</h2>
+            <div className={styles.summaryDivider}></div>
             <div className={styles.additionalServiceContainer}>
-                {services.map((service) => (
+                {services.filter(service => !selectedServices.includes(service.id))
+                .map((service) => (
                     <AdditionalService
                         key={service.id}
                         service={service}
                         size="mellomstor"
-                        onClick={() => addService(service.id)}
+                        OnClick={() => addService(service.id)}
 
                         />
                     ))}
@@ -103,23 +138,29 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
 
 
 
-        <div className={styles["order-container"]}>
+        <div className={styles.orderContainer}>
             <h2>Bilinformasjon</h2>
+            <div className={styles.summaryDivider}></div>
             <input type="text" name="carModel" placeholder="Bilmodell" className={styles.carModel} value={carModel.toLowerCase()} onChange={(e) => setCarModell(e.target.value)} />
 
-            <input type="number" name="carSize" placeholder="Bilstørrelse" value="1"  />
+            <input type="hidden" name="carSize" placeholder="Bilstørrelse" value="1"  />
             <input type='text' name="plate" placeholder='Reg nummmer' onChange={handleRegnummerChange}></input>
+            <input type='text' placeholder='Bilstørrelse' value={carSize === 1 ? "Mellomstor" : carSize === 2 ? "Stor" : ""} readOnly disabled></input>
+
 
         </div>,
 
-        <div className={styles["order-container"]}>
-            <h2>Når passer det?</h2>
+        <div className={styles.orderContainer}>
+            <h2>Når passer det</h2>
+            <div className={styles.summaryDivider}></div>
             <input type="datetime-local" name="appointmentAt" />
             
         </div>,
 
-        <div className={styles["order-container"]}>
-            <h2>Informasjon</h2>
+        <div className={styles.orderContainer}>
+            
+            <h2>Kontaktinformasjon</h2>
+            <div className={styles.summaryDivider}></div>
             <div>
 
                 
@@ -131,10 +172,11 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
                 
 
                 {/* Melding */}
+                <input type="text" name="name" placeholder="Ola Nordmann" />
                 <input type="text" name="message" placeholder="Melding" />
 
                 {/* Kunde */}
-                <input type="text" name="name" placeholder="Ola Nordmann" />
+                
                 <input type="text" name="address" placeholder="Eksempelveien 123" />
                 <input type="tel" name="number" placeholder="12345678" />
                 <input type="email" name="email" placeholder="ola@example.com" />
@@ -142,16 +184,16 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
             </div>
         </div>,
 
-        <div className={styles["order-container"]}>
+        <div className={styles.orderContainer}>
             <h2>Bekreft booking</h2>
             <label>
-                <input type="checkbox" name="termsAccepted"/>
-                Aksepterer du vilkår?
+                <input type="hidden" name="termsAccepted" value="true" defaultChecked/>
+                
 
             </label>
             <label>
-                <input type="checkbox" name="utilitesConfirmed"/>
-                Har du vann og strøm?
+                <input type="hidden" name="utilitesConfirmed" value="true" defaultChecked/>
+                
             </label>
             
             <input type="submit" value="Send bestilling"></input>
@@ -167,10 +209,17 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
 
         const formData = new FormData(event.currentTarget);
         console.log(Object.fromEntries(formData.entries()));
+
+        if (validateForm(formData)) {
+            await sendBestilling(formData);
+
+        }
         //Se bestillingAPI.ts for informasjon 
-        await sendBestilling(formData);
 
     }
+
+
+   
 
 
 
@@ -182,6 +231,9 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
 
         if (regInput.length == 7) {
             const data = await checkRegNummer(regInput);
+            
+            setCarSize(data.carSize)
+            
             setCarModell(`${data.merke} ${data.modell}`);
 
             console.log(data.merke);
@@ -194,13 +246,23 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
     }
 
 
+
+    function nextStep() {
+        setCurrentStep(prev => Math.min(prev + 1, orderSteps.length - 1));
+    }
+
+    function previousStep() {
+        setCurrentStep(prev => Math.max(prev - 1, 0));
+    }
+
+
     
 
 
     return (
         <div>
 
-            <form className={styles["form"]} onSubmit={handleSubmit}> 
+            <form className={styles["form"]} onSubmit={handleSubmit} noValidate> 
                 <section>
                     {orderSteps.map((step, index) => (
                         <div
@@ -222,18 +284,48 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
                 
 
                 <section>
-                    <div className={styles["order-container"]}>
-                        <h2>Oppsumering</h2>
-                        <div>
-                            <input></input>
-                        </div>
+                    <div className={`${styles.orderContainer} ${styles.summary}`}>
+                        <h2>Sammendrag</h2>
+                            <div>
+                                {selectedServices.map(id => {
+                                    const service = services.find(service => service.id === id);
+                                    if (!service) return null;
+                                    return (
+                                        <div className={styles.summaryRow}>
+                                            <span className={styles.grey}>{service.name}</span>
+                                            <span>{service.cost.size["mellomstor"].price} kr</span>
+                                        </div>
+                                    )
+                                    
+                                }
+                                    
+                                    
+                                )}
+                            </div>
+                            <div className={styles.summaryDivider}></div>
+
+
+                            <div className={styles.summaryRow}>
+                                <span>Subtotal</span>
+                                <span>{total*0.8}</span>
+                            </div>
+                            <div className={styles.summaryRow}>
+                                <span>Mva</span>
+                                <span>{total*0.2}</span>
+                                </div>
+                            <div className={styles.summaryRow}>
+                                <span>Total</span>
+                                <span>{total}</span>
+                            </div>
                     </div>
                 </section>
 
             </form>
-            <button onClick={()=>setCurrentStep(currentStep-1)}>Tilbake</button>
-
-            <button onClick={()=>setCurrentStep(currentStep+1)}>Neste</button>
+            <div className={styles.navigationButtons}>
+                <button className={styles.backButton} onClick={previousStep} disabled={currentStep === 0}>Tilbake</button>
+                <button className={styles.nextButton} onClick={nextStep} disabled={currentStep === 5}>Neste</button>
+            </div>
+            
 
 
         </div>

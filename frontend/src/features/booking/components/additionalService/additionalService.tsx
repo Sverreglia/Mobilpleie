@@ -6,9 +6,9 @@ import styles from "./additionalService.module.css"
 
 import type Service from "@/data/Service"
 
-export default function AdditionalService({ service, size, onClick }: {service: Service, size: keyof Service["cost"]["size"], onClick: () => void;}) {
+export default function AdditionalService({ service, size, OnClick }: {service: Service, size: keyof Service["cost"]["size"], OnClick: () => void;}) {
     return (
-        <div onClick={onClick} className={styles.container}>
+        <div onClick={OnClick} className={styles.container}>
             <div className={styles.image}>
                 <p>Bilde</p>
             </div>
@@ -18,7 +18,7 @@ export default function AdditionalService({ service, size, onClick }: {service: 
             </div>
             
             <div className={styles.price}>
-                <h3>{service.cost.size[size].price}</h3>
+                <h3>{service.cost.size[size].price},-</h3>
             </div>
         </div>
 

@@ -2,7 +2,7 @@
 import styles from './Header.module.css';
 
 //Data
-import navigation from '@/data/navigation';
+import {navigation} from '@/data/navigation';
 
 
 function Header() {

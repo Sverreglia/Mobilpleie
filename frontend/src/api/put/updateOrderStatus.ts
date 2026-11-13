@@ -1,9 +1,11 @@
+const API_URL = import.meta.env.VITE_API_URL;
+
 export async function updateOrderStatus(
     orderId: number,
     status: string
 ) {
     const response = await fetch(
-        `http://localhost:8080/api/order/update/${orderId}`,
+        `${API_URL}/api/order/update/${orderId}`,
         {
             method: "PATCH",
             headers: {

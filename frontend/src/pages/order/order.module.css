@@ -80,7 +80,7 @@
     min-height: 0;
     overflow-y: auto;
 
-    padding: 24px;
+    padding: 12px clamp(16px, 7vw, 100px);
     color: #111;
 }
 

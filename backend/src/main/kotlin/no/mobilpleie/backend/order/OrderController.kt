@@ -41,7 +41,13 @@ data class CreateInvoiceRequest(
 //Normalt sett må dette gjøres manuelt i vanlig OOP, men i spring skjer det automatisk 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins = ["http://localhost:5173"])
+@CrossOrigin(
+    origins = [
+        "http://localhost:5173",
+        "https://mobilpleie.no/ny/admin/"
+    ]
+)
+
 class OrderController(
     private val orderService: OrderService,
     private val invoiceService: InvoiceService,

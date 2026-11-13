@@ -1,6 +1,6 @@
 import type Order from "../../types/Order";
 import styles from "./nextOrder.module.css"
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 interface NextOrderProps {
     order: Order;

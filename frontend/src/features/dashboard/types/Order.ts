@@ -1,13 +1,13 @@
 import type Customer from "./Customer"
 import type Product from "./Product"
 
-interface OrderService {
-    serviceName : string;
-    price : number;
-    duration : number;
+// interface OrderService {
+//     serviceName : string;
+//     price : number;
+//     duration : number;
     
 
-}
+// }
 
 
 export default interface Order {

@@ -1,7 +1,9 @@
+const API_URL = import.meta.env.VITE_API_URL;
+
 export async function createInvoiceDraft(orderId: number) {
     console.log(orderId)
     const response = await fetch(
-        "http://localhost:8080/api/invoice",
+        `${API_URL}/api/invoice`,
         {
             method: "POST",
             headers: {

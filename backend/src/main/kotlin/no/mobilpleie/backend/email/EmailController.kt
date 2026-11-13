@@ -8,7 +8,12 @@ import org.springframework.web.bind.annotation.CrossOrigin
 
 @RestController
 @RequestMapping("/api/email/send")
-@CrossOrigin(origins = ["http://localhost:5173"])
+@CrossOrigin(
+    origins = [
+        "http://localhost:5173",
+        "https://mobilpleie.no/ny/admin/"
+    ]
+)
 class EmailController(
     private val orderApplicationService: OrderApplicationService
 ) {

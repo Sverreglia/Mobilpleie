@@ -7,7 +7,12 @@ import org.springframework.web.bind.annotation.CrossOrigin
 
 @RestController
 @RequestMapping("/api/get/products")
-@CrossOrigin(origins = ["http://localhost:5173"])
+@CrossOrigin(
+    origins = [
+        "http://localhost:5173",
+        "https://mobilpleie.no/ny/bestill/"
+    ]
+)
 class DetailingServiceController(
     private val serviceRepository: ServiceRepository
 ) {

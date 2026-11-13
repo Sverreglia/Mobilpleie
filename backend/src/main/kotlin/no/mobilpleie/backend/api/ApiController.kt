@@ -10,7 +10,12 @@ import org.springframework.web.bind.annotation.PathVariable
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins = ["http://localhost:5173"])
+@CrossOrigin(
+    origins = [
+        "http://localhost:5173",
+        "https://mobilpleie.no/ny/bestill/"
+    ]
+)
 class BilController(
     private val bilService: BilService
 ) {

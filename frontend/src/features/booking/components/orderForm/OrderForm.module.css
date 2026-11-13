@@ -1,16 +1,18 @@
 .form {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    padding: 10px;
+    
+    gap: 20px;
 }
 
 
 
 
-.order-container {
+.orderContainer {
     border:1px solid grey;
     border-radius: var(--mainRadius);
     padding:10px;
+     min-height: 500px;
     
 }
 
@@ -24,11 +26,147 @@
 .additionalServiceContainer {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 10px;
+}
+
+
+.selectedServiceContainer {
+    display: flex;
+    justify-content: space-between;
+}
+
+
+.serviceInfo {
+    display: flex;
+    justify-content: space-between;
+}
+
+
+.orderContainer input:not([type="hidden"]) {
+    width: 100%;
+    padding: 14px 16px;
+
+    font-size: 16px;
+    font-family: inherit;
+    color: #111827;
+
+    background-color: #fff;
+    border: 1px solid #dce0e8;
+    border-radius: 9px;
+
+    outline: none;
+    box-sizing: border-box;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Placeholder */
+.orderContainer input::placeholder {
+    color: #9ca3af;
+}
+
+/* Når brukeren klikker på input */
+.orderContainer input:focus {
+    border-color: #24bfd5;
+    box-shadow: 0 0 0 3px rgba(36, 191, 213, 0.12);
+}
+
+/* Hover */
+.orderContainer input:hover {
+    border-color: #aeb8c7;
+}
+
+/* Avstand mellom inputfeltene */
+.orderContainer input:not([type="hidden"]) {
+    margin-bottom: 12px;
+}
+
+.carSizeSpan {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.2s ease;
 }
 
 
 
+.summary p {
+    
+}
 
+.summaryRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 16px;
+}
+
+.summaryRow span {
+    margin: 0;
+}
+
+.summaryRow .grey {
+    color: grey;
+}
+
+.summaryRow p:last-child {
+    text-align: right;
+    font-weight: 600;
+}
+
+
+.summaryDivider {
+    width: 100%;
+    height: 1px;
+    background-color: #e0e3e8;
+    margin: 20px 0;
+}
+
+
+
+/*Knapper*/
+.navigationButtons {
+    display: flex;
+    
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.backButton,
+.nextButton {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.backButton {
+    background: white;
+    color: #333;
+    border: 1px solid #d1d5db;
+}
+
+.backButton:hover {
+    background: #f3f4f6;
+}
+
+.nextButton {
+    background: var(--color);
+    color: white;
+    border: 1px solid var(--color);
+}
+
+.nextButton:hover {
+    opacity: 0.6;
+}
+
+.backButton:active,
+.nextButton:active {
+    transform: scale(0.97);
+}
 
 
