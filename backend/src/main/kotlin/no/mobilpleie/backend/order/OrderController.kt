@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.PathVariable
 
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.CrossOrigin
+import org.springframework.security.access.prepost.PreAuthorize
 
 
 data class UpdateOrderStatus(
@@ -97,6 +98,7 @@ class OrderController(
 
 
     @GetMapping("/orders")
+    @PreAuthorize("hasRole('ADMIN')")
     fun sendOrders(): List<OrderResponse> {
 
         return orderService.getOrders()
