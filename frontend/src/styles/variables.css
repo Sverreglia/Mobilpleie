@@ -14,6 +14,7 @@
     --standardBoxShadow:rgba(0, 0, 0, 0.08) 0px 2px 8px;
     --activeBlue: #144DCA;
 
+
     /*Status farger*/
     --status-red-back: rgb(254, 242, 242);
     --status-red: rgb(220, 38, 38);
@@ -28,4 +29,7 @@
 
     /*Standar knapp*/
     --buttonRadius: 24px;
+
+    /*Navigation*/
+    --navigation-hover:rgba(255, 255, 255, 0.479);
 }

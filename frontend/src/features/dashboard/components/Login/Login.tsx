@@ -55,7 +55,7 @@ export default function AdminLogin({ onLogin }: AdminLoginProps) {
 
     } catch (err) {
       console.error("Innloggingsfeil:", err);
-      setError("Kunne ikke kontakte serveren.");
+      setError("Kunne ikke kontakte serveren."); 
     } finally {
       setLoading(false);
     }
@@ -66,12 +66,12 @@ export default function AdminLogin({ onLogin }: AdminLoginProps) {
       <div className={styles.adminLoginCard}>
 
         <img
-          src={`${import.meta.env.BASE_URL}images/logo/logo-gjennomsiktig.png`}
+          src={`${import.meta.env.BASE_URL}images/logo/mobilpleielogo.png`}
           alt="Mobilpleie"
           className={styles.adminLoginLogo}
         />
 
-        <h1>Admin</h1>
+        <h1 hidden>Admin</h1>
 
         
 
@@ -122,7 +122,7 @@ export default function AdminLogin({ onLogin }: AdminLoginProps) {
         </form>
 
         <p className={styles.adminLoginFooter}>
-          Mobilpleie administrasjon
+          Administrasjon
         </p>
 
       </div>

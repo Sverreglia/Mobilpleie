@@ -1,19 +1,16 @@
+
 .footer {
     background-color: black;
     display: grid;
     grid-template-columns: 1fr;
     gap: 60px;
-    
+    padding: 40px 5%;
 }
-
-
 
 .footer-container {
     display: grid;
     color: white;
-    
     place-items: center;
-    
 }
 
 .footer-container h2 {
@@ -25,15 +22,7 @@
 }
 
 .footer-top {
-    grid-template-columns: repeat(2, 1fr) ;
-
-}
-
-.footer-top a {
-    
-   
-    display: block;
-    
+    grid-template-columns: repeat(2, 1fr);
 }
 
 .footer-top div {
@@ -48,7 +37,6 @@
 }
 
 .footer-top div .footer-button {
-    
     background-color: black;
     border: 1px solid white;
     padding: 10px 30px;
@@ -61,18 +49,24 @@
     color: var(--color);
 }
 
-
-
-
-
-
 .footer-middle {
+    display: grid;
     grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+.footer-middle > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
 .footer-middle ul {
     list-style-type: none;
-    padding: 0px;
+    padding: 0;
+    margin: 0;
 }
 
 .footer-middle ul li {
@@ -85,7 +79,44 @@
 }
 
 .footer-bottom {
-    grid-template-columns: 1fr;
-    
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 1px solid #444;
+    padding-top: 20px;
 }
 
+.footer-bottom a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Mobil */
+@media (max-width: 768px) {
+    .footer {
+        gap: 40px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .footer-top div {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-middle {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .footer-middle > div {
+        width: 100%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}

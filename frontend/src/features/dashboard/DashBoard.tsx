@@ -1,9 +1,9 @@
 import styles from "./dashBoardStats.module.css";
 //Liste med informasjon 
-import stats from "./data/stats"
+import { calculateOrderStats, createStatList } from "./utilities/calculateOrderStats"
 
 //Komponenter
-import Stat from "./components/Stat"
+import Stat from "./components/statistick/statistick"
 import Sidebar from "./components/sidebar/sidebar"
 import NextOrder from "./components/nextOrder/nextOrder"
 import OrderDetails from "./components/orderDetails/orderDetails"
@@ -11,7 +11,7 @@ import InvoiceDraft from "./components/invoiceDraft/invoiceDraft"
 
 
 import useOrders from "./data/orders"
-import { useState } from "react";
+import { useState, useMemo } from "react";
 
 import OrderCard from "@/features/dashboard/components/orderCard/OrderCard"
 
@@ -26,10 +26,15 @@ function DashBoardStats({ cred }: DashBoardStatsProps) {
     const [filter, setFilter] = useState("upcoming");
     const [orderDetails, setOrderDetails] = useState<Order | null>(null);
     const [showInvoiceDraft, setShowInvoiceDraft] = useState<Order | null>(null);
+    const { orders, error, loading } = useOrders(cred);
+
+    const stats = useMemo(() => {
+        return createStatList(calculateOrderStats(orders));
+    }, [orders]);
     
 
 
-    const { orders, error, loading } = useOrders(cred);
+    
     
     const filteredOrders = filterOrder();
 

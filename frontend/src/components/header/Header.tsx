@@ -1,66 +1,127 @@
-//Styling
-import styles from './Header.module.css';
-
-//Data
-import {navigation} from '@/data/navigation';
 
 
-function Header() {
+import { useEffect, useState } from "react";
+import styles from "./Header.module.css";
+import { navigation } from "@/data/navigation";
+import { FaInstagram, FaFacebookF } from "react-icons/fa";
+
+export default function Header() {
+  const [menuOpen, setMenuOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    }
+
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  function closeMenu(): void {
+    setMenuOpen(false);
+  }
+
   return (
-    <header id="headerHome" className={styles["site-header"]}>
-      
+    <header className={styles.header} id="headerHome">
 
-      <div className={styles["header-container"]}>
-        
-        <a href="/" aria-label="Mobilpleie – forsiden">
-          <img  className="logo" src="/images/logo/mobilpleielogo.png" alt="Mobilpleie" />
-        </a>
+      <a href="/" className={styles.logo} aria-label="Forsiden">
+        <img
+          src="/images/logo/mobilpleielogo.png"
+          alt="Logo"
+        />
+      </a>
 
-        <nav className={styles["header-navigation"]} aria-label="Hovedmeny">
-          <ul>
-            {navigation.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} className={item.order ? 'orderButton' : undefined}>
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+      <nav className={styles.navigation} aria-label="Hovedmeny">
+        <ul>
+          {navigation.map((item) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                className={item.order ? styles.orderButton : ""}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-        <div className={styles["header-socials"]} aria-label="Sosiale medier">
-          {/* Bytt ut URL-ene med Mobilpleies faktiske profiler. */}
-          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img className={styles['social-icons']} src="/images/icons/instagram.png"></img></a>
-          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img className={styles['social-icons']} src="/images/icons/facebook-app-symbol.png"></img></a>
-        </div>
+      <div className={styles.socialIcons}>
+  <a
+    href="https://www.instagram.com/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Instagram"
+  >
+    <FaInstagram />
+  </a>
 
-        <label className={styles['hamburger-menu']} aria-label="Åpne eller lukk mobilmenyen">
-          <input type="checkbox" aria-label="Vis mobilmeny" aria-controls="mobile-navigation" />
-        </label>
-      </div>
+  <a
+    href="https://www.facebook.com/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Facebook"
+  >
+    <FaFacebookF />
+  </a>
+</div>
 
-      <aside className={styles.sidebar} id="mobile-navigation">
+
+
+      <button
+        type="button"
+        className={`${styles.hamburger} ${
+          menuOpen ? styles.hamburgerActive : ""
+        }`}
+        onClick={() => setMenuOpen((prev) => !prev)}
+        aria-label={menuOpen ? "Lukk meny" : "Åpne meny"}
+        aria-expanded={menuOpen}
+        aria-controls="mobile-navigation"
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+
+      <div
+        className={`${styles.overlay} ${
+          menuOpen ? styles.overlayActive : ""
+        }`}
+        onClick={closeMenu}
+        aria-hidden="true"
+      />
+
+      <aside
+        id="mobile-navigation"
+        className={`${styles.sidebar} ${
+          menuOpen ? styles.sidebarActive : ""
+        }`}
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+      >
         <nav aria-label="Mobilmeny">
           <ul>
             {navigation.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className={item.order ? 'orderButtonSidebar' : undefined}>
+                <a
+                  href={item.href}
+                  className={
+                    item.order ? styles.orderButtonSidebar : ""
+                  }
+                  onClick={closeMenu}
+                >
                   {item.label}
                 </a>
               </li>
             ))}
           </ul>
-          <div className={styles['sidebar-socials']}>
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><img className={styles['social-icons']} src="/images/icons/instagram.png"></img></a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><img className={styles['social-icons']} src="/images/icons/facebook-app-symbol.png"></img></a>
-          </div>
         </nav>
       </aside>
-      <label className={styles["sidenav_overlay"]} aria-hidden="true" />
 
-      
     </header>
   );
 }
-
-export default Header;

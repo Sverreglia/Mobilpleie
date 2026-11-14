@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Modifying
 import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.query.Param
 
+//Her bruker jeg JPA, som tillater bruk av parameterisert spørring. Slik unngår jeg SQL injection, da jeg får spørringen til å tolke parameteren som en hel verdi.
 
 @Repository
 interface OrderRepository : JpaRepository<Orders, Long> {

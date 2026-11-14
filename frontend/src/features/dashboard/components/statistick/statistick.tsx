@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import styles from "./stats.module.css";
+import styles from "./statistick.module.css";
 
 interface StatProps {
     title: string;

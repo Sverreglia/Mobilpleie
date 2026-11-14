@@ -15,7 +15,7 @@ function Sidebar() {
 
             <div className={styles.logo}>
                 {/* Sett inn logoen din her */}
-                <img src="/logo.png" alt="Mobilpleie" />
+                <img src="/images/logo/mobilpleielogo.png" alt="Mobilpleie" />
             </div>
 
             <nav className={styles.nav}>
@@ -25,7 +25,9 @@ function Sidebar() {
                     <span>Bestillinger</span>
                 </button>
 
-                <button className={styles.navItem}>
+                {/*Knapper under er til videre utvikling */}
+
+                {/* <button className={styles.navItem}>
                     <Mail />
                     <span>Meldinger</span>
                 </button>
@@ -48,7 +50,7 @@ function Sidebar() {
                 <button className={styles.navItem}>
                     <Package />
                     <span>Lager</span>
-                </button>
+                </button> */}
 
             </nav>
         </aside>
