@@ -1,16 +1,18 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
-export async function createInvoiceDraft(orderId: number) {
+export async function createInvoiceDraft(orderId: number, credentials: string) {
     console.log(orderId)
     const response = await fetch(
         `${API_URL}/api/invoice`,
         {
             method: "POST",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                Authorization: `Basic ${credentials}`,
             },
-            body: JSON.stringify({ id: orderId })
-        });
+            body: JSON.stringify({ id: orderId }),
+        }
+    );
 
     if (!response.ok) {
         throw new Error("Kunne ikke opprette fakturautkast");

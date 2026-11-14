@@ -10,9 +10,10 @@ interface OrderCardProps {
     order: Order;
     showOrder: (order: Order) => void;
     showInvoice: (order: Order) => void;
+    cred: string
 }
 
-function OrderCard({ order, showOrder, showInvoice }: OrderCardProps) {
+function OrderCard({ order, showOrder, showInvoice, cred }: OrderCardProps) {
 
     const [expanded, setExpanded] = useState(false);
 
@@ -113,6 +114,7 @@ function OrderCard({ order, showOrder, showInvoice }: OrderCardProps) {
                 <OrderDetails
                     order={order}
                     showInvoice={showInvoice}
+                    cred={cred}
                 />
             </div>
 

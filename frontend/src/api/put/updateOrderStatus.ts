@@ -2,14 +2,16 @@ const API_URL = import.meta.env.VITE_API_URL;
 
 export async function updateOrderStatus(
     orderId: number,
-    status: string
+    status: string,
+    credentials: string
 ) {
     const response = await fetch(
         `${API_URL}/api/order/update/${orderId}`,
         {
             method: "PATCH",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                Authorization: `Basic ${credentials}`,
             },
             body: JSON.stringify({ status })
         }

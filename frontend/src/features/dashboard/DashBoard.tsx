@@ -17,9 +17,11 @@ import OrderCard from "@/features/dashboard/components/orderCard/OrderCard"
 
 import type Order from "./types/Order"
 
+type DashBoardStatsProps = {
+    cred: string;
+};
 
-
-function DashBoardStats() {
+function DashBoardStats({ cred }: DashBoardStatsProps) {
 
     const [filter, setFilter] = useState("upcoming");
     const [orderDetails, setOrderDetails] = useState<Order | null>(null);
@@ -27,7 +29,7 @@ function DashBoardStats() {
     
 
 
-    const { orders, error, loading } = useOrders();
+    const { orders, error, loading } = useOrders(cred);
     
     const filteredOrders = filterOrder();
 
@@ -139,6 +141,7 @@ function DashBoardStats() {
                                             order={order}
                                             showOrder={setOrderDetails}
                                             showInvoice={setShowInvoiceDraft}
+                                            cred={cred}
                                         />
                                     ))}
                                 </div>
@@ -149,6 +152,7 @@ function DashBoardStats() {
                                     <OrderDetails 
                                     order={orderDetails}
                                     showInvoice={(order) => setShowInvoiceDraft(order)}
+                                    cred={cred}
                                     />
                                 ) : (
                                     <NextOrder 
@@ -162,6 +166,7 @@ function DashBoardStats() {
                             <InvoiceDraft 
                             order={showInvoiceDraft}
                             hideInvoice={() => setShowInvoiceDraft(null)}
+                            cred={cred}
                             />
                             
                         )}

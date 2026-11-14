@@ -1,8 +1,11 @@
-export async function deleteOrder(orderId: number) {
+export async function deleteOrder(orderId: number, credentials: string) {
     const response = await fetch(
         `http://localhost:8080/api/delete/${orderId}`,
         {
-            method: "DELETE"
+            method: "DELETE",
+            headers: {
+                Authorization: `Basic ${credentials}`,
+            },
         }
     );
 

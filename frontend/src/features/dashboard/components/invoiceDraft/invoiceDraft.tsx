@@ -7,13 +7,14 @@ import { createInvoiceDraft } from "./../../../../api/post/sendInvoice"
 interface InvoiceFormProps {
     order: Order;
     hideInvoice: () => void;
+    cred: string
     
 }
 
-function InvoiceForm({ order, hideInvoice }: InvoiceFormProps) {
+function InvoiceForm({ order, hideInvoice, cred }: InvoiceFormProps) {
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        createInvoiceDraft(order.orderId);
+        createInvoiceDraft(order.orderId, cred);
     };
 
     return (

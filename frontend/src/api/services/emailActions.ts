@@ -1,11 +1,15 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
-export async function sendOrderMail(orderId: number) {
+export async function sendOrderMail(orderId: number, credentials: string) {
     console.log(orderId)
     const response = await fetch(
         `${API_URL}/api/email/send/thank-you?orderId=${orderId}`,
         {
-            method: "POST"
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Basic ${credentials}`,
+            },
         }
     );
 
@@ -17,12 +21,16 @@ export async function sendOrderMail(orderId: number) {
 }
 
 
-export async function sendThankYouMail(orderId: number) {
+export async function sendThankYouMail(orderId: number, credentials: string) {
     console.log(orderId)
     const response = await fetch(
         `http://localhost:8080/api/email/send/thank-you?orderId=${orderId}`,
         {
-            method: "POST"
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Basic ${credentials}`,
+            },
         }
     );
 
