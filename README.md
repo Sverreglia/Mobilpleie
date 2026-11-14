@@ -4,8 +4,10 @@
 
 ### Prosjektstruktur
 
-* Frontend: React og TypeScript
-* Backend: Kotlin og Spring Boot
+* Frontend: React og TypeScript --- Hostes på one.com/nb/no [frontend](https://mobilpleie.no/ny/)
+* Backend: Kotlin og Spring Boot --- Hostes på Railway.com [backend](https://mobilpleie-production.up.railway.app/)
+* Database: MySQL --- Hostes på Railway.com
+
 
 ### Oppgaver:
 
