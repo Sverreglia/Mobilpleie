@@ -60,7 +60,6 @@
             </td>
           </tr>
 
-          <!-- Tidligere kampanjeinnhold for vedlikeholdsvask og vinterpakke var kommentert ut i originalen. -->
 
           <tr>
             <td align="center" style="padding:35px;">
@@ -80,8 +79,8 @@
     </tr>
   </table>
 
-  <!-- Erstatt {{customerNumber}} med ordrenummeret fra OrdreResponse hvis tracking skal brukes. -->
-  <img src="https://mobilpleie.no/open/index.php?customer_number={{customerNumber}}&amp;source=thank"
-       width="1" height="1" style="display:none;" alt="">
+  
 </body>
+<img th:src="@{|https://mobilpleie.no/api/email/track/${trackingToken}|}" width="1" height="1" style="display:none; width:1px; height:1px;"/>
+
 </html>

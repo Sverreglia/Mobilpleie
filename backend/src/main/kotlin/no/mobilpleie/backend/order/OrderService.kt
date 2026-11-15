@@ -68,6 +68,7 @@ class OrderService (
 
         //sjekke at tjenste og størrles finnes, id som kobler sammen, prisen check
         //Kunde info check
+        //Bruker save metode som er innebygd i JPA interfacet, for å enkelt returnere ordreIden etter innsetting
         //INsert order i tabell
         val orderId: Int = orderRepository.save(order).id!!
         
