@@ -1,4 +1,4 @@
-export async function deleteOrder(orderId: number, credentials: string) {
+export async function deleteOrder(orderId: number, credentials: string): Promise<unknown> {
     const response = await fetch(
         `http://localhost:8080/api/delete/${orderId}`,
         {
@@ -11,7 +11,11 @@ export async function deleteOrder(orderId: number, credentials: string) {
 
     if (!response.ok) {
         throw new Error("Kunne ikke slette ordre.");
-    }
+    } 
+
+    return true;
+
+    
 
     window.location.reload();
 }

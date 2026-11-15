@@ -88,7 +88,7 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
 
                     {/*Når bruker trykker på flere tjenester, oppdateres denne lista med input*/}
                     {selectedServices?.map((service) => (
-                            <input type="hidden" value={service}></input>
+                            <input type="hidden" name="products" value={service}></input>
                     ))
                         
                     }
@@ -143,7 +143,7 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
             <div className={styles.summaryDivider}></div>
             <input type="text" name="carModel" placeholder="Bilmodell" className={styles.carModel} value={carModel.toLowerCase()} onChange={(e) => setCarModell(e.target.value)} />
 
-            <input type="hidden" name="carSize" placeholder="Bilstørrelse" value="1"  />
+            <input type="hidden" name="carSize" placeholder="Bilstørrelse" value={carSize}  />
             <input type='text' name="plate" placeholder='Reg nummmer' onChange={handleRegnummerChange}></input>
             <input type='text' placeholder='Bilstørrelse' value={carSize === 1 ? "Mellomstor" : carSize === 2 ? "Stor" : ""} readOnly disabled></input>
 

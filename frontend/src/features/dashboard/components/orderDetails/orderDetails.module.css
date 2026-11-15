@@ -8,23 +8,30 @@
 }
 
 .buttonAction {
+    display: flex !important; 
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+
+    font-size: 10px !important;
+    font-weight: 800 !important;
     all: unset;
     cursor: pointer;
     font-weight: bold;
     background-color: var(--status-blue-back);
     color: var(--status-blue);
     padding: 10px;
-    border-radius: var(--buttonRadius);
+    border-radius: 10px;
 }
 
 .buttonMark > div:last-child button:first-child {
     all: unset;
     cursor: pointer;
     font-weight: bold;
-    background-color: var(--status-green-back);
-    color: var(--status-green);
+    background-color: var(--greenBackground);
+    color: var(--green);
     padding: 10px;
-    border-radius: var(--buttonRadius);
+    border-radius: 10px;
     text-align: center;
 }
 
@@ -35,7 +42,7 @@
     background-color: var(--status-red-back);
     color: var(--status-red);
     padding: 10px;
-    border-radius: var(--buttonRadius);
+    border-radius: 10px;
     text-align: center;
 }
 
@@ -48,7 +55,7 @@
 .button_container > div {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    gap: 15px;
 }
 
 .button_container > div:last-child {
@@ -56,8 +63,8 @@
 }
 
 .button_container > div:last-child button:first-child {
-    background-color: var(--status-green-back);
-    color: var(--status-green);
+    background-color: var(--greenBackground);
+    color: var(--green);
 }
 
 /* Slett bestilling */
@@ -66,6 +73,3 @@
     color: var(--status-red);
 }
 
-.buttonAction {
-    width: 100%;
-}

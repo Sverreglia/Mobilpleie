@@ -1,6 +1,7 @@
 export default interface Customer {
     name: string;
-    phone_number: string;
+    
     address: string;
+    phone: string;
     email: string;
 }

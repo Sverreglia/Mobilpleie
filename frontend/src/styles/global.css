@@ -1,3 +1,15 @@
 main {
     background-image: linear-gradient(to bottom, #020814, #050c1d);
+    /* box-sizing: border-box; */
+}
+
+body {
+    background: var(--mainBackground)
+}
+
+html,
+body,
+#root {
+    min-height: 100%;
+    margin: 0;
 }

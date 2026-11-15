@@ -2,7 +2,10 @@
 import styles from "./InvoiceDraft.module.css";
 import type Order from "./../../types/Order";
 import { createInvoiceDraft } from "./../../../../api/post/sendInvoice"
- 
+import { FilePlus } from "lucide-react"; 
+
+import useApiAction from "@/features/dashboard/hooks/useApiAction"
+import SubmitButton from "@/features/dashboard/components/actionButton/SubmitButton/SubmitButton"
 
 interface InvoiceFormProps {
     order: Order;
@@ -12,9 +15,17 @@ interface InvoiceFormProps {
 }
 
 function InvoiceForm({ order, hideInvoice, cred }: InvoiceFormProps) {
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    const { loading, execute } = useApiAction();
+
+    //Async foran her siden dette blir en arrow funksjon
+    const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        createInvoiceDraft(order.orderId, cred);
+
+        await execute(() => 
+            createInvoiceDraft(order.orderId, cred)
+        ) 
+
+        
     };
 
     return (
@@ -114,7 +125,7 @@ function InvoiceForm({ order, hideInvoice, cred }: InvoiceFormProps) {
                             id="customerPhone"
                             name="customerPhone"
                             type="text"
-                            defaultValue={order.customer.phone_number}
+                            defaultValue={order.customer.phone}
                         />
                     </div>
 
@@ -227,9 +238,11 @@ function InvoiceForm({ order, hideInvoice, cred }: InvoiceFormProps) {
                     Avbryt
                 </button>
 
-                <button type="submit" className={styles.dropdownButton}>
+                <SubmitButton loading={loading} className={styles.dropdownButton}>
+                    <FilePlus size={16} />
                     Opprett fakturautkast
-                </button>
+                </SubmitButton>
+                
             </div>
 
         </form>
@@ -237,3 +250,36 @@ function InvoiceForm({ order, hideInvoice, cred }: InvoiceFormProps) {
 }
 
 export default InvoiceForm;
+
+
+
+
+// export default interface Order {
+//     orderId: number;
+//     created_at: string;
+//     appointmentAt: string;
+//     carModel: string;
+//     discount: number;
+//     orderStatus: string;
+
+//     //Produkter
+//     services: Product[];
+
+//     //Kundeinfo
+//     customer: Customer;
+
+    
+    
+//     //Total
+//     duration: number;
+//     price: number;
+
+//     //Mail status
+// }
+
+// export default interface Customer {
+//     name: string;
+//     phone_number: string;
+//     address: string;
+//     email: string;
+// }

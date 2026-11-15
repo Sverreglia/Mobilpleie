@@ -32,3 +32,4 @@ export default interface Order {
 
     //Mail status
 }
+

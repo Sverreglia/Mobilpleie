@@ -2,9 +2,9 @@
 
 
     --color: rgb(40, 194, 221);
-    --green: rgb(24, 180, 48);
+    
     --grey: #6C7484;
-    --greenBackground: #E8F7EB;
+    
     --header-backgroundColor: #050c1d;
     --mainRadius: 20px;
 
@@ -21,6 +21,9 @@
 
     --status-blue-back: #E7F1FF;
     --status-blue: #3A6EE2;
+
+    --green: rgb(24, 180, 48);
+    --greenBackground: #E8F7EB;
 
 
     /*Containere border ADmin*/
