@@ -20,3 +20,4 @@ class Customer(
     @Column(name = "id")
     val customerId: Int? = null
 )
+

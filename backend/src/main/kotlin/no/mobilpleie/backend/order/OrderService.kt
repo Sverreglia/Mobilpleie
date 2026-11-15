@@ -30,8 +30,8 @@ class OrderService (
                 val newCustomer = Customer(
                     request.name,
                     request.email,
-                    request.number,
-                    request.address
+                    request.address,
+                    request.number
                 )
 
                 customerRepository.insertNewCustomer(newCustomer)

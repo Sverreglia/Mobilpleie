@@ -79,6 +79,7 @@ class InvoiceService(
 
 
 
+
         //Oppretter objektet som skal sendes til fiken
         val invoiceDraftRequest = InvoiceDraftRequest(
             customerId = customerId,
