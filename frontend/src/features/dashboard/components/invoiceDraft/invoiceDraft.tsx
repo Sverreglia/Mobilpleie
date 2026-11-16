@@ -28,6 +28,8 @@ function InvoiceForm({ order, hideInvoice, cred }: InvoiceFormProps) {
         
     };
 
+    
+
     return (
         <form className={styles.invoicePage} onSubmit={handleSubmit}>
 

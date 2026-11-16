@@ -35,7 +35,7 @@ export async function sendBestilling(data: FormData) {
         if (response.ok != true) {
             throw new Error(`Https-feil:' ${response.status}`);
         }
-
+        console.log(response.ok)
         return response;
 
     } catch (error){

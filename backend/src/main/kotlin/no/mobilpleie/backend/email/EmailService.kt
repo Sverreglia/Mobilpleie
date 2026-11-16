@@ -48,7 +48,7 @@ class EmailService(
             orderId = order.orderId,
             email = to,
             tracking = trackingToken,
-            emailTemplateId = 1
+            emailTemplateId = 2
         )
     }
 
@@ -76,7 +76,7 @@ class EmailService(
             orderId = order.orderId,
             email = to,
             tracking = trackingToken,
-            emailTemplateId = 2
+            emailTemplateId = 1
         )
     }
 

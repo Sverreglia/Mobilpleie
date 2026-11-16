@@ -34,6 +34,23 @@ interface orderDetailsProps {
 
 
 function orderDetails({ order, showInvoice, cred }: orderDetailsProps) {
+    
+
+    const orderMailSent = order.emails?.some(
+        email =>
+            email.templateName === "order_mail" &&
+            ["sent", "opened"].includes(email.status)
+    );
+
+    const thankMailSent = order.emails?.some(
+        email =>
+            email.templateName === "thank_mail" &&
+            ["sent", "opened"].includes(email.status)
+    );
+
+
+
+
     return (
         <div className={styles.container}>
             {/*Header*/}
@@ -58,7 +75,7 @@ function orderDetails({ order, showInvoice, cred }: orderDetailsProps) {
                     <div>
                         <button
                             onClick={() => showInvoice(order)}
-                            className={styles.buttonAction}
+                            className={`${order.orderStatus === "completed" ? styles.disable : ""} ${styles.buttonAction}`}
                         >
                             <FileText size={16} />
                             Fakturautkast
@@ -66,12 +83,20 @@ function orderDetails({ order, showInvoice, cred }: orderDetailsProps) {
 
                         
 
-                        <Actionbutton action={() => sendThankYouMail(order.orderId, cred)} className={styles.buttonAction}>
+                        <Actionbutton 
+                        action={() => sendOrderMail(order.orderId, cred)} 
+                        className={`${styles.buttonAction} ${orderMailSent ? styles.disable : ""}`}
+                        disable={false}
+                        >
                             <ReceiptText size={16} />
-                            Send kvittering
+                            Send Ordre
                         </Actionbutton>
 
-                        <Actionbutton action={() => sendThankYouMail(order.orderId, cred)} className={styles.buttonAction}>
+                        <Actionbutton 
+                        action={() => sendThankYouMail(order.orderId, cred)} 
+                        className={`${styles.buttonAction} ${thankMailSent ? styles.disable : ""}`}
+                        disable={false}
+                        >
                             <Send size={16} />
                             Send takkemail
                         </Actionbutton>
@@ -81,11 +106,19 @@ function orderDetails({ order, showInvoice, cred }: orderDetailsProps) {
                     </div>
 
                     <div>
-                        <Actionbutton action={() => updateOrderStatus(order.orderId, "completed", cred)} className={styles.buttonAction}>
+                        <Actionbutton 
+                        action={() => updateOrderStatus(order.orderId, "completed", cred)} 
+                        className={`${order.orderStatus === "completed" ? styles.disable : ""} ${styles.buttonAction}`}
+                        disable={order.orderStatus == "completed"}
+                        >
                             <CircleCheck size={16} />
                             Marker som fullført
                         </Actionbutton>
-                        <Actionbutton action={() => deleteOrder(order.orderId, cred)} className={styles.buttonAction}>
+                        <Actionbutton 
+                        action={() => deleteOrder(order.orderId, cred)} 
+                        className={styles.buttonAction}
+                        disable={false}
+                        >
                             <Trash2 size={16} />
                             Slett bestilling
                         </Actionbutton>

@@ -13,10 +13,12 @@ export async function deleteOrder(orderId: number, credentials: string): Promise
         throw new Error("Kunne ikke slette ordre.");
     } 
 
+    window.location.reload();
+
     return true;
 
     
 
-    window.location.reload();
+    
 }
 

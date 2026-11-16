@@ -1,5 +1,6 @@
 import type Customer from "./Customer"
 import type Product from "./Product"
+import type Email from "./Email"
 
 // interface OrderService {
 //     serviceName : string;
@@ -24,7 +25,7 @@ export default interface Order {
     //Kundeinfo
     customer: Customer;
 
-    
+    emails: Email[];
     
     //Total
     duration: number;
@@ -32,4 +33,5 @@ export default interface Order {
 
     //Mail status
 }
+
 

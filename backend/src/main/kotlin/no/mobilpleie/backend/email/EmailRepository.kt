@@ -16,6 +16,7 @@ interface EmailRepository : JpaRepository<SentEmailEntity, Int> {
                 email_template_id,
                 order_id,
                 html_content,
+                status,
                 recipient_email,
                 tracking_token,
                 subject
@@ -24,6 +25,7 @@ interface EmailRepository : JpaRepository<SentEmailEntity, Int> {
                 et.id,
                 :orderId,
                 et.html_content,
+                'sent',
                 :email,
                 :tracking,
                 et.subject

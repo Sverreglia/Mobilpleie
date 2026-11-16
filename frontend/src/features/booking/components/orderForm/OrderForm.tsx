@@ -9,10 +9,18 @@ import { checkRegNummer } from "@/api/get/checkRegNummer";
 import services from "@/data/services"
 import validateForm from "@/features/booking/utilities/validate"
 
+import SubmitButton from "@/features/dashboard/components/actionButton/SubmitButton/SubmitButton";
+
+import { FilePlus } from "lucide-react"; 
+
+
 import type Service from "@/data/Service"
 
 
 import AdditionalService from "../additionalService/additionalService";
+
+
+import useApiAction from "@/features/dashboard/hooks/useApiAction"; 
 
 interface OrderFormProps {
     onClose: () => void;
@@ -63,11 +71,32 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
 
     {/*Beregner total*/}
     
+    const { loading, execute } = useApiAction();    
+    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+            
+            //Hindrer at form elementet blir resatt
+            event.preventDefault();
 
+            const formData = new FormData(event.currentTarget);
+            console.log(Object.fromEntries(formData.entries()));
 
+            if (validateForm(formData)) {
+                const response = await execute(() => 
+                sendBestilling(formData)
+
+                
+            ) as Response
+                if (response.ok) {
+                    window.location.href = "/bekreftelse"
+                }
+
+            }
+            //Se bestillingAPI.ts for informasjon 
+
+        }
 
     
-
+    {/*Liste med alle steps av bestillingsprosess*/}
     const orderSteps = [
         <div className={styles.orderContainer}>
             <div className={styles.selectedServiceContainer}>
@@ -196,27 +225,19 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
                 
             </label>
             
-            <input type="submit" value="Send bestilling"></input>
+            <SubmitButton loading={loading} className={styles.submitButton}>
+                    
+                    Send bestilling
+                </SubmitButton>
+            
         </div>
     ]
 
     
+
+    
     //Submit event som kjører når bruker trykker på submit
-    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-
-        //Hindrer at form elementet blir resatt
-        event.preventDefault();
-
-        const formData = new FormData(event.currentTarget);
-        console.log(Object.fromEntries(formData.entries()));
-
-        if (validateForm(formData)) {
-            await sendBestilling(formData);
-
-        }
-        //Se bestillingAPI.ts for informasjon 
-
-    }
+    
 
 
    
@@ -255,7 +276,7 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
         setCurrentStep(prev => Math.max(prev - 1, 0));
     }
 
-
+    
     
 
 

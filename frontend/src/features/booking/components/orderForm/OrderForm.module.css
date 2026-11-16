@@ -42,7 +42,7 @@
 }
 
 
-.orderContainer input:not([type="hidden"]) {
+.orderContainer input:not([type="hidden"]), .submitButton {
     width: 100%;
     padding: 14px 16px;
 
@@ -66,13 +66,13 @@
 }
 
 /* Når brukeren klikker på input */
-.orderContainer input:focus {
+.orderContainer input:focus, .submitButton:focus {
     border-color: #24bfd5;
     box-shadow: 0 0 0 3px rgba(36, 191, 213, 0.12);
 }
 
 /* Hover */
-.orderContainer input:hover {
+.orderContainer input:hover, .submitButton:hover {
     border-color: #aeb8c7;
 }
 
