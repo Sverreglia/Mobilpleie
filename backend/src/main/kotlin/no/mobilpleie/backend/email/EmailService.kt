@@ -1,30 +1,31 @@
+
 package no.mobilpleie.backend.email
-import org.springframework.stereotype.Service
-//Package import
+
 import no.mobilpleie.backend.order.OrderResponse
-
-//Mail import
-import org.springframework.mail.SimpleMailMessage
-import org.springframework.mail.javamail.JavaMailSender
-import org.thymeleaf.context.Context
-import org.thymeleaf.TemplateEngine
-import org.springframework.mail.javamail.MimeMessageHelper
+import org.springframework.beans.factory.annotation.Value
+import org.springframework.http.HttpEntity
+import org.springframework.http.HttpHeaders
+import org.springframework.http.MediaType
+import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-
+import org.springframework.web.client.RestTemplate
+import org.thymeleaf.TemplateEngine
+import org.thymeleaf.context.Context
 import java.util.UUID
-
 
 @Service
 class EmailService(
-    private val mailSender: JavaMailSender,
     private val templateEngine: TemplateEngine,
-    private val emailRepository: EmailRepository
+    private val emailRepository: EmailRepository,
+    @Value("\${RESEND_API_KEY}")
+    private val resendApiKey: String
 ) {
+
+    private val restTemplate = RestTemplate()
 
     private fun generateTrackingToken(): String {
         return UUID.randomUUID().toString()
     }
-
 
     @Transactional
     fun sendThankYouMail(order: OrderResponse) {
@@ -52,8 +53,6 @@ class EmailService(
         )
     }
 
-
-
     @Transactional
     fun sendOrderConfirmation(order: OrderResponse) {
         val to = order.customer?.email
@@ -80,7 +79,6 @@ class EmailService(
         )
     }
 
-
     @Transactional
     fun trackEmailOpen(token: String) {
         emailRepository.updateEmailStatus(token)
@@ -97,14 +95,24 @@ class EmailService(
 
         val htmlContent = templateEngine.process(templateName, context)
 
-        val message = mailSender.createMimeMessage()
-        val helper = MimeMessageHelper(message, true, "UTF-8")
+        val headers = HttpHeaders().apply {
+            contentType = MediaType.APPLICATION_JSON
+            setBearerAuth(resendApiKey)
+        }
 
-        helper.setFrom("Lia Mobilpleie <kontakt@mobilpleie.no>")
-        helper.setTo(to)
-        helper.setSubject(subject)
-        helper.setText(htmlContent, true)
+        val body = mapOf(
+            "from" to "Mobilpleie <kontakt@mobilpleie.no>",
+            "to" to listOf(to),
+            "subject" to subject,
+            "html" to htmlContent
+        )
 
-        mailSender.send(message)
+        val request = HttpEntity(body, headers)
+
+        restTemplate.postForEntity(
+            "https://api.resend.com/emails",
+            request,
+            String::class.java
+        )
     }
 }
