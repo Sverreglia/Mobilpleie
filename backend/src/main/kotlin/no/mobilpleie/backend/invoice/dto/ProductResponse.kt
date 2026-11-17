@@ -1,4 +1,4 @@
-package no.mobilpleie.backend.order.invoice
+package no.mobilpleie.backend.invoice.dto
 import java.math.BigDecimal
 
 data class ProductResponse(

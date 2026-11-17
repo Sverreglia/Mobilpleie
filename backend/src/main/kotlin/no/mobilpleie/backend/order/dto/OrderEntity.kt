@@ -1,7 +1,7 @@
-package no.mobilpleie.backend.order
+package no.mobilpleie.backend.order.dto
 
 
-import jakarta.persistence.Entity
+import jakarta.persistence.*
 import jakarta.persistence.Id
 import jakarta.persistence.Column
 import jakarta.persistence.GeneratedValue
@@ -10,7 +10,8 @@ import java.time.LocalDateTime
 import java.math.BigDecimal
 //Objekt opprettes til denne som siste steg før sending til database, definerer som entity da denne dataten vil være lik som tabell i database
 @Entity
-class Orders (
+@Table(name = "orders")
+class OrderEntity (
 
     val customerId: Int 	,
 	//Her skal ikke info om kunden lagres, bare selve Id

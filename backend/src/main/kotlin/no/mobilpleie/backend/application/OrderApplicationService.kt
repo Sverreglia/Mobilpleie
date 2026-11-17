@@ -1,10 +1,14 @@
 package no.mobilpleie.backend.application
 
+import org.springframework.stereotype.Service
+
+//Service imports
 import no.mobilpleie.backend.email.EmailService
 import no.mobilpleie.backend.order.OrderService
-import no.mobilpleie.backend.order.OrderResponse
-import no.mobilpleie.backend.order.CreateOrderRequest
-import org.springframework.stereotype.Service
+
+//DTO imports
+import no.mobilpleie.backend.order.dto.OrderResponse
+import no.mobilpleie.backend.order.dto.CreateOrderRequest
 
 
 

@@ -1,4 +1,4 @@
-package no.mobilpleie.backend.api
+package no.mobilpleie.backend.StatensVegvesen
 
 import org.springframework.stereotype.Component
 import org.springframework.beans.factory.annotation.Value

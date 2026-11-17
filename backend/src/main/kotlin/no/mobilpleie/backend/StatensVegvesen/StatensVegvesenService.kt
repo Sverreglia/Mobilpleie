@@ -1,5 +1,5 @@
 
-package no.mobilpleie.backend.api
+package no.mobilpleie.backend.StatensVegvesen
 
 import tools.jackson.databind.JsonNode
 import tools.jackson.databind.ObjectMapper
@@ -10,7 +10,7 @@ import org.springframework.web.client.RestClient
 import org.springframework.web.client.RestClientResponseException
 
 @Service
-class BilService(
+class StatensVegvesenClient(
     @Value("\${vegvesen.api.key}")
     private val apiKey: String,
     private val objectMapper: ObjectMapper

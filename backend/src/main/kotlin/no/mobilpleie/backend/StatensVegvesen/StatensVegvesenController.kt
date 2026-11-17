@@ -1,5 +1,5 @@
 
-package no.mobilpleie.backend.api
+package no.mobilpleie.backend.StatensVegvesen
 
 import tools.jackson.databind.JsonNode
 import org.springframework.web.bind.annotation.RestController
@@ -16,12 +16,12 @@ import org.springframework.web.bind.annotation.PathVariable
         "https://mobilpleie.no"
     ]
 )
-class BilController(
-    private val bilService: BilService
+class StatensVegvesenController(
+    private val statensVegvesenClient: StatensVegvesenClient
 ) {
 
     @GetMapping("/find/{regnummer}")
     fun find(@PathVariable regnummer: String): JsonNode {
-        return bilService.hentBilInfo(regnummer)
+        return statensVegvesenClient.hentBilInfo(regnummer)
     }
 }

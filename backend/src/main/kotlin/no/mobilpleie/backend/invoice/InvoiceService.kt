@@ -1,33 +1,38 @@
-package no.mobilpleie.backend.order.invoice
+package no.mobilpleie.backend.invoice
 
 import org.springframework.stereotype.Service
-import no.mobilpleie.backend.order.OrderRepository
-import no.mobilpleie.backend.order.OrderResponse
+
 import no.mobilpleie.backend.order.OrderService
+
+//DTO imports
+import no.mobilpleie.backend.order.dto.OrderResponse
+
+import no.mobilpleie.backend.invoice.dto.InvoiceResponse
+import no.mobilpleie.backend.invoice.dto.FikenContactRequest
+import no.mobilpleie.backend.invoice.dto.InvoiceDraftLine
+import no.mobilpleie.backend.invoice.dto.InvoiceDraftRequest
+import no.mobilpleie.backend.invoice.dto.ProductResponse
+import no.mobilpleie.backend.invoice.dto.Address
+
+
+
+
+ 
 
 @Service
 class InvoiceService(
-    private val fikenClient: FikenClient,
-    private val orderRepository: OrderRepository,
-    private val orderService: OrderService
+    private val fikenClient: FikenClient
 ) {
-
-    fun createDraft(orderId: Int): InvoiceResponse {
-        val order: OrderResponse = orderService.getOrder(orderId)
+    //Metoden trenger først et objekt av typen OrderResponse
+    fun createDraft(order: OrderResponse): InvoiceResponse {
         val invoiceProducts: List<Long> = order.services.map { service ->
             service.fiken_product_id
         }
         
-
-        //Sjekker om kunde finnes med å bruke fikenClient klassen sine metoder
-
-        
-
-                // Hent kundeinformasjon
+        //Må først sjekke at ikke disse verdiene er null
         val customerInfo = order.customer
             ?: throw RuntimeException("Ordren mangler kundeinformasjon")
 
-        // Hent e-post
         val email = customerInfo.email
             ?: throw RuntimeException("Kunden mangler e-postadresse")
 
@@ -43,6 +48,7 @@ class InvoiceService(
 
 
 
+        //Prøver å hente kundenummer fra fiken, hvis ikke opprettes en ny kunde
         val customerId = fikenClient.getCustomerIdByEmail(email)
         ?: run {
             val customer = FikenContactRequest(
@@ -67,6 +73,9 @@ class InvoiceService(
         }
 
 
+
+
+        //Oppretter en liste med produktlinjer
         val invoiceLines: List<InvoiceDraftLine> = order.services.map { service ->
             InvoiceDraftLine(
                 productId = service.fiken_product_id,
@@ -93,15 +102,11 @@ class InvoiceService(
 
         return fikenClient.createDraft(invoiceDraftRequest)
         
-
-        // 5. Hent fakturautkastet
-
-        
     }
 
 
 
-
+    //Metode for å hente alle tjenester som er lagt til i fiken, kan brukes ved videreutvikling
     fun getServiceDetails(): List<ProductResponse> {
         return fikenClient.getServices()
     }

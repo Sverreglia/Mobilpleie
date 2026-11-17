@@ -1,5 +1,5 @@
-package no.mobilpleie.backend.order
-import no.mobilpleie.backend.order.invoice.FikenContactRequest
+package no.mobilpleie.backend.invoice.dto
+
 
 interface SingleOrder {
     val name: String 

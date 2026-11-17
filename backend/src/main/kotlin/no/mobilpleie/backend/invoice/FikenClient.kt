@@ -1,5 +1,5 @@
 
-package no.mobilpleie.backend.order.invoice
+package no.mobilpleie.backend.invoice
 
 // import com.fasterxml.jackson.databind.JsonNode
 import org.springframework.beans.factory.annotation.Value
@@ -7,6 +7,14 @@ import org.springframework.http.MediaType
 import org.springframework.stereotype.Service
 import org.springframework.web.client.RestClient
 import org.springframework.core.ParameterizedTypeReference
+
+//DTO Imports
+import no.mobilpleie.backend.invoice.dto.InvoiceResponse
+import no.mobilpleie.backend.invoice.dto.InvoiceDraftRequest
+import no.mobilpleie.backend.invoice.dto.FikenContactRequest
+import no.mobilpleie.backend.invoice.dto.ProductResponse
+import no.mobilpleie.backend.invoice.dto.Contact
+
 
 @Service
 class FikenClient(

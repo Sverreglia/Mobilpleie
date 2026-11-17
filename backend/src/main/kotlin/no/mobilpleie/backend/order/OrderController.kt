@@ -1,7 +1,6 @@
 package no.mobilpleie.backend.order
-import no.mobilpleie.backend.order.invoice.InvoiceService
-import no.mobilpleie.backend.order.invoice.InvoiceResponse
-import no.mobilpleie.backend.order.invoice.ProductResponse
+import no.mobilpleie.backend.invoice.dto.InvoiceResponse
+import no.mobilpleie.backend.invoice.dto.ProductResponse
 import no.mobilpleie.backend.application.OrderApplicationService
 import no.mobilpleie.backend.email.EmailService
 
@@ -22,15 +21,18 @@ import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.CrossOrigin
 import org.springframework.security.access.prepost.PreAuthorize
 
+//DTO imports
+import no.mobilpleie.backend.order.dto.CreateOrderRequest
+import no.mobilpleie.backend.order.dto.OrderResponse
+
+
 
 data class UpdateOrderStatus(
     val status: String
 )
 
 
-data class CreateInvoiceRequest(
-    val id: Int
-)
+
 
 
 
@@ -51,7 +53,6 @@ data class CreateInvoiceRequest(
 
 class OrderController(
     private val orderService: OrderService,
-    private val invoiceService: InvoiceService,
     private val orderApplicationService: OrderApplicationService
    
 ) {
@@ -77,26 +78,7 @@ class OrderController(
 
     //API ENDEPUNKTER UNDER SKAL KUN VÆRE TILGJENGELIGE FOR ADMIN SIDE
 
-    @PreAuthorize("hasRole('ADMIN')")
-    @PostMapping("/invoice")
-    fun createInvoiceDraft(
-        @RequestBody request: CreateInvoiceRequest
-    ): InvoiceResponse {
-        return invoiceService.createDraft(request.id)
-    }
-
-    // @PostMapping("/invoice/draft")
-    // fun showInvoiceDraft(
-    //     @RequestBody request: CreateInvoiceRequest
-    // ): InvoiceResponse {
-    //     return invoiceService.showDraft(request.id)
-    // }
-
-    // @GetMapping("/services")
-    // fun getServices(): List<ProductResponse> {
-
-    //     return invoiceService.getServiceDetails()
-    // }
+    
 
 
 

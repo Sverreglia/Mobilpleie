@@ -8,6 +8,21 @@ import no.mobilpleie.backend.detailingService.ServiceDetails
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 
+//DTO imports
+import no.mobilpleie.backend.order.dto.CreateOrderRequest
+import no.mobilpleie.backend.order.dto.OrderEntity
+import no.mobilpleie.backend.order.dto.OrderRow
+
+import no.mobilpleie.backend.order.dto.OrderResponse
+import no.mobilpleie.backend.order.dto.CustomerResponse
+import no.mobilpleie.backend.order.dto.ServiceResponse
+import no.mobilpleie.backend.order.dto.EmailResponse
+
+
+
+
+
+
 
 @Service
 class OrderService (
@@ -22,7 +37,7 @@ class OrderService (
     //STEG 1, Sjekk om kunde finnes, returner kundeId, hvis ikke opprett kunde
     @Transactional
     fun createOrder(request: CreateOrderRequest): OrderResponse {
-        val order: Orders
+        val order: OrderEntity
 
         val customerId = customerRepository.getCustomerId(request.email)
             ?: run {
@@ -51,7 +66,7 @@ class OrderService (
         //STEG 3, insert ny ordre
         //STEG 4, isnert tjenester som peker til ordren
         //Oppretter et order objekt, med all riktig informasjon, klar for innsetting
-        order = Orders(
+        order = OrderEntity(
             customerId,
             request.message,
 

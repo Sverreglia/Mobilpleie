@@ -1,4 +1,4 @@
-package no.mobilpleie.backend.order
+package no.mobilpleie.backend.order.dto
 
 
 import jakarta.validation.constraints.NotBlank

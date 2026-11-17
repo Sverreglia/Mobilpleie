@@ -1,6 +1,5 @@
-package no.mobilpleie.backend.order
+package no.mobilpleie.backend.order.dto
 import java.time.LocalDateTime
-
 
 data class OrderResponse(
     val orderId: Long,

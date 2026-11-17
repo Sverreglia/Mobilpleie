@@ -6,10 +6,14 @@ import org.springframework.data.jpa.repository.Modifying
 import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.query.Param
 
+//DTO imports
+import no.mobilpleie.backend.order.dto.OrderEntity
+import no.mobilpleie.backend.order.dto.OrderRow
+
 //Her bruker jeg JPA, som tillater bruk av parameterisert spørring. Slik unngår jeg SQL injection, da jeg får spørringen til å tolke parameteren som en hel verdi.
 
 @Repository
-interface OrderRepository : JpaRepository<Orders, Long> {
+interface OrderRepository : JpaRepository<OrderEntity, Int> {
 
 //Egen spørring for læring, men mer komplisert å få returnert order id som ble opprettet
     // @Query(
