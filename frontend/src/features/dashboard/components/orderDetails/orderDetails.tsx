@@ -32,7 +32,6 @@ interface orderDetailsProps {
 
 
 
-
 function orderDetails({ order, showInvoice, cred }: orderDetailsProps) {
     
 
@@ -75,7 +74,7 @@ function orderDetails({ order, showInvoice, cred }: orderDetailsProps) {
                     <div>
                         <button
                             onClick={() => showInvoice(order)}
-                            className={`${order.orderStatus === "completed" ? styles.disable : ""} ${styles.buttonAction}`}
+                            className={`${styles.buttonAction}`}
                         >
                             <FileText size={16} />
                             Fakturautkast
@@ -94,8 +93,8 @@ function orderDetails({ order, showInvoice, cred }: orderDetailsProps) {
 
                         <Actionbutton 
                         action={() => sendThankYouMail(order.orderId, cred)} 
-                        className={`${styles.buttonAction} ${thankMailSent ? styles.disable : ""}`}
-                        disable={false}
+                        className={`${styles.buttonAction} ${thankMailSent || order.orderStatus === "upcoming" ? styles.disable : ""}`}
+                        disable={order.orderStatus === "upcoming"}
                         >
                             <Send size={16} />
                             Send takkemail

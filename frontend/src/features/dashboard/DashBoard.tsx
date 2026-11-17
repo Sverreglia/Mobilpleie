@@ -32,9 +32,6 @@ function DashBoardStats({ cred }: DashBoardStatsProps) {
         return createStatList(calculateOrderStats(orders));
     }, [orders]);
     
-
-
-    
     
     const filteredOrders = filterOrder();
 

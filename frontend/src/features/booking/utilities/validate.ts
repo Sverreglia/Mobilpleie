@@ -31,8 +31,6 @@ export default function validateForm(formData: FormData): boolean {
     return true;
 }
 
-
-
 function validateEmail(email: string): boolean {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);

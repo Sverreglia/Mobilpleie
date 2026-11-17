@@ -16,7 +16,6 @@ export default function ActionButton({ action, children, className, disable }: P
             onClick={() => execute(action)}
             disabled={loading || disable}
             className={className}
-            
         >
 
             {/*Sjekker om loading state er true eller false. Hvis true returneres spinner ikon, hvis ikke returneres inneholdet til orignalknappen */}

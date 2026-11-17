@@ -19,8 +19,8 @@ export function calculateOrderStats(orders: Order[]) {
         upcomingOrders: 0,
         todaysOrder: 0,
     };
-
-    orders.map((order) => {
+    
+    orders.forEach((order) => {
         if (order.orderStatus == "completed") {
             stats.revenue+=order.price;
             stats.completedOrders+=1;
