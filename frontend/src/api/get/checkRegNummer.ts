@@ -10,7 +10,7 @@ export async function checkRegNummer(
     regNummer: string
 ): Promise<CarData> {
     const response = await fetch(
-        `${API_URL}/api/find/${encodeURIComponent(regNummer)}`
+        `${API_URL}/api/vehicles/${encodeURIComponent(regNummer)}`
     );
 
     if (!response.ok) {

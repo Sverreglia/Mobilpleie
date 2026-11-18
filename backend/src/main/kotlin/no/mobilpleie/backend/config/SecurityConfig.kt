@@ -20,13 +20,13 @@ import org.springframework.web.cors.CorsConfigurationSource
 @EnableMethodSecurity
 class SecurityConfig {
 
-    // Krypterer admin-passordet
+    //Krypterer passord
     @Bean
     fun passwordEncoder(): PasswordEncoder {
         return BCryptPasswordEncoder()
     }
 
-    // Oppretter admin-brukeren
+    //Oppretter bruker
     @Bean
     fun userDetailsService(
         passwordEncoder: PasswordEncoder

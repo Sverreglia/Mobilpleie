@@ -1,9 +1,9 @@
-package no.mobilpleie.backend.detailingService
+package no.mobilpleie.backend.detailingService.dto
 
 import java.math.BigDecimal
 
-
-interface ServiceDetails {
+//Brukes til å hente valgt kolonner av sql spørring
+interface ServiceDetailsProjection {
     val id: Long
     val price: BigDecimal
     val durationMinutes: Long

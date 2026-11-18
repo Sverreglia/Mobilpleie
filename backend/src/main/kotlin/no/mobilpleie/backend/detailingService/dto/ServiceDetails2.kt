@@ -1,4 +1,4 @@
-package no.mobilpleie.backend.detailingService
+package no.mobilpleie.backend.detailingService.dto
 
 data class ServiceDetails1(
     // val servicePriceId: Long?,

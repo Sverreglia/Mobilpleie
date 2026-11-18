@@ -1,13 +1,20 @@
 package no.mobilpleie.backend.detailingService
 
-import no.mobilpleie.backend.customer.Customer
+import no.mobilpleie.backend.customer.dto.Customer
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.query.Param
 import org.springframework.stereotype.Repository
 
+//Dto imports
+import no.mobilpleie.backend.detailingService.dto.ServiceDetailsProjection
+import no.mobilpleie.backend.detailingService.dto.ServiceEntity
+import no.mobilpleie.backend.detailingService.dto.DetailingResponse
 
-interface ServiceRepository :  JpaRepository<Customer, Long> {
+
+
+
+interface ServiceRepository :  JpaRepository<ServiceEntity, Int> {
 
     @Query(
         //Henter alle rader som samsvaerer med bilstørrelse -og tjeneste id
@@ -24,7 +31,7 @@ interface ServiceRepository :  JpaRepository<Customer, Long> {
     //Paramter av gitt type, metoden skal returnere en liste med type ServiceDetails
     fun getServiceDetails(
         @Param("carSize") carSize: Int, 
-        @Param("products") products: List<Int>): List<ServiceDetails>
+        @Param("products") products: List<Int>): List<ServiceDetailsProjection>
 
 
     @Query(
@@ -50,6 +57,6 @@ interface ServiceRepository :  JpaRepository<Customer, Long> {
         nativeQuery = true
     )
     
-    fun getServices(): List<ServiceRow>
+    fun getServices(): List<DetailingResponse>
         
 }

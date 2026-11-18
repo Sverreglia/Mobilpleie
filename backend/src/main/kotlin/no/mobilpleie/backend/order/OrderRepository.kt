@@ -8,7 +8,7 @@ import org.springframework.data.repository.query.Param
 
 //DTO imports
 import no.mobilpleie.backend.order.dto.OrderEntity
-import no.mobilpleie.backend.order.dto.OrderRow
+import no.mobilpleie.backend.order.dto.OrderProjection
 
 //Her bruker jeg JPA, som tillater bruk av parameterisert spørring. Slik unngår jeg SQL injection, da jeg får spørringen til å tolke parameteren som en hel verdi.
 
@@ -132,7 +132,7 @@ interface OrderRepository : JpaRepository<OrderEntity, Int> {
 
         nativeQuery = true
     )
-    fun getOrders(): List<OrderRow>
+    fun getOrders(): List<OrderProjection>
 
 
 
@@ -150,7 +150,7 @@ interface OrderRepository : JpaRepository<OrderEntity, Int> {
 
         nativeQuery = true
     )
-    fun UpdateOrderStatus(
+    fun updateOrderStatus(
         @Param("id") id: Int,
         @Param("status") status: String,
     ) 
@@ -169,7 +169,7 @@ interface OrderRepository : JpaRepository<OrderEntity, Int> {
 
         nativeQuery = true
     )
-    fun DeleteOrder(
+    fun deleteOrder(
         @Param("id") id: Int,
     )
 
@@ -232,7 +232,7 @@ interface OrderRepository : JpaRepository<OrderEntity, Int> {
     )
     fun getOrder(
         @Param("id") id: Int
-    ): List<OrderRow>
+    ): List<OrderProjection>
     
     
 

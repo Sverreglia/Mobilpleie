@@ -6,6 +6,8 @@ import org.springframework.data.jpa.repository.Query
 import org.springframework.data.jpa.repository.Modifying
 import org.springframework.data.repository.query.Param
 
+import no.mobilpleie.backend.customer.dto.Customer
+
 interface CustomerRepository : JpaRepository<Customer, Int>{
     @Query(
         value ="SELECT id FROM customers WHERE email = :email",

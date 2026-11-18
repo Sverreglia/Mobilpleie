@@ -4,9 +4,11 @@ import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 import org.springframework.web.bind.annotation.CrossOrigin
 
+import no.mobilpleie.backend.detailingService.dto.DetailingResponse
+
 
 @RestController
-@RequestMapping("/api/get/products")
+@RequestMapping("/api/products")
 @CrossOrigin(
     origins = [
         "http://localhost:5173",
@@ -18,10 +20,10 @@ class DetailingServiceController(
 ) {
 
     
-
-    @GetMapping
-    fun getServices(): List<ServiceRow> {
-        return serviceRepository.getServices()
-        
+        //Returnerer alle tjenester
+        @GetMapping
+        fun getServices(): List<DetailingResponse> {
+            return serviceRepository.getServices()
+            
+        }
     }
-}

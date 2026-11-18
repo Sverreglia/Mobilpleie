@@ -35,7 +35,7 @@ class EmailService(
         val trackingToken = generateTrackingToken()
         val context = Context()
 
-        context.setVariable("customerName", order.customer?.name)
+        context.setVariable("customerName", order.customer.name)
         context.setVariable("trackingToken", trackingToken)
 
         sendHtmlEmail(

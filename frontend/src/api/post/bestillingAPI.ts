@@ -23,7 +23,7 @@ export async function sendBestilling(data: FormData) {
     };
 
     try {
-        const response = await fetch(`${API_URL}/api/order`, {
+        const response = await fetch(`${API_URL}/api/orders`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"

@@ -45,9 +45,6 @@ class InvoiceService(
         val address = customerInfo.address
             ?: throw RuntimeException("Kunden mangler adresse")
 
-
-
-
         //Prøver å hente kundenummer fra fiken, hvis ikke opprettes en ny kunde
         val customerId = fikenClient.getCustomerIdByEmail(email)
         ?: run {
@@ -72,9 +69,6 @@ class InvoiceService(
             fikenClient.createCustomer(customer)
         }
 
-
-
-
         //Oppretter en liste med produktlinjer
         val invoiceLines: List<InvoiceDraftLine> = order.services.map { service ->
             InvoiceDraftLine(
@@ -86,9 +80,6 @@ class InvoiceService(
             )
         }
 
-
-
-
         //Oppretter objektet som skal sendes til fiken
         val invoiceDraftRequest = InvoiceDraftRequest(
             customerId = customerId,
@@ -97,8 +88,6 @@ class InvoiceService(
             type = "invoice",
             lines = invoiceLines
         )
-
-        
 
         return fikenClient.createDraft(invoiceDraftRequest)
         

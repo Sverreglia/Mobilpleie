@@ -1,3 +1,5 @@
+const API_URL = import.meta.env.VITE_API_URL;
+
 export async function deleteOrder(orderId: number, credentials: string): Promise<unknown> {
     const confirmed = confirm(`Er du sikker på at du vil slette ordrenummer ${orderId}?`);
 
@@ -6,7 +8,7 @@ export async function deleteOrder(orderId: number, credentials: string): Promise
     }
 
     const response = await fetch(
-        `http://localhost:8080/api/delete/${orderId}`,
+        `${API_URL}/api/orders/${orderId}`,
         {
             method: "DELETE",
             headers: {
@@ -23,8 +25,5 @@ export async function deleteOrder(orderId: number, credentials: string): Promise
 
     return true;
 
-    
-
-    
 }
 

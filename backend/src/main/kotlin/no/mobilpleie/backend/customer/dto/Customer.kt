@@ -1,4 +1,4 @@
-package no.mobilpleie.backend.customer
+package no.mobilpleie.backend.customer.dto
 
 import jakarta.persistence.Entity
 import jakarta.persistence.Table

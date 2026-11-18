@@ -8,12 +8,14 @@ import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
 import java.time.LocalDateTime
 import java.math.BigDecimal
+
+
 //Objekt opprettes til denne som siste steg før sending til database, definerer som entity da denne dataten vil være lik som tabell i database
 @Entity
 @Table(name = "orders")
 class OrderEntity (
 
-    val customerId: Int 	,
+    val customerId: Int,	
 	//Her skal ikke info om kunden lagres, bare selve Id
 	val notes: String,
 
@@ -42,3 +44,5 @@ class OrderEntity (
 ) {
 
 }
+
+

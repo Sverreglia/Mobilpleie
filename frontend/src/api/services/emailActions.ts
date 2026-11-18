@@ -3,7 +3,7 @@ const API_URL = import.meta.env.VITE_API_URL;
 export async function sendOrderMail(orderId: number, credentials: string): Promise<unknown> {
     console.log(orderId)
     const response = await fetch(
-        `${API_URL}/api/email/send/order-confirmation?orderId=${orderId}`,
+        `${API_URL}/api/emails/order-confirmation?orderId=${orderId}`,
         {
             method: "POST",
             headers: {
@@ -24,7 +24,7 @@ export async function sendOrderMail(orderId: number, credentials: string): Promi
 export async function sendThankYouMail(orderId: number, credentials: string): Promise<unknown> {
     console.log(orderId)
     const response = await fetch(
-        `http://localhost:8080/api/email/send/thank-you?orderId=${orderId}`,
+        `${API_URL}/api/emails/thank-you?orderId=${orderId}`,
         {
             method: "POST",
             headers: {

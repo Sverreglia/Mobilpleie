@@ -32,18 +32,10 @@ data class UpdateOrderStatus(
 )
 
 
-
-
-
-
-
-
-
-
 //Når et objekt av OrderController opprettes, vil Spring automatisk injisere et objekt av type OrderService
 //Normalt sett må dette gjøres manuelt i vanlig OOP, men i spring skjer det automatisk 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/orders")
 @CrossOrigin(
     origins = [
         "http://localhost:5173",
@@ -59,8 +51,9 @@ class OrderController(
     //RequestBody er annotasjon som ber spring hente data fra https forespørselen sin payload
     //Denne dataen blir automatisk satt inn i konstruktøren til et objekt av typen CreateOrderRequest
     //Derfor må body sine verdier samsvare med egenskapene til CreateOrderReqeust 
-    @PostMapping("/order")
-    fun recieve(
+    //Opprette EN ordre
+    @PostMapping
+    fun createOrder(
         
         @RequestBody request: CreateOrderRequest
     ): ResponseEntity<Void> {
@@ -77,13 +70,8 @@ class OrderController(
 
 
     //API ENDEPUNKTER UNDER SKAL KUN VÆRE TILGJENGELIGE FOR ADMIN SIDE
-
-    
-
-
-
-
-    @GetMapping("/orders")
+    //Henter alle ordre
+    @GetMapping
     @PreAuthorize("hasRole('ADMIN')")
     fun sendOrders(): List<OrderResponse> {
 
@@ -92,7 +80,8 @@ class OrderController(
 
 
 
-    @GetMapping("/order/{id}")
+    //Henter bestemt ordre
+    @GetMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     fun getOrder(
         @PathVariable id: Int
@@ -103,8 +92,8 @@ class OrderController(
 
 
 
-
-    @PatchMapping("/order/update/{id}")
+    //Oppdaterer ordreStatus
+    @PatchMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     fun updateOrder(
         @PathVariable id: Int,
@@ -117,8 +106,8 @@ class OrderController(
 
 
 
-
-    @DeleteMapping("delete/{id}")
+    //Sleetter en ordre
+    @PostMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     fun DeleteOrder(
         @PathVariable id: Int,

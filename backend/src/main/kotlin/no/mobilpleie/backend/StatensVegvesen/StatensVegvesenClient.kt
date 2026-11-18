@@ -9,14 +9,17 @@ import org.springframework.web.client.RestClient
 
 import org.springframework.web.client.RestClientResponseException
 
+
+
+
 @Service
 class StatensVegvesenClient(
-    @Value("\${vegvesen.api.key}")
-    private val apiKey: String,
+    
+    private val statensVegvesenConfig: StatensVegvesenConfig,
     private val objectMapper: ObjectMapper
 ) {
     private val client = RestClient.create()
-
+    private val apiToken = statensVegvesenConfig.apiToken
     
 fun hentBilInfo(regnummer: String): JsonNode {
     val url = "https://www.vegvesen.no/ws/no/vegvesen/kjoretoy/felles/datautlevering/enkeltoppslag/kjoretoydata"
@@ -24,7 +27,7 @@ fun hentBilInfo(regnummer: String): JsonNode {
     return try {
         val response = client.get()
             .uri("$url?kjennemerke={regnummer}", regnummer.trim().uppercase())
-            .header("SVV-Authorization", "Apikey $apiKey")
+            .header("SVV-Authorization", "Apikey $apiToken")
             .header("Accept", "application/json")
             .header("Accept-Encoding", "identity")
             .retrieve()

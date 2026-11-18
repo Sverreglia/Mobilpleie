@@ -16,11 +16,11 @@ import org.springframework.web.bind.annotation.PathVariable
         "https://mobilpleie.no"
     ]
 )
-class StatensVegvesenController(
+class VehicleController(
     private val statensVegvesenClient: StatensVegvesenClient
 ) {
 
-    @GetMapping("/find/{regnummer}")
+    @GetMapping("/vehicles/{regnummer}")
     fun find(@PathVariable regnummer: String): JsonNode {
         return statensVegvesenClient.hentBilInfo(regnummer)
     }

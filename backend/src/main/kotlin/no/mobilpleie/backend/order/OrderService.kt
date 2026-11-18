@@ -1,9 +1,9 @@
 package no.mobilpleie.backend.order
 
-import no.mobilpleie.backend.customer.Customer
-import no.mobilpleie.backend.customer.CustomerRepository
-import no.mobilpleie.backend.detailingService.ServiceRepository
-import no.mobilpleie.backend.detailingService.ServiceDetails
+import no.mobilpleie.backend.customer.dto.Customer
+import no.mobilpleie.backend.customer.CustomerService
+import no.mobilpleie.backend.detailingService.DetailingService
+import no.mobilpleie.backend.detailingService.dto.ServiceDetailsProjection
 
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
@@ -11,94 +11,93 @@ import org.springframework.transaction.annotation.Transactional
 //DTO imports
 import no.mobilpleie.backend.order.dto.CreateOrderRequest
 import no.mobilpleie.backend.order.dto.OrderEntity
-import no.mobilpleie.backend.order.dto.OrderRow
+import no.mobilpleie.backend.order.dto.OrderProjection
 
+//DTO imports for å bygge opp JSON som returnerer alle ordre
 import no.mobilpleie.backend.order.dto.OrderResponse
-import no.mobilpleie.backend.order.dto.CustomerResponse
-import no.mobilpleie.backend.order.dto.ServiceResponse
-import no.mobilpleie.backend.order.dto.EmailResponse
-
-
-
+import no.mobilpleie.backend.order.dto.OrderCustomerResponse
+import no.mobilpleie.backend.order.dto.OrderServiceResponse
+import no.mobilpleie.backend.order.dto.OrderEmailResponse
 
 
 
 
 @Service
 class OrderService (
-    private val customerRepository: CustomerRepository,
-    private val serviceRepository: ServiceRepository,
-    private val orderRepository: OrderRepository
+    private val customerService: CustomerService,
+    private val orderRepository: OrderRepository,
+    private val detailingService: DetailingService
 
     ){
 
     //Utfører database operasjoner, alle må lykkes for at endring skal skje
     //createOrder skal returnere et Order objekt
     //STEG 1, Sjekk om kunde finnes, returner kundeId, hvis ikke opprett kunde
-    @Transactional
-    fun createOrder(request: CreateOrderRequest): OrderResponse {
-        val order: OrderEntity
+        @Transactional
+        fun createOrder(request: CreateOrderRequest): OrderResponse {
+            val order: OrderEntity
 
-        val customerId = customerRepository.getCustomerId(request.email)
-            ?: run {
-                // Opprett ny kunde hvis kunden ikke finnes
-                val newCustomer = Customer(
-                    request.name,
-                    request.email,
-                    request.address,
-                    request.number
-                )
+            val customerId = customerService.getCustomerId(request.email)
+                ?: run {
+                    // Opprett ny kunde hvis kunden ikke finnes
+                    val newCustomer = Customer(
+                        request.name,
+                        request.email,
+                        request.address,
+                        request.number
+                    )
 
-                customerRepository.insertNewCustomer(newCustomer)
+                    customerService.insertNewCustomer(newCustomer)
 
-                customerRepository.getCustomerId(request.email)
-                    ?: error("Kunne ikke opprette kunde")
-            }
+                    customerService.getCustomerId(request.email)
+                        ?: error("Kunne ikke opprette kunde")
+                }
+                
+            //STEG 2, Hent alle tjenester
+            //Sjekk om tjenste og bilstørrelse Id finnes, returner stringen de peker på
+            val services: List<ServiceDetailsProjection> = 
+                detailingService.getServiceDetails(request.carSize, request.products)
             
-        //STEG 2, Hent alle tjenester
-        //Sjekk om tjenste og bilstørrelse Id finnes, returner stringen de peker på
-        val services: List<ServiceDetails> = 
-            serviceRepository.getServiceDetails(
-                request.carSize,
-                request.products
+
+
+            //STEG 3, insert ny ordre
+            //STEG 4, isnert tjenester som peker til ordren
+            //Oppretter et order objekt, med all riktig informasjon, klar for innsetting
+            //Bruker entity for å sende ordre, bruker innebygd JPA ettersom løsningen trenger Iden som blir opprettet
+            order = OrderEntity(
+                customerId = customerId,
+                notes = request.message,
+
+                appointmentAt = request.appointmentAt,
+                serviceAddress = request.address,
+
+                carModel = request.carModel,
+                // request.carSize,
+                licencePlate = request.plate,
+                termsAccepted = request.termsAcceptet,
+                utilitesAvailable = request.utilitesConfirmed
             )
-         
-        //STEG 3, insert ny ordre
-        //STEG 4, isnert tjenester som peker til ordren
-        //Oppretter et order objekt, med all riktig informasjon, klar for innsetting
-        order = OrderEntity(
-            customerId,
-            request.message,
 
-            request.appointmentAt,
-            request.address,
-
-            request.carModel,
-            // request.carSize,
-            request.plate,
-            request.termsAcceptet,
-            request.utilitesConfirmed
-        )
+           
 
 
-        //sjekke at tjenste og størrles finnes, id som kobler sammen, prisen check
-        //Kunde info check
-        //Bruker save metode som er innebygd i JPA interfacet, for å enkelt returnere ordreIden etter innsetting
-        //INsert order i tabell
-        val orderId: Int = orderRepository.save(order).id!!
-        
-        orderRepository.insertNewServiceLines(
-            orderId, 
-            services.map { it.serviceId },
-            request.carSize
-            )
-        
+            //sjekke at tjenste og størrles finnes, id som kobler sammen, prisen check
+            //Kunde info check
+            //Bruker save metode som er innebygd i JPA interfacet, for å enkelt returnere ordreIden etter innsetting
+            //INsert order i tabell
+            val orderId: Int = orderRepository.save(order).id!!
+            
+            orderRepository.insertNewServiceLines(
+                orderId, 
+                services.map { it.serviceId },
+                request.carSize
+                )
+            
 
-        //Send email ---> 
-        return getOrder(orderId)
+            return getOrder(orderId)
         
         
-    }
+        }
 
 
 
@@ -107,7 +106,7 @@ class OrderService (
     fun getOrders(): List<OrderResponse> {
     
 
-        val orderRows: List<OrderRow> = orderRepository.getOrders()
+        val orderRows: List<OrderProjection> = orderRepository.getOrders()
 
         // Grupper alle rader etter orderId
         return mapOrderRowsToResponse(orderRows)
@@ -120,7 +119,7 @@ class OrderService (
         id: Int
     ): OrderResponse {
 
-        val orderRows: List<OrderRow> = orderRepository.getOrder(id)
+        val orderRows: List<OrderProjection> = orderRepository.getOrder(id)
         return mapOrderRowsToResponse(orderRows).first()
     }
 
@@ -130,7 +129,7 @@ class OrderService (
 
 
     fun mapOrderRowsToResponse(
-        rows: List<OrderRow>
+        rows: List<OrderProjection>
     ): List<OrderResponse> {
 
         return rows.groupBy { it.orderId }.map { (id, row) ->
@@ -140,7 +139,7 @@ class OrderService (
 
             val firstRow = row.first()
 
-            val customer = CustomerResponse(
+            val customer = OrderCustomerResponse(
                 name = firstRow.customerName,
                 email = firstRow.customerEmail,
                 address = firstRow.customerAddress,
@@ -151,7 +150,7 @@ class OrderService (
                 .filter { it.servicePriceId != null }
                 .distinctBy { it.servicePriceId }
                 .map { serviceRow ->
-                    ServiceResponse(
+                    OrderServiceResponse(
                         description = serviceRow.description,
                         bulletpoints = serviceRow.bulletpoints,
                         fiken_product_id = serviceRow.fiken_product_id,
@@ -170,7 +169,7 @@ class OrderService (
                 .filter { it.sentEmailId != null }
                 .distinctBy { it.sentEmailId }
                 .map { emailRow ->
-                    EmailResponse(
+                    OrderEmailResponse(
                         status = emailRow.emailStatus,
                         templateName = emailRow.emailTemplateName,
                         openedAt = emailRow.emailOpenedAt
@@ -207,7 +206,7 @@ class OrderService (
         id: Int,
         status: String,
         ) {
-        orderRepository.UpdateOrderStatus(id, status)
+        orderRepository.updateOrderStatus(id, status)
     }
 
 
@@ -217,7 +216,7 @@ class OrderService (
     fun DeleteOrder(
         id: Int,
     ) {
-        orderRepository.DeleteOrder(id)
+        orderRepository.deleteOrder(id)
     }
 }
 

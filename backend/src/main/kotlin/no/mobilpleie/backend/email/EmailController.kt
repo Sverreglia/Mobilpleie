@@ -10,7 +10,7 @@ import java.util.Base64
 
 
 @RestController
-@RequestMapping("/api/email")
+@RequestMapping("/api/emails")
 @CrossOrigin(
     origins = [
         "http://localhost:5173",
@@ -27,7 +27,7 @@ class EmailController(
         "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jXioAAAAASUVORK5CYII="
     )
 
-    @PostMapping("/send/thank-you")
+    @PostMapping("/thank-you")
     fun sendThankYouMail(
         @RequestParam orderId: Int
     ): ResponseEntity<String> {
@@ -35,7 +35,7 @@ class EmailController(
         return ResponseEntity.ok("E-post sendt.")
     }
 
-    @PostMapping("/send/order-confirmation")
+    @PostMapping("/order-confirmation")
     fun sendOrderMail(
         @RequestParam orderId: Int
     ): ResponseEntity<String> {
@@ -43,7 +43,7 @@ class EmailController(
         return ResponseEntity.ok("E-post sendt.")
     }
 
-    @GetMapping("/track/order-confirmation/{token}")
+    @GetMapping("/tracking/order-confirmation/{token}")
     fun trackEmail(
         @PathVariable token: String
     ): ResponseEntity<ByteArray> {

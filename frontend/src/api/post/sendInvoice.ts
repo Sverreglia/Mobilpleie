@@ -3,7 +3,7 @@ const API_URL = import.meta.env.VITE_API_URL;
 export async function createInvoiceDraft(orderId: number, credentials: string): Promise<unknown> {
     console.log(orderId)
     const response = await fetch(
-        `${API_URL}/api/invoice`,
+        `${API_URL}/api/invoices`,
         {
             method: "POST",
             headers: {

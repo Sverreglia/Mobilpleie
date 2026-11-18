@@ -1,7 +1,10 @@
 package no.mobilpleie.backend.order.dto
 import java.time.LocalDateTime
 
-interface OrderRow {
+
+//DTO som brukes til å opprette OrderResponse vha customer, service og email response DTO, som returnere JSON av alle ordre
+//Mapping av dette objektet returnerer til slutt Json
+interface OrderProjection {
     val orderId: Long
     val carModel: String?
     val carSize: String?

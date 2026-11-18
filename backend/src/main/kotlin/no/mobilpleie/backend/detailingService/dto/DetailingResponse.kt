@@ -1,6 +1,6 @@
-package no.mobilpleie.backend.detailingService
+package no.mobilpleie.backend.detailingService.dto
 
-interface ServiceRow {
+interface DetailingResponse {
     val id: Int?
     val bulletpoints: String?
     val description: String?

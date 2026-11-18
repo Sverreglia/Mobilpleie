@@ -16,15 +16,20 @@ import no.mobilpleie.backend.invoice.dto.ProductResponse
 import no.mobilpleie.backend.invoice.dto.Contact
 
 
+import no.mobilpleie.backend.invoice.FikenConfig
+
+
 @Service
 class FikenClient(
-    @Value("\${fiken.api.key}")
-    private val apiToken: String,
+    
+    private val fikenConfig: FikenConfig
 
-    @Value("\${fiken.api.company-slug}")
-    private val companySlug: String
 ) {
+    //Oppretter objekt som lar backend kommunisere med eksterne API endepunkter via http
     private val client = RestClient.create()
+    private val apiToken = fikenConfig.apiToken
+    private val companySlug = fikenConfig.companySlug
+
 
     fun createDraft(request: InvoiceDraftRequest): InvoiceResponse {
 
