@@ -20,11 +20,13 @@ import org.springframework.web.cors.CorsConfigurationSource
 @EnableMethodSecurity
 class SecurityConfig {
 
+    // Krypterer passord
     @Bean
     fun passwordEncoder(): PasswordEncoder {
         return BCryptPasswordEncoder()
     }
 
+    // Oppretter admin-bruker
     @Bean
     fun userDetailsService(
         passwordEncoder: PasswordEncoder
@@ -47,36 +49,7 @@ class SecurityConfig {
         return InMemoryUserDetailsManager(admin)
     }
 
-    @Bean
-    fun securityFilterChain(
-        http: HttpSecurity
-    ): SecurityFilterChain {
-
-        http
-            .cors(Customizer.withDefaults())
-            .csrf { it.disable() }
-            .authorizeHttpRequests {
-                it
-                    // Tillat CORS preflight
-                    .requestMatchers(
-                        HttpMethod.OPTIONS,
-                        "/**"
-                    ).permitAll()
-
-                    // Beskytt admin-endepunkt
-                    .requestMatchers(
-                        HttpMethod.GET,
-                        "/api/orders"
-                    ).hasRole("ADMIN")
-
-                    .anyRequest().permitAll()
-            }
-            .httpBasic(Customizer.withDefaults())
-            .formLogin { it.disable() }
-
-        return http.build()
-    }
-
+    // CORS-konfigurasjon
     @Bean
     fun corsConfigurationSource(): CorsConfigurationSource {
 
@@ -101,6 +74,7 @@ class SecurityConfig {
             "Authorization",
             "Content-Type"
         )
+
         configuration.allowCredentials = false
         configuration.maxAge = 3600
 
@@ -112,5 +86,39 @@ class SecurityConfig {
         )
 
         return source
+    }
+
+    // Spring Security
+    @Bean
+    fun securityFilterChain(
+        http: HttpSecurity
+    ): SecurityFilterChain {
+
+        http
+            .cors {
+                it.configurationSource(corsConfigurationSource())
+            }
+            .csrf { it.disable() }
+            .authorizeHttpRequests {
+                it
+                    // Tillat CORS preflight
+                    .requestMatchers(
+                        HttpMethod.OPTIONS,
+                        "/**"
+                    ).permitAll()
+
+                    // Beskytt ordre-endepunkt
+                    .requestMatchers(
+                        HttpMethod.GET,
+                        "/api/orders"
+                    ).hasRole("ADMIN")
+
+                    // Øvrige endepunkter
+                    .anyRequest().permitAll()
+            }
+            .httpBasic(Customizer.withDefaults())
+            .formLogin { it.disable() }
+
+        return http.build()
     }
 }
