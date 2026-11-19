@@ -18,8 +18,6 @@ import org.springframework.web.bind.annotation.PathVariable
 
 
 import org.springframework.web.bind.annotation.RequestBody
-import org.springframework.web.bind.annotation.CrossOrigin
-import org.springframework.security.access.prepost.PreAuthorize
 
 //DTO imports
 import no.mobilpleie.backend.order.dto.CreateOrderRequest
@@ -36,12 +34,7 @@ data class UpdateOrderStatus(
 //Normalt sett må dette gjøres manuelt i vanlig OOP, men i spring skjer det automatisk 
 @RestController
 @RequestMapping("/api/orders")
-@CrossOrigin(
-    origins = [
-        "http://localhost:5173",
-        "https://mobilpleie.no"
-    ]
-)
+
 
 class OrderController(
     private val orderService: OrderService,
@@ -72,7 +65,6 @@ class OrderController(
     //API ENDEPUNKTER UNDER SKAL KUN VÆRE TILGJENGELIGE FOR ADMIN SIDE
     //Henter alle ordre
     @GetMapping
-    @PreAuthorize("hasRole('ADMIN')")
     fun sendOrders(): List<OrderResponse> {
 
         return orderService.getOrders()
@@ -82,7 +74,6 @@ class OrderController(
 
     //Henter bestemt ordre
     @GetMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
     fun getOrder(
         @PathVariable id: Int
     ): OrderResponse {
@@ -94,7 +85,6 @@ class OrderController(
 
     //Oppdaterer ordreStatus
     @PatchMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
     fun updateOrder(
         @PathVariable id: Int,
         @RequestBody request: UpdateOrderStatus
@@ -108,7 +98,6 @@ class OrderController(
 
     //Sleetter en ordre
     @PostMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
     fun DeleteOrder(
         @PathVariable id: Int,
     ) {
