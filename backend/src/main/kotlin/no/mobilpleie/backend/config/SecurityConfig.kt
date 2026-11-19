@@ -97,7 +97,10 @@ class SecurityConfig {
             "OPTIONS"
         )
 
-        configuration.allowedHeaders = listOf("*")
+        configuration.allowedHeaders = listOf(
+            "Authorization",
+            "Content-Type"
+        )
         configuration.allowCredentials = false
         configuration.maxAge = 3600
 
