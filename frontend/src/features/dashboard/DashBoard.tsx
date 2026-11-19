@@ -11,7 +11,7 @@ import InvoiceDraft from "./components/invoiceDraft/invoiceDraft"
 
 
 import useOrders from "./data/orders"
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect} from "react";
 
 import OrderCard from "@/features/dashboard/components/orderCard/OrderCard"
 
@@ -26,7 +26,18 @@ function DashBoardStats({ cred }: DashBoardStatsProps) {
     const [filter, setFilter] = useState("upcoming");
     const [orderDetails, setOrderDetails] = useState<Order | null>(null);
     const [showInvoiceDraft, setShowInvoiceDraft] = useState<Order | null>(null);
+    //Henter ordre, error varsling og laster inn state
     const { orders, error, loading } = useOrders(cred);
+
+    //Kjører lasteikon uansett i 1 sekund
+    const [showLoading, setShowLoading] = useState(true);
+    useEffect(() => {
+        setTimeout(() => {
+            setShowLoading(false);
+            console.log(showLoading);
+        }, 1000);
+    }, []);
+    
 
     const stats = useMemo(() => {
         return createStatList(calculateOrderStats(orders));
@@ -138,15 +149,22 @@ function DashBoardStats({ cred }: DashBoardStatsProps) {
                                 </header>
 
                                 <div>
-                                    {filteredOrders.map((order) => (
-                                        <OrderCard
-                                            key={order.orderId}
-                                            order={order}
-                                            showOrder={setOrderDetails}
-                                            showInvoice={setShowInvoiceDraft}
-                                            cred={cred}
-                                        />
-                                    ))}
+                                    {loading ? (
+                                        <h1>Laster inn...</h1>
+                                    ) : error ? (
+                                        <h1>Kunne ikke laste inn bestillingene.</h1>
+                                    ) : (
+                                        filteredOrders.map((order) => (
+                                            <OrderCard
+                                                key={order.orderId}
+                                                order={order}
+                                                showOrder={setOrderDetails}
+                                                showInvoice={setShowInvoiceDraft}
+                                                cred={cred}
+                                            />
+                                        ))
+                                    )}
+                                    
                                 </div>
                             </section>
 

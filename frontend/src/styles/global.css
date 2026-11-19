@@ -4,7 +4,8 @@ main {
 }
 
 body {
-    background: var(--mainBackground)
+    background: var(--mainBackground);
+    font-family: 'Montserrat', sans-serif;
 }
 
 html,

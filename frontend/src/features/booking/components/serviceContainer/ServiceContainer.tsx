@@ -1,6 +1,6 @@
 import styles from "./serviceContainer.module.css";
 import type Service from "@/data/Service";
-
+import { CircleCheck } from "lucide-react";
 
 
 function ServiceContainer({
@@ -20,7 +20,7 @@ function ServiceContainer({
             {/* Bilde og tjenestenavn */}
                 <header className={styles.serviceHeader}>
                     <img
-                        src="/images/innvendig-vask.jpg"
+                        src={service.imagePath}
                         alt="Innvendig vask av bil"
                         className={styles.serviceImage}
                     />
@@ -37,11 +37,12 @@ function ServiceContainer({
                 {/* Hva som er inkludert */}
                 <section className={styles.serviceIncludes}>
                     <ul>
-                        <li>Grundig Støvsuging</li>
-                        <li>Vask Av Matter</li>
-                        <li>Vask Av Overflater & Paneler</li>
-                        <li>Skjoldfri Vindusvask</li>
-                        <li>Dørstolper og karmer</li>
+                        {service.keypoints.map((keypoint) => (
+                            <li key={keypoint}>
+                                <CircleCheck size={20} className={styles.checkIcon} />
+                                {keypoint}
+                            </li>
+                        ))}
                     </ul>
                 </section>
 

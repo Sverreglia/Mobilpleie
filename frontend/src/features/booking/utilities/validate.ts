@@ -3,7 +3,7 @@ export default function validateForm(formData: FormData): boolean {
     const requiredFields = [
         "carModel",
         "carSize",
-        "plate",
+        
         "appointmentAt",
         "name",
         "message",

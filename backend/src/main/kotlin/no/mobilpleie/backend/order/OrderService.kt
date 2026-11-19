@@ -72,7 +72,7 @@ class OrderService (
                 serviceAddress = request.address,
 
                 carModel = request.carModel,
-                // request.carSize,
+                carSize = request.carSize,
                 licencePlate = request.plate,
                 termsAccepted = request.termsAcceptet,
                 utilitesAvailable = request.utilitesConfirmed

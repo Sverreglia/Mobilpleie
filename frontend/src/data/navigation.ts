@@ -1,3 +1,6 @@
+// const base = import.meta.env.BASE_URL;
+
+
 export const navigation = [
   { href: '/bestill/', label: 'Bestill bilpleie', order: true },
   { href: '/tjenester-priser/', label: 'Priser' },

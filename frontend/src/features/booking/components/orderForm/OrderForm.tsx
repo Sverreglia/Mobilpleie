@@ -11,7 +11,16 @@ import validateForm from "@/features/booking/utilities/validate"
 
 import SubmitButton from "@/features/dashboard/components/actionButton/SubmitButton/SubmitButton";
 
-import { FilePlus } from "lucide-react"; 
+import {
+    // CalendarDays,
+    // X,
+    // Layers,
+    ArrowLeftRight,
+    // CarFront,
+    ShoppingCart,
+    ArrowLeft,
+    ArrowRight
+} from "lucide-react";
 
 
 import type Service from "@/data/Service"
@@ -57,6 +66,17 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
         
     }
 
+    //Funksjon for oppgradering av tjeneste, under utvikling
+    // function upgradeService(oldId: number, newId: number) {
+    //     if (selectedServices.includes(oldId)) {
+    //         setSelectedService(prev =>
+    //         prev.map(item => item === oldId ? newId : item)
+    //     );
+    //     } else {
+    //         setSelectedService(prev => [...prev, newId]);
+    //     }
+    // }
+
     for (const id of selectedServices) {
             const service = services.find(service => service.id === id);
             const mapToId = carSize === 1 ? "mellomstor": carSize === 2 ? "stor" : "mellomstor";
@@ -101,7 +121,10 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
         <div className={styles.orderContainer}>
             <div className={styles.selectedServiceContainer}>
                 <h2>Tjeneste</h2>
-                <button className={styles.backButton} onClick={() => {onClose(); resetSelectedServices();}}>Bytt tjeneste</button>
+                <button type="button" className={styles.changeServiceButton} onClick={() => {onClose(); resetSelectedServices();}}>
+                <ArrowLeftRight size={26}/>
+                Bytt tjeneste
+                </button>
             </div>
 
             
@@ -153,9 +176,9 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
                         key={service.id}
                         service={service}
                         size="mellomstor"
+                        selected={selectedServices.includes(service.id)}
                         OnClick={() => addService(service.id)}
-
-                        />
+                    />
                     ))}
                         
                         
@@ -170,11 +193,25 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
         <div className={styles.orderContainer}>
             <h2>Bilinformasjon</h2>
             <div className={styles.summaryDivider}></div>
-            <input type="text" name="carModel" placeholder="Bilmodell" className={styles.carModel} value={carModel.toLowerCase()} onChange={(e) => setCarModell(e.target.value)} />
-
-            <input type="hidden" name="carSize" placeholder="Bilstørrelse" value={carSize}  />
+            <p>Skriv registreringsnummer for å fylle ut informasjon</p>
             <input type='text' name="plate" placeholder='Reg nummmer' onChange={handleRegnummerChange}></input>
-            <input type='text' placeholder='Bilstørrelse' value={carSize === 1 ? "Mellomstor" : carSize === 2 ? "Stor" : ""} readOnly disabled></input>
+            <input type="text" name="carModel" placeholder="Bilmodell *" className={styles.carModel} value={carModel.toLowerCase()} onChange={(e) => setCarModell(e.target.value)} />
+
+            
+            
+            <label>
+                <select
+                    name="carSize"
+                    value={carSize}
+                    onChange={(e) => setCarSize(Number(e.target.value))}
+                >
+                    <option value={1}>Mellomstor</option>
+                    <option value={2}>Stor</option>
+                </select>
+
+                
+            </label>
+            
 
 
         </div>,
@@ -201,14 +238,15 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
                 
 
                 {/* Melding */}
-                <input type="text" name="name" placeholder="Ola Nordmann" />
-                <input type="text" name="message" placeholder="Melding" />
+                <input type="text" name="name" placeholder="Ola Nordmann *" />
+                
 
                 {/* Kunde */}
                 
-                <input type="text" name="address" placeholder="Eksempelveien 123" />
-                <input type="tel" name="number" placeholder="12345678" />
-                <input type="email" name="email" placeholder="ola@example.com" />
+                <input type="text" name="address" placeholder="Eksempelveien 123 *" />
+                <input type="tel" name="number" placeholder="12345678 *" />
+                <input type="email" name="email" placeholder="ola@example.com *" />
+                <input type="text" name="message" placeholder="Melding" />
 
             </div>
         </div>,
@@ -306,7 +344,14 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
 
                 <section>
                     <div className={`${styles.orderContainer} ${styles.summary}`}>
-                        <h2>Sammendrag</h2>
+                        <div className={styles.summaryHeader}>
+                            <div className={styles.iconContainer}>
+                                <ShoppingCart/>
+                            </div>
+                            
+                            <h2>Sammendrag</h2>
+                        </div>
+                        
                             <div>
                                 {selectedServices.map(id => {
                                     const service = services.find(service => service.id === id);
@@ -343,8 +388,14 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
 
             </form>
             <div className={styles.navigationButtons}>
-                <button className={styles.backButton} onClick={previousStep} disabled={currentStep === 0}>Tilbake</button>
-                <button className={styles.nextButton} onClick={nextStep} disabled={currentStep === 5}>Neste</button>
+                <button className={styles.backButton} onClick={previousStep} disabled={currentStep === 0}>
+                    <ArrowLeft/>
+                    Tilbake
+                </button>
+                <button className={styles.nextButton} onClick={nextStep} disabled={currentStep === 5}>
+                    Neste 
+                    <ArrowRight/>
+                </button>
             </div>
             
 

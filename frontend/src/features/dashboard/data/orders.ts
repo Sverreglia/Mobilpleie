@@ -13,7 +13,7 @@ export default function useOrders(cred: string) {
                 const data = await getOrders(cred);
                 setOrders(data);
             } catch (err) {
-                setError("Kunne ikke hente ordre. Kontroller at adressen er riktig.");
+                setError("Kunne ikke hente ordre...");
             } finally {
                 setLoading(false);
             }

@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import styles from "./Header.module.css";
 import { navigation } from "@/data/navigation";
 import { FaInstagram, FaFacebookF } from "react-icons/fa";
+import logo from "@/assets/images/logo/mobilpleielogo.png"
+
+import { Link } from "react-router-dom"
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
@@ -28,23 +31,23 @@ export default function Header() {
   return (
     <header className={styles.header} id="headerHome">
 
-      <a href="/" className={styles.logo} aria-label="Forsiden">
+      <Link to="/" className={styles.logo} aria-label="Forsiden">
         <img
-          src="/images/logo/mobilpleielogo.png"
+          src={logo}
           alt="Logo"
         />
-      </a>
+      </Link>
 
       <nav className={styles.navigation} aria-label="Hovedmeny">
         <ul>
           {navigation.map((item) => (
             <li key={item.href}>
-              <a
-                href={item.href}
+              <Link
+                to={item.href}
                 className={item.order ? styles.orderButton : ""}
               >
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -107,15 +110,15 @@ export default function Header() {
           <ul>
             {navigation.map((item) => (
               <li key={item.href}>
-                <a
-                  href={item.href}
+                <Link
+                  to={item.href}
                   className={
                     item.order ? styles.orderButtonSidebar : ""
                   }
                   onClick={closeMenu}
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

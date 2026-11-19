@@ -1,63 +1,139 @@
+
+/* Hovedoppsett */
 .form {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    
     gap: 20px;
+    align-items: stretch;
 }
 
-
-
-
+/* Kortene */
 .orderContainer {
-    border:1px solid grey;
-    border-radius: var(--mainRadius);
-    padding:10px;
-     min-height: 500px;
-    
+    border: 1px solid #e0e5eb;
+    border-radius: 16px;
+    padding: 24px;
+    min-height: 500px;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    box-sizing: border-box;
 }
 
+/* Overskrifter */
+.orderContainer h2 {
+    font-size: 23px;
+    font-weight: 650;
+    color: #172b3a;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
 
+/* Tjenesteoverskrift og bytt tjeneste-knapp */
+.selectedServiceContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e5e9ee;
+    margin-bottom: 24px;
+}
 
+.selectedServiceContainer h2 {
+    margin: 0;
+}
+
+/* Informasjon om valgt tjeneste */
+.serviceInfo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.serviceInfo h2 {
+    margin: 0;
+}
+
+.serviceInfo h2:last-child {
+    padding: 9px;
+    background-color: var(--blueFaintBackground);
+    color: var(--color);
+    white-space: nowrap;
+    border-radius: var(--smallContainerRadius);
+}
+
+/* Bilmodell */
 .carModel {
     text-transform: capitalize;
 }
 
-
+/* Ekstra tjenester */
 .additionalServiceContainer {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
 }
 
-
-.selectedServiceContainer {
-    display: flex;
-    justify-content: space-between;
-}
-
-
-.serviceInfo {
-    display: flex;
-    justify-content: space-between;
-}
-
-
-.orderContainer input:not([type="hidden"]), .submitButton {
+/* Inputfelt */
+.orderContainer input:not([type="hidden"]),
+.submitButton {
     width: 100%;
     padding: 14px 16px;
-
     font-size: 16px;
     font-family: inherit;
-    color: #111827;
-
+    color: #172b3a;
     background-color: #fff;
-    border: 1px solid #dce0e8;
-    border-radius: 9px;
+    border: 1px solid #dce2e9;
+    border-radius: var(--smallContainerRadius);
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+     
+}
+
+.orderContainer select option {
+    padding: 12px;
+    font-size: 15px;
+    color: #172b3a;
+    background-color: #fff;
+    border-radius: 10px;
+}
+
+.orderContainer select {
+    width: 100%;
+    padding: 14px 42px 14px 16px;
+    font-size: 16px;
+    font-family: inherit;
+    color: #172b3a;
+    background-color: #fff;
+
+    border: 1px solid #dce2e9;
+    border-radius: 12px !important;
 
     outline: none;
     box-sizing: border-box;
+    cursor: pointer;
 
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    appearance: none;
+    -webkit-appearance: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23778391' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+
+    transition: all 0.2s ease;
+}
+
+.orderContainer select:hover {
+    border-color: #aeb8c7;
+}
+
+.orderContainer select:focus {
+    border-color: #24bfd5;
+    box-shadow: 0 0 0 3px rgba(36, 191, 213, 0.12);
 }
 
 /* Placeholder */
@@ -65,34 +141,64 @@
     color: #9ca3af;
 }
 
-/* Når brukeren klikker på input */
-.orderContainer input:focus, .submitButton:focus {
+/* Fokus */
+.orderContainer input:focus,
+.orderContainer select:focus {
     border-color: #24bfd5;
     box-shadow: 0 0 0 3px rgba(36, 191, 213, 0.12);
 }
 
+.orderContainer select {
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
 /* Hover */
-.orderContainer input:hover, .submitButton:hover {
+.orderContainer input:hover {
     border-color: #aeb8c7;
 }
 
-/* Avstand mellom inputfeltene */
+/* Avstand mellom inputfelt */
 .orderContainer input:not([type="hidden"]) {
     margin-bottom: 12px;
 }
 
+/* Bilstørrelse */
 .carSizeSpan {
+    display: inline-block;
     padding: 12px 24px;
     border-radius: 8px;
     font-size: 15px;
     font-weight: 600;
-    transition: 0.2s ease;
+    background: #e8f8f8;
+    color: #087f8c;
 }
 
 
+.iconContainer {
+    background-color: var(--blueFaintBackground);
+    border-radius: var(--smallContainerRadius);
+    padding: 10px;
+}
 
-.summary p {
-    
+
+/* Sammendrag */
+.summary {
+    min-height: 500px;
+}
+
+.summary h2 {
+    margin-bottom: 24px;
+}
+
+.summaryHeader {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.summaryHeader h2 {
+    margin-bottom: 0px;
 }
 
 .summaryRow {
@@ -101,6 +207,8 @@
     align-items: center;
     width: 100%;
     gap: 16px;
+    margin: 12px 0;
+    color: #172b3a;
 }
 
 .summaryRow span {
@@ -108,7 +216,7 @@
 }
 
 .summaryRow .grey {
-    color: grey;
+    color: #778391;
 }
 
 .summaryRow p:last-child {
@@ -116,52 +224,72 @@
     font-weight: 600;
 }
 
-
+/* Skillelinje */
 .summaryDivider {
     width: 100%;
     height: 1px;
-    background-color: #e0e3e8;
+    background-color: #e0e5eb;
     margin: 20px 0;
 }
 
+/* Fremhev totalen i sammendraget */
+.summaryRow:last-child {
+    background: #e8f8f8;
+    padding: 14px;
+    border-radius: 9px;
+    box-sizing: border-box;
+    font-size: 18px;
+    font-weight: 700;
+}
 
-
-/*Knapper*/
+/* Navigasjonsknapper */
 .navigationButtons {
     display: flex;
-    
     gap: 12px;
-    margin-top: 25px;
+    margin-top: 24px;
 }
 
 .backButton,
-.nextButton {
-    padding: 12px 24px;
-    border-radius: 8px;
+.nextButton,
+.changeServiceButton {
+    padding: 13px 26px;
+    border-radius: 9px;
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
     transition: 0.2s ease;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
 }
 
-.backButton {
+.changeServiceButton {
+    
+}
+
+.backButton, 
+.changeServiceButton {
     background: white;
-    color: #333;
-    border: 1px solid #d1d5db;
+    color: #172b3a;
+    border: 1px solid #d1dbe3;
 }
 
-.backButton:hover {
-    background: #f3f4f6;
+.backButton:hover,
+.changeServiceButton:hover {
+    background: #f3f7f9;
 }
 
 .nextButton {
-    background: var(--color);
+    background: #20bcd1;
     color: white;
-    border: 1px solid var(--color);
+    border: 1px solid #20bcd1;
 }
 
 .nextButton:hover {
-    opacity: 0.6;
+    background: #0799ad;
+    border-color: #0799ad;
 }
 
 .backButton:active,
@@ -169,4 +297,28 @@
     transform: scale(0.97);
 }
 
+.backButton:disabled,
+.nextButton:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
 
+/* Mobilvisning */
+@media (max-width: 768px) {
+    .form {
+        grid-template-columns: 1fr;
+    }
+
+    .orderContainer {
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .summary {
+        min-height: auto;
+    }
+
+    .navigationButtons {
+        margin-bottom: 20px;
+    }
+}

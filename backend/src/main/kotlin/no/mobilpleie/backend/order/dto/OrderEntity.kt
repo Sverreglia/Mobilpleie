@@ -25,7 +25,7 @@ class OrderEntity (
 
 	
 	val carModel: String,
-	// val carSize: Int,
+	val carSize: Int,
 	val licencePlate: String,
 
 	// val products: List<Long>,

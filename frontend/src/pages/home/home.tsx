@@ -1,6 +1,10 @@
 
-export default function home() {
+import VideoSection from "./components/VideoSection/VideoSection"
+
+export default function Home() {
     return (
-        <h1>Hei</h1>
+        <>
+            <VideoSection/>
+        </>
     )
 }

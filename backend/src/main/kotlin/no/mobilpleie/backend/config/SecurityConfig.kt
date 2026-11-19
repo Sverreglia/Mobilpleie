@@ -20,13 +20,11 @@ import org.springframework.web.cors.CorsConfigurationSource
 @EnableMethodSecurity
 class SecurityConfig {
 
-    //Krypterer passord
     @Bean
     fun passwordEncoder(): PasswordEncoder {
         return BCryptPasswordEncoder()
     }
 
-    //Oppretter bruker
     @Bean
     fun userDetailsService(
         passwordEncoder: PasswordEncoder
@@ -49,7 +47,6 @@ class SecurityConfig {
         return InMemoryUserDetailsManager(admin)
     }
 
-    // Bestemmer hvilke API-kall som krever innlogging
     @Bean
     fun securityFilterChain(
         http: HttpSecurity
@@ -60,6 +57,13 @@ class SecurityConfig {
             .csrf { it.disable() }
             .authorizeHttpRequests {
                 it
+                    // Tillat CORS preflight
+                    .requestMatchers(
+                        HttpMethod.OPTIONS,
+                        "/**"
+                    ).permitAll()
+
+                    // Beskytt admin-endepunkt
                     .requestMatchers(
                         HttpMethod.GET,
                         "/api/orders"
@@ -73,7 +77,6 @@ class SecurityConfig {
         return http.build()
     }
 
-    // CORS-konfigurasjon
     @Bean
     fun corsConfigurationSource(): CorsConfigurationSource {
 
@@ -81,7 +84,8 @@ class SecurityConfig {
 
         configuration.allowedOrigins = listOf(
             "http://localhost:5173",
-            "https://mobilpleie.no"
+            "https://mobilpleie.no",
+            "https://www.mobilpleie.no"
         )
 
         configuration.allowedMethods = listOf(
@@ -95,11 +99,12 @@ class SecurityConfig {
 
         configuration.allowedHeaders = listOf("*")
         configuration.allowCredentials = false
+        configuration.maxAge = 3600
 
         val source = UrlBasedCorsConfigurationSource()
 
         source.registerCorsConfiguration(
-            "/api/**",
+            "/**",
             configuration
         )
 

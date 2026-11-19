@@ -2,6 +2,8 @@
 import { useState, type FormEvent } from "react";
 import styles from "./login.module.css";
 
+import logo from "@/assets/images/logo/mobilpleielogo.png"
+
 export type OrderResponse = {
   id: number;
   [key: string]: unknown;
@@ -66,7 +68,7 @@ export default function AdminLogin({ onLogin }: AdminLoginProps) {
       <div className={styles.adminLoginCard}>
 
         <img
-          src={`${import.meta.env.BASE_URL}images/logo/mobilpleielogo.png`}
+          src={logo}
           alt="Mobilpleie"
           className={styles.adminLoginLogo}
         />

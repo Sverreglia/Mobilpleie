@@ -1,7 +1,9 @@
 
 //Definerer interface, slik at komponenten kunn fungerer med type Service som argument 
 export default interface Service {
-    
+    upgradeFrom?: number[];
+    additionalFor?: number[];
+
     id: number;
     name: string;
     description: string;

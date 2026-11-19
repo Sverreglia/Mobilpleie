@@ -2,12 +2,14 @@
 import styles from "./sidebar.module.css";
 import {
     House,
-    Mail,
-    CalendarDays,
-    Users,
-    ChartNoAxesCombined,
-    Package
+    // Mail,
+    // CalendarDays,
+    // Users,
+    // ChartNoAxesCombined,
+    // Package
 } from "lucide-react";
+
+import logo from "@/assets/images/logo/mobilpleielogo.png"
 
 function Sidebar() {
     return (
@@ -15,7 +17,7 @@ function Sidebar() {
 
             <div className={styles.logo}>
                 {/* Sett inn logoen din her */}
-                <img src="/images/logo/mobilpleielogo.png" alt="Mobilpleie" />
+                <img src={logo}/>
             </div>
 
             <nav className={styles.nav}>

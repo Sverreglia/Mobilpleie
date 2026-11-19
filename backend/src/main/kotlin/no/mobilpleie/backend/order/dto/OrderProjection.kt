@@ -7,7 +7,7 @@ import java.time.LocalDateTime
 interface OrderProjection {
     val orderId: Long
     val carModel: String?
-    val carSize: String?
+    val carSize: Int?
     val orderStatus: String?
     val discount: Double?
     val notes: String?

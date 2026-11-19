@@ -2,12 +2,14 @@
 
 
     --color: rgb(40, 194, 221);
+    --blueFaintBackground: #e8f8f8;
     
     --grey: #6C7484;
     
     --header-backgroundColor: #050c1d;
     --mainRadius: 20px;
-
+    
+    --smallContainerRadius: 9px;
 
     --mainBackground: linear-gradient(to bottom, #020814, #050c1d);
 
@@ -35,4 +37,8 @@
 
     /*Navigation*/
     --navigation-hover:rgba(255, 255, 255, 0.479);
+
+
+    /*Prising font*/
+    --blueFont: #d6e2ff;
 }

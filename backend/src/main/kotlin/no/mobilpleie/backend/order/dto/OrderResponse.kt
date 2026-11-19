@@ -15,7 +15,7 @@ import no.mobilpleie.backend.order.dto.OrderEmailResponse
 data class OrderResponse(
     val orderId: Long,
     val carModel: String?,
-    val carSize: String?,
+    val carSize: Int?,
     val orderStatus: String?,
     val discount: Double?,
     val notes: String?,

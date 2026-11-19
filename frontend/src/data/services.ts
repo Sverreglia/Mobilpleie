@@ -1,16 +1,32 @@
 
 import type Service from "./Service";
+import ceramicImage from "@/assets/images/pricing/ceramic.jpg"
+import interiorImage from "@/assets/images/pricing/interior.jpeg"
+import exteriorImage from "@/assets/images/pricing/exterior.jpeg"
+import polishImage from "@/assets/images/pricing/polish.jpeg"
+import insideOutImage from "@/assets/images/pricing/insideout.jpg"
+import premiumImage from "@/assets/images/pricing/premium.jpeg"
+
 
 const services: Service[] = [
     {
+
+
+
+ 
         id: 1,
         name: "Innvendig vask",
         description: "Grundig innvendig vask av bilen.",
         keypoints: [
-            "Rengjøring",
-            "Støvsuging"
+            "Grundig Støvsuging",
+            " Vask Av Matter",
+            " Vask Av Overflater & Paneler",
+            " Skjoldfri Vindusvask",
+            "Dørstolper og karmer"
         ],
-        imagePath: "path",
+        imagePath: interiorImage,
+        upgradeFrom: [],
+        additionalFor: [3, 4, 5, 6],
         cost: {
             size: {
                 liten: {
@@ -39,7 +55,9 @@ const services: Service[] = [
             "Vask av felger og dekk",
             "Lakkbeskyttelse"
         ],
-        imagePath: "path",
+        imagePath: insideOutImage,
+        upgradeFrom: [],
+        additionalFor: [],
         cost: {
             size: {
                 liten: {
@@ -68,7 +86,9 @@ const services: Service[] = [
             "Fjerning av lette vaskeriper",
             "Økt glans"
         ],
-        imagePath: "path",
+        imagePath: polishImage,
+        upgradeFrom: [4],
+        additionalFor: [1],
         cost: {
             size: {
                 liten: {
@@ -98,7 +118,9 @@ const services: Service[] = [
             "Dekkshine",
             "Lakkbeskyttelse"
         ],
-        imagePath: "path",
+        imagePath: exteriorImage,
+        upgradeFrom: [],
+        additionalFor: [1],
         cost: {
             size: {
                 liten: {
@@ -127,7 +149,9 @@ const services: Service[] = [
             "Fjerning av nupper i lakken",
             "Clay-behandling"
         ],
-        imagePath: "path",
+        imagePath: premiumImage,
+        upgradeFrom: [4, 2],
+        additionalFor: [1],
         cost: {
             size: {
                 liten: {
@@ -157,7 +181,9 @@ const services: Service[] = [
             "Keramisk lakkforsegling",
             "Beskyttelse i opptil 2 år"
         ],
-        imagePath: "path",
+        imagePath: ceramicImage,
+        upgradeFrom: [2, 3, 4, 5],
+        additionalFor: [1],
         cost: {
             size: {
                 liten: {
