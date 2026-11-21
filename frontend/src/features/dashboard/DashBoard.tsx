@@ -23,10 +23,18 @@ type DashBoardStatsProps = {
 
 function DashBoardStats({ cred }: DashBoardStatsProps) {
     
+    
     const [filter, setFilter] = useState("upcoming");
     const [orderDetails, setOrderDetails] = useState<Order | null>(null);
     const [showInvoiceDraft, setShowInvoiceDraft] = useState<Order | null>(null);
+
+    //Setter border til blå på valgt bestilling for utvidet informasjon
     const [activeOrderId, setActiveOrderId] = useState<number | null>(null);
+
+    function closeOrderDetails() {
+        setOrderDetails(null);
+        setActiveOrderId(null);
+    }
     //Henter ordre, error varsling og laster inn state
     const { orders, error, loading } = useOrders(cred);
 
@@ -75,6 +83,7 @@ function DashBoardStats({ cred }: DashBoardStatsProps) {
     return (
         
         <>
+            
             <div className={styles.body}>
                 <div className={styles.sidebarWrapper}>
                     <Sidebar/>
@@ -157,13 +166,16 @@ function DashBoardStats({ cred }: DashBoardStatsProps) {
                                     ) : (
                                         filteredOrders.map((order) => (
                                             <OrderCard
+                                           
+                                                closeOrderDetails={closeOrderDetails}
                                                 key={order.orderId}
                                                 order={order}
-                                                showOrder={setOrderDetails}
-                                                showInvoice={setShowInvoiceDraft}
+                                                setOrderDetails={setOrderDetails}
+                                                setShowInvoiceDraft={setShowInvoiceDraft}
                                                 cred={cred}
                                                 activeOrderId={activeOrderId}
                                                 setActiveOrderId={setActiveOrderId}
+                                                orderDetails={orderDetails}
                                             />
                                         ))
                                     )}
@@ -173,15 +185,25 @@ function DashBoardStats({ cred }: DashBoardStatsProps) {
 
                             <section className={styles.orderContainerMobile}>
                                 {orderDetails ? (
-                                    <OrderDetails 
-                                    order={orderDetails}
-                                    showInvoice={(order) => setShowInvoiceDraft(order)}
-                                    cred={cred}
+                                    <OrderDetails
+                                        order={orderDetails}
+                                        
+                                        showInvoice={setShowInvoiceDraft}
+                                        cred={cred}
+                                        formattedDate={new Intl.DateTimeFormat("nb-NO", {
+                                            weekday: "long",
+                                            day: "numeric",
+                                            month: "long",
+                                            hour: "2-digit",
+                                            minute: "2-digit",
+                                            timeZone: "Europe/Oslo"
+                                        }).format(new Date(orderDetails.appointmentAt))}
+                                        closeMobile={closeOrderDetails}
                                     />
                                 ) : (
-                                    <NextOrder 
-                                    order={filteredOrders[0]} 
-                                    showOrder={setOrderDetails}
+                                    <NextOrder
+                                        order={filteredOrders[0]}
+                                        showOrder={setOrderDetails}
                                     />
                                 )}
                             </section>

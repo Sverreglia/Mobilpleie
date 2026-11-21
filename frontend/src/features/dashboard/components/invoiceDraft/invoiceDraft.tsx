@@ -127,7 +127,7 @@ function InvoiceForm({ order, hideInvoice, cred }: InvoiceFormProps) {
                             id="customerPhone"
                             name="customerPhone"
                             type="text"
-                            defaultValue={order.customer.phone_number}
+                            defaultValue={order.customer.phone}
                         />
                     </div>
 

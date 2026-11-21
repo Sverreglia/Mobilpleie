@@ -286,7 +286,7 @@
 
 /* Mobile */
 
-@media (max-width: 768px) {
+@media (max-width: 800px) {
 
     .container {
         position: fixed;
@@ -354,6 +354,16 @@
     .actions {
         padding-bottom: 10px;
     }
+
+
+    .container {
+        /* Behold resten av CSS-en din */
+        animation: slideUp 0.25s ease forwards;
+    }
+
+    .container.close {
+        animation: slideDown 0.25s ease forwards;
+    }
 }
 
 @keyframes slideUp {
@@ -365,3 +375,15 @@
         transform: translateY(0);
     }
 }
+
+@keyframes slideDown {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(100%);
+    }
+}
+
+

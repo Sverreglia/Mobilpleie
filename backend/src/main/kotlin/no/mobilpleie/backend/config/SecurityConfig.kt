@@ -57,6 +57,7 @@ class SecurityConfig {
 
         configuration.allowedOrigins = listOf(
             "http://localhost:5173",
+            "http://192.168.56.1:5173",
             "https://mobilpleie.no",
             "https://www.mobilpleie.no"
         )

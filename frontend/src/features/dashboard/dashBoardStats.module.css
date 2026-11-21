@@ -23,9 +23,12 @@
 }
 
 .overview_container {
+    box-sizing: border-box;
+    padding: 5px;
+    width: 100%;
     display: grid;
     gap: 10px;
-    padding: 10px;
+    
     grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
 }
 
@@ -80,11 +83,27 @@
 }
 
 @media (max-width: 800px) {
-    .orderContainerMobile {
-        display: none;
-    }
+    
 
     .overview_container {
         grid-template-columns: minmax(0, 1fr);
     }
+}
+
+
+
+
+
+
+
+
+.closed {
+    transform: translateY(100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.open {
+    transform: translateY(0);
+    opacity: 1;
 }

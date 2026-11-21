@@ -124,6 +124,7 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    justify-content: center;
     gap: 12px;
 }
 
@@ -266,7 +267,7 @@
 
     /* Åpnet kort */
 
-    .expanded .time {
+    /* .expanded .time {
         grid-template-rows: 1fr;
         padding: 14px;
         border-top: 1px solid #edf0f5;
@@ -274,14 +275,14 @@
 
     .expanded .extraInfo {
         display: block;
-    }
+    } */
 
-    .actions {
+    /* .actions {
         display: none;
-    }
-    .expanded .actions {
+    } */
+    /* .expanded .actions {
         display: block;
-    }
+    } */
 
     /* Pris og status vises alltid */
 
@@ -311,9 +312,9 @@
 
     /* Utvidet betaling */
 
-    .expanded .payment {
+    /* .expanded .payment {
         border-top: 1px solid #edf0f5;
-    }
+    } */
 
     /* Pilen */
 
@@ -335,3 +336,4 @@
 .activeShownOrder {
     border: 2px solid var(--color);
 }
+

@@ -97,7 +97,7 @@ class OrderController(
 
 
     //Sleetter en ordre
-    @PostMapping("/{id}")
+    @DeleteMapping("/{id}")
     fun DeleteOrder(
         @PathVariable id: Int,
     ) {
