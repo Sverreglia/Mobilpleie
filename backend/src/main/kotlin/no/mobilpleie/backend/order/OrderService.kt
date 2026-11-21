@@ -69,7 +69,7 @@ class OrderService (
                 notes = request.message,
 
                 appointmentAt = request.appointmentAt,
-                serviceAddress = request.address,
+                service_address = request.address,
 
                 carModel = request.carModel,
                 carSize = request.carSize,
@@ -205,8 +205,19 @@ class OrderService (
     fun updateOrderStatus(
         id: Int,
         status: String,
+        notes: String
         ) {
-        orderRepository.updateOrderStatus(id, status)
+        
+            val allowedStatuses = listOf(
+                "upcoming",
+                "completed",
+                "cancelled"
+            )
+            if (status !in allowedStatuses) {
+                throw IllegalArgumentException("Illegal status update")
+            }
+
+            orderRepository.updateOrderStatus(id, status, notes)
     }
 
 

@@ -138,14 +138,17 @@ interface OrderRepository : JpaRepository<OrderEntity, Int> {
 
     
     @Modifying
+    //Legger til notater, dersom andre notater er skrevet, legges de nye til, istedet for å overskrive
     @Query (
-        """
+         """
             UPDATE orders
-            SET status = :status
+            SET status = :status,
+            admin_notes = CASE
+                WHEN :notes IS NULL OR TRIM(:notes) = '' THEN admin_notes
+                WHEN admin_notes IS NULL OR admin_notes = '' THEN :notes
+                ELSE CONCAT(admin_notes, '\n', :notes)
+            END
             WHERE id = :id
-
-
-
         """,
 
         nativeQuery = true
@@ -153,6 +156,7 @@ interface OrderRepository : JpaRepository<OrderEntity, Int> {
     fun updateOrderStatus(
         @Param("id") id: Int,
         @Param("status") status: String,
+        @Param("notes") notes: String
     ) 
 
 

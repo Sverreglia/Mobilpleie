@@ -3,7 +3,8 @@ const API_URL = import.meta.env.VITE_API_URL;
 export async function updateOrderStatus(
     orderId: number,
     status: string,
-    credentials: string
+    credentials: string,
+    notes: string
 ): Promise<unknown> {
     const response = await fetch(
         `${API_URL}/api/orders/${orderId}`,
@@ -13,7 +14,7 @@ export async function updateOrderStatus(
                 "Content-Type": "application/json",
                 Authorization: `Basic ${credentials}`,
             },
-            body: JSON.stringify({ status })
+            body: JSON.stringify({ status, notes })
         }
     );
 

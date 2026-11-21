@@ -272,6 +272,11 @@
     color: #16a34a;
 }
 
+.cancelButton {
+    color: orange;
+    background-color: rgb(255, 237, 203);
+}
+
 .deleteButton {
     background: #feecec;
     color: #dc2626;

@@ -14,29 +14,37 @@ import java.math.BigDecimal
 @Entity
 @Table(name = "orders")
 class OrderEntity (
-
     val customerId: Int,	
+
+	val carModel: String,
+	val carSize: Int,
+	val licencePlate: String,
+
+	
 	//Her skal ikke info om kunden lagres, bare selve Id
 	val notes: String,
 
 	val appointmentAt: LocalDateTime,
-	val serviceAddress: String,
+	val service_address: String,
+	val message_id: Int? = null,
+	
+	
 
 
 	
-	val carModel: String,
-	val carSize: Int,
-	val licencePlate: String,
 
 	// val products: List<Long>,
 
 
 	val termsAccepted: Boolean,
+
+	val admin_notes: String? = "",
 	@Column(name = "utilities_available")
 	val utilitesAvailable: Boolean,
 
 	val discount: BigDecimal = BigDecimal.ZERO,
 	val source: String = "nettside",
+	
 
 	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -10,7 +10,7 @@
     import { deleteOrder } from "@/api/delete/deleteOrder";
     import { updateOrderStatus } from "@/api/put/updateOrderStatus";
 
-    import {FileText,Send,CircleCheck,Trash2,UserRound,MapPin,CalendarDays,Clock,X} from "lucide-react";
+    import {FileText,Send,CircleCheck,Trash2,UserRound,MapPin,CalendarDays,Clock,X,CalendarX,} from "lucide-react";
 
     import Actionbutton from "@/features/dashboard/components/actionButton/ActionButton/actionButton";
 
@@ -58,6 +58,7 @@ const startY = useRef(0);
 
         const completed = order.orderStatus === "completed";
         const upcoming = order.orderStatus === "upcoming";
+        const cancelled = order.orderStatus === "cancelled";
 
 
 
@@ -227,7 +228,7 @@ const startY = useRef(0);
                     <div className={styles.buttonGrid}>
                         <Actionbutton
                             action={() =>
-                                updateOrderStatus(order.orderId, "completed", cred)
+                                updateOrderStatus(order.orderId, "completed", cred, "")
                             }
                             className={`${styles.completeButton} ${
                                 completed ? styles.disable : ""
@@ -276,6 +277,20 @@ const startY = useRef(0);
                         >
                             <Trash2 size={17} />
                             Slett bestilling
+                        </Actionbutton>
+                        <Actionbutton
+                            action={() => 
+                                
+                                updateOrderStatus(order.orderId, "cancelled", cred, "Avbestilt av admin")
+                            
+                            }
+                            className={`${styles.cancelButton} ${
+                                cancelled ? styles.disable : ""
+                            }`}
+                            disable={cancelled}
+                        >
+                            <CalendarX size={17} />
+                            Avbestill
                         </Actionbutton>
 
                     </div>

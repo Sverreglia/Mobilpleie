@@ -26,7 +26,9 @@ import no.mobilpleie.backend.order.dto.OrderResponse
 
 
 data class UpdateOrderStatus(
-    val status: String
+    val status: String,
+    //Kunn mulig å sende notater fra frontend ved avbestilling
+    val notes: String?
 )
 
 
@@ -89,10 +91,12 @@ class OrderController(
         @PathVariable id: Int,
         @RequestBody request: UpdateOrderStatus
     ): String {
-        orderService.updateOrderStatus(id, request.status)
+        orderService.updateOrderStatus(id, request.status, request.notes?:"")
         return "Bestilling oppdatert.."
         
     }
+
+    
 
 
 
