@@ -10,10 +10,12 @@ interface OrderCardProps {
     order: Order;
     showOrder: (order: Order) => void;
     showInvoice: (order: Order) => void;
-    cred: string
+    cred: string;
+    activeOrderId: number | null;
+    setActiveOrderId: (id:number|null)=>void;
 }
 
-function OrderCard({ order, showOrder, showInvoice, cred }: OrderCardProps) {
+function OrderCard({ order, showOrder, showInvoice, cred, activeOrderId, setActiveOrderId }: OrderCardProps) {
 
     const [expanded, setExpanded] = useState(false);
 
@@ -32,8 +34,10 @@ function OrderCard({ order, showOrder, showInvoice, cred }: OrderCardProps) {
         showOrder(order);
     }
 
+    const isActive = activeOrderId === order.orderId;
+
     return (
-        <div className={`${styles.container} ${expanded ? styles.expanded : ""}`}>
+        <div className={`${styles.container} ${isActive ? styles.activeShownOrder : ""}`}>
 
             {/* Kundeinformasjon */}
             <div className={styles.customer}>
@@ -99,8 +103,13 @@ function OrderCard({ order, showOrder, showInvoice, cred }: OrderCardProps) {
                 </span>
 
                 <button
-                    className={styles.dropdownButton}
-                    onClick={toggleExpanded}
+                    className={expanded ? `${styles.dropdownButton}` : `${styles.dropdownButton}`}
+                    
+                    onClick={() => {
+                        toggleExpanded();
+                        setActiveOrderId(order.orderId);
+
+                    }}
                     aria-expanded={expanded}
                     aria-label={expanded ? "Lukk ordredetaljer" : "Vis ordredetaljer"}
                 >

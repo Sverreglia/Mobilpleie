@@ -26,6 +26,7 @@ function DashBoardStats({ cred }: DashBoardStatsProps) {
     const [filter, setFilter] = useState("upcoming");
     const [orderDetails, setOrderDetails] = useState<Order | null>(null);
     const [showInvoiceDraft, setShowInvoiceDraft] = useState<Order | null>(null);
+    const [activeOrderId, setActiveOrderId] = useState<number | null>(null);
     //Henter ordre, error varsling og laster inn state
     const { orders, error, loading } = useOrders(cred);
 
@@ -161,6 +162,8 @@ function DashBoardStats({ cred }: DashBoardStatsProps) {
                                                 showOrder={setOrderDetails}
                                                 showInvoice={setShowInvoiceDraft}
                                                 cred={cred}
+                                                activeOrderId={activeOrderId}
+                                                setActiveOrderId={setActiveOrderId}
                                             />
                                         ))
                                     )}

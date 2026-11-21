@@ -16,6 +16,7 @@ export default interface Order {
     created_at: string;
     appointmentAt: string;
     carModel: string;
+    carSize: String;
     discount: number;
     orderStatus: string;
 

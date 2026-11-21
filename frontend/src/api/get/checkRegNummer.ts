@@ -14,7 +14,15 @@ export async function checkRegNummer(
     );
 
     if (!response.ok) {
-        throw new Error("Registreringsnummer ikke funnet");
+        const errorText = await response.text();
+
+        alert(
+            `Status: ${response.status}\n` +
+            `URL: ${response.url}\n` +
+            `Feil: ${errorText}`
+        );
+
+        throw new Error("Biloppslag feilet");
     }
 
     const data = await response.json();

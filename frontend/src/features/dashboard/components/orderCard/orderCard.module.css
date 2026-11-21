@@ -168,13 +168,9 @@
     justify-content: center;
 }
 
-.chevron {
-    transition: transform 0.35s ease-in-out;
-}
 
-.rotated {
-    transform: rotate(90deg);
-}
+
+
 
 /* Nettbrett */
 
@@ -194,8 +190,11 @@
 
     .time,
     .payment {
+        
         border-top: 1px solid #edf0f5;
     }
+
+    
 }
 
 
@@ -330,4 +329,9 @@
     .time {
         transition: none;
     }
+}
+
+
+.activeShownOrder {
+    border: 2px solid var(--color);
 }
