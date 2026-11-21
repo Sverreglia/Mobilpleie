@@ -44,6 +44,7 @@ class OrderEntity (
 
 	val discount: BigDecimal = BigDecimal.ZERO,
 	val source: String = "nettside",
+	val invoice_created: Boolean? = null,
 	
 
 	@Id

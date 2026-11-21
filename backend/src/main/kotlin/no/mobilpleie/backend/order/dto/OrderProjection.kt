@@ -13,6 +13,7 @@ interface OrderProjection {
     val notes: String?
     val appointmentAt: LocalDateTime?
     val serviceAddress: String?
+    val invoice_created: Boolean?
 
     val customerId: Long?
     val customerName: String?

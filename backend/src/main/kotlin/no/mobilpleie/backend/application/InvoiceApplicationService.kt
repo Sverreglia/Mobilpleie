@@ -18,7 +18,11 @@ class InvoiceApplicationService (
     
     fun createInvoiceDraft(orderId: Int) {
         val order = orderService.getOrder(orderId);
-        invoiceService.createDraft(order)
+        invoiceService.createDraft(order)  
+        orderService.setInvoiceCreated(true, orderId)    
+        
+        
+        
     }
     
 }

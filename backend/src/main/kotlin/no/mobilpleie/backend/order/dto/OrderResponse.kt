@@ -28,7 +28,8 @@ data class OrderResponse(
     val emails: List<OrderEmailResponse>,
 
     val price: Double?,
-    val duration: Int? 
+    val duration: Int?,
+    val invoice_created: Boolean?, 
 )
 
 

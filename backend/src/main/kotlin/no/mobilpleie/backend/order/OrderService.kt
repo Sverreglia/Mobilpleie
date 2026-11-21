@@ -189,7 +189,8 @@ class OrderService (
                 services = services,
                 emails = emails,
                 price = price,
-                duration = duration
+                duration = duration,
+                invoice_created = firstRow.invoice_created
             )
         }
     }
@@ -228,6 +229,12 @@ class OrderService (
         id: Int,
     ) {
         orderRepository.deleteOrder(id)
+    }
+
+
+    @Transactional
+    fun setInvoiceCreated(bool: Boolean, orderId: Int) {
+        orderRepository.setInvoiceCreated(bool, orderId)
     }
 }
 

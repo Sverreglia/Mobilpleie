@@ -81,6 +81,7 @@ interface OrderRepository : JpaRepository<OrderEntity, Int> {
             o.notes,
             o.appointment_at,
             o.service_address,
+            o.invoice_created,
 
             -- Kunde
             c.id AS customer_id,
@@ -195,6 +196,7 @@ interface OrderRepository : JpaRepository<OrderEntity, Int> {
             o.notes,
             o.appointment_at,
             o.service_address,
+            o.invoice_created,
 
             -- Kunde
             c.id AS customer_id,
@@ -237,6 +239,22 @@ interface OrderRepository : JpaRepository<OrderEntity, Int> {
     fun getOrder(
         @Param("id") id: Int
     ): List<OrderProjection>
+
+
+    @Modifying
+    @Query(
+        """
+            UPDATE orders
+                SET invoice_created = :bool
+                WHERE id = :orderId
+        """,
+        nativeQuery=true
+    )
+
+    fun setInvoiceCreated(
+        @Param("bool") bool: Boolean,
+        @Param("orderId") orderId: Int
+    )
     
     
 
