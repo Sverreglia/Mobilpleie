@@ -26,21 +26,23 @@
     }
 
     function OrderDetails({order, showInvoice, cred, formattedDate, closeMobile}: orderDetailsProps) {
+        //Mobileffekt, fjerner muligjet til å scrolle i body
         useEffect(() => {
-    if (window.innerWidth > 768) return;
+            if (window.innerWidth > 768) return;
 
-    document.body.style.overflow = "hidden";
+            document.body.style.overflow = "hidden";
 
-    return () => {
-        document.body.style.overflow = "";
-    };
-}, []);
+            return () => {
+                document.body.style.overflow = "";
+            };
+        }, []);
 
         const [closeOnMobile, SetCloseOnMobile] = useState(false);
         const [scrollPosition, setScrollPosition] = useState(0);
-const [dragY, setDragY] = useState(0);
 
-const startY = useRef(0);
+        const [dragY, setDragY] = useState(0);
+
+        const startY = useRef(0);
 
             
 
@@ -59,6 +61,7 @@ const startY = useRef(0);
         const completed = order.orderStatus === "completed";
         const upcoming = order.orderStatus === "upcoming";
         const cancelled = order.orderStatus === "cancelled";
+        const invoiceCreated = order.invoice_created;
 
 
 
@@ -240,7 +243,8 @@ const startY = useRef(0);
                         </Actionbutton>
                         <button
                             onClick={() => showInvoice(order)}
-                            className={styles.invoiceButton}
+                            className={`${styles.invoiceButton} ${invoiceCreated ? styles.disable : ""}`}
+                            disabled={invoiceCreated}
                         >
                             <FileText size={17} />
                             Fakturautkast
@@ -272,8 +276,8 @@ const startY = useRef(0);
 
                         <Actionbutton
                             action={() => deleteOrder(order.orderId, cred)}
-                            className={styles.deleteButton}
-                            disable={false}
+                            className={`${styles.deleteButton}  ${invoiceCreated ? styles.disable : ""}`}
+                            disable={invoiceCreated}
                         >
                             <Trash2 size={17} />
                             Slett bestilling
@@ -285,9 +289,9 @@ const startY = useRef(0);
                             
                             }
                             className={`${styles.cancelButton} ${
-                                cancelled ? styles.disable : ""
+                                cancelled || invoiceCreated ? styles.disable : ""
                             }`}
-                            disable={cancelled}
+                            disable={cancelled || invoiceCreated}
                         >
                             <CalendarX size={17} />
                             Avbestill
@@ -301,3 +305,5 @@ const startY = useRef(0);
     }
 
     export default OrderDetails;
+
+    

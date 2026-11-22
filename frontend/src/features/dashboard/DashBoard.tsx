@@ -165,6 +165,7 @@ function DashBoardStats({ cred }: DashBoardStatsProps) {
                                         <h1>Kunne ikke laste inn bestillingene.</h1>
                                     ) : (
                                         filteredOrders.map((order) => (
+                                            
                                             <OrderCard
                                            
                                                 closeOrderDetails={closeOrderDetails}

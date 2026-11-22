@@ -12,13 +12,13 @@
     gap: 24px;
 
     width: 100%;
-    max-width: 420px;
+    max-width: 380px;
     padding: 12px;
 
-    background-color: #050a15;
+    background: radial-gradient(circle at top left, #1a2a4a 0, #04060d 55%, #02263f 100%);
     color: white;
 
-    border: 1px solid #26bfd6;
+    border: 1px solid var(--color);
     border-radius: 30px;
     box-sizing: border-box;
     overflow: hidden;
@@ -35,8 +35,8 @@
 
 .serviceHeader h2 {
     margin: 0;
-    font-size: 28px;
-    font-weight: 700;
+    font-size: 24px;
+    font-weight: 900;
     text-align: center;
 }
 
@@ -64,7 +64,7 @@
 .price {
     margin: 0;
     font-size: 38px;
-    font-weight: 800;
+    font-weight: 900;
     text-align: center;
 }
 
@@ -115,7 +115,7 @@
     width: 100%;
     padding: 16px 20px;
 
-    background-color: #26bfd6;
+    background-color: var(--color);
     color: white;
 
     border: 1px solid white;
@@ -130,7 +130,7 @@
 }
 
 .selectButton:hover {
-    background-color: #159bb2;
+    background-color: var(--color);
     transform: translateY(-2px);
 }
 
@@ -156,11 +156,11 @@
     }
 
     .serviceHeader h2 {
-        font-size: 24px;
+        font-size: 20px;
     }
 
     .price {
-        font-size: 32px;
+        font-size: 30px;
     }
 
     .duration {

@@ -57,7 +57,9 @@ function Order() {
 
                     <header className={styles.bookingHeader}>
                         <h1>Booking</h1>
+                        <div>
 
+                        </div>
                         <button
                             type="button"
                             onClick={() => setIsBookingOpen(false)}
@@ -69,8 +71,10 @@ function Order() {
                     <div className={styles.bookingContent}>
                         {selectedService != null && (
                             <OrderForm 
+                            key={selectedService.id}
                             onClose={() => setIsBookingOpen(false)}
                             selectedService={selectedService}
+                            
                             />
                         )}
                         

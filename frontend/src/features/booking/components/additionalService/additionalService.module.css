@@ -41,9 +41,10 @@
     color: #087f8c;
 }
 
-.image p {
+.image img {
     margin: 0;
     font-size: 14px;
+    width: 100%;
 }
 
 /* Tekst */

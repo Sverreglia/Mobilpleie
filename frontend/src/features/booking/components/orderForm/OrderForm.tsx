@@ -19,7 +19,9 @@ import {
     // CarFront,
     ShoppingCart,
     ArrowLeft,
-    ArrowRight
+    ArrowRight,
+    Circle,
+    CircleCheck
 } from "lucide-react";
 
 
@@ -43,6 +45,8 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
     const [currentStep, setCurrentStep] = useState(0);
     const [selectedServices, setSelectedService] = useState<number[]>([selectedService.id]);
     const [carSize, setCarSize] = useState(1);
+    const [email, setEmail] = useState("Epost ikke satt");
+
     let total = 0;
 
     function resetSelectedServices() {
@@ -132,7 +136,7 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
                 {/* Infromasjon om tjenste */}
                 <div className={styles.serviceInfo}>
                     <h2 >{selectedService.name}</h2>
-                    <h2>{selectedService.cost.size.mellomstor.price},-</h2>
+                    <h2>{selectedService.cost.size.mellomstor.price} kr</h2>
                 </div>
 
                 <div>
@@ -153,12 +157,12 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
 
 
                 {/* Bilstørresle, bruk api reg nummer */}
-                <div>
+                {/* <div>
                     <p>Bilstørrelse</p>
                     <div>
 
                     </div>
-                </div>
+                </div> */}
 
             </div>
             
@@ -175,7 +179,7 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
                     <AdditionalService
                         key={service.id}
                         service={service}
-                        size="mellomstor"
+                        size={"liten"}
                         selected={selectedServices.includes(service.id)}
                         OnClick={() => addService(service.id)}
                     />
@@ -219,7 +223,11 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
         <div className={styles.orderContainer}>
             <h2>Når passer det</h2>
             <div className={styles.summaryDivider}></div>
-            <input type="datetime-local" name="appointmentAt" />
+            <input
+                type="datetime-local"
+                name="appointmentAt"
+               
+            />
             
         </div>,
 
@@ -245,7 +253,7 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
                 
                 <input type="text" name="address" placeholder="Eksempelveien 123 *" />
                 <input type="tel" name="number" placeholder="12345678 *" />
-                <input type="email" name="email" placeholder="ola@example.com *" />
+                <input type="email" name="email" onChange={(e) => setEmail(e.target.value)} placeholder="ola@example.com *" />
                 <input type="text" name="message" placeholder="Melding" />
 
             </div>
@@ -264,9 +272,10 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
             </label>
             
             <SubmitButton loading={loading} className={styles.submitButton}>
-                    
-                    Send bestilling
-                </SubmitButton>
+                Send bestilling
+            </SubmitButton>
+
+            <p>Ingen forhåndsbetaling. Pris bekreftes på stedet, og betaling skjer først etter at tjenesten er utført. Ordrebekreftelse sendes på mail til <span className={styles.summaryEmail}>{email}</span></p>
             
         </div>
     ]
@@ -315,12 +324,22 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
     }
 
     
-    
+    const indicators = [];
+
+    for (let i = 0; i < 6; i++) {
+    indicators.push(
+        <span key={i}>
+        {i <= currentStep ? <CircleCheck className={styles.blue} /> : <Circle className={styles.blue} />}
+        </span>
+    );
+    }
 
 
     return (
         <div>
-
+            <div className={styles.stepsIndicator}>
+                {indicators}
+            </div>
             <form className={styles["form"]} onSubmit={handleSubmit} noValidate> 
                 <section>
                     {orderSteps.map((step, index) => (
@@ -343,7 +362,7 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
                 
 
                 <section>
-                    <div className={`${styles.orderContainer} ${styles.summary}`}>
+                    <div className={`${currentStep === orderSteps.length-1 ? "" : styles.hideSummary} ${styles.orderContainer} ${styles.summary}`}>
                         <div className={styles.summaryHeader}>
                             <div className={styles.iconContainer}>
                                 <ShoppingCart/>
@@ -373,26 +392,26 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
 
                             <div className={styles.summaryRow}>
                                 <span>Subtotal</span>
-                                <span>{total*0.8}</span>
+                                <span>{total*0.8} kr</span>
                             </div>
                             <div className={styles.summaryRow}>
-                                <span>Mva</span>
-                                <span>{total*0.2}</span>
+                                <span>Mva (25%)</span>
+                                <span>{total*0.2} kr</span>
                                 </div>
                             <div className={styles.summaryRow}>
                                 <span>Total</span>
-                                <span>{total}</span>
+                                <span>{total} kr</span>
                             </div>
                     </div>
                 </section>
 
             </form>
             <div className={styles.navigationButtons}>
-                <button className={styles.backButton} onClick={previousStep} disabled={currentStep === 0}>
+                <button className={styles.backButton} onClick={previousStep} disabled={currentStep === 0}  type="button">
                     <ArrowLeft/>
                     Tilbake
                 </button>
-                <button className={styles.nextButton} onClick={nextStep} disabled={currentStep === 5}>
+                <button className={styles.nextButton} onClick={nextStep} disabled={currentStep === 5}  type="button">
                     Neste 
                     <ArrowRight/>
                 </button>

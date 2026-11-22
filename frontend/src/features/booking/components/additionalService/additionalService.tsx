@@ -1,14 +1,16 @@
 
 import styles from "./additionalService.module.css";
 import type Service from "@/data/Service";
-import { Check } from "lucide-react";
+import { Check, SparklesIcon } from "lucide-react";
 
+type carSize = "liten" | "mellomstor" | "stor";
 interface AdditionalServiceProps {
     service: Service;
-    size: keyof Service["cost"]["size"];
+    size: carSize;
     OnClick: () => void;
     selected: boolean;
 }
+
 
 export default function AdditionalService({
     service,
@@ -22,7 +24,7 @@ export default function AdditionalService({
             className={`${styles.container} ${selected ? styles.selected : ""}`}
         >
             <div className={styles.image}>
-                <p>Bilde</p>
+                <SparklesIcon/>
             </div>
 
             <div className={styles.text}>

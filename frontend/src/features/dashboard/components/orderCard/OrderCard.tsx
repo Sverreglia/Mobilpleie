@@ -16,7 +16,7 @@ interface OrderCardProps {
 }
 
 function OrderCard({ order, setOrderDetails, setActiveOrderId, orderDetails }: OrderCardProps) {
-
+    console.log(order)
 
     function translateStatus(status: string): string {
         const translations: Record<string, string> = {

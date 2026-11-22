@@ -31,6 +31,7 @@ export default interface Order {
     //Total
     duration: number;
     price: number;
+    invoice_created: boolean;
 
     //Mail status
 }

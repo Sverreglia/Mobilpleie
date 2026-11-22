@@ -7,6 +7,13 @@
     align-items: stretch;
 }
 
+/*Sørger for at ikke mobil zoomer inn når bruker trykker på input felt*/
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
 /* Kortene */
 .orderContainer {
     border: 1px solid #e0e5eb;
@@ -73,6 +80,8 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
+    overflow: scroll;
+    height: 400px;
 }
 
 /* Inputfelt */
@@ -88,9 +97,22 @@
     border-radius: var(--smallContainerRadius);
     outline: none;
     box-sizing: border-box;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
      
+}
+
+.submitButton {
+    color: white;
+    font-size: 20px;
+    background-color: var(--color);
+    font-weight: 900;
+    cursor: pointer;
+    transition:ease-in-out 0.2s;
+    margin-bottom: 20px;
+
+}
+.submitButton:hover {
+    background-color: rgb(53, 165, 193);
 }
 
 .orderContainer select option {
@@ -252,7 +274,7 @@
 .backButton,
 .nextButton,
 .changeServiceButton {
-    padding: 13px 26px;
+    padding: 8px;
     border-radius: 9px;
     font-size: 15px;
     font-weight: 600;
@@ -304,7 +326,10 @@
 }
 
 /* Mobilvisning */
-@media (max-width: 768px) {
+@media (max-width: 973px) {
+    .hideSummary {
+        display: none;
+    }
     .form {
         grid-template-columns: 1fr;
     }
@@ -320,5 +345,23 @@
 
     .navigationButtons {
         margin-bottom: 20px;
+        position: fixed;
+        bottom: 0px;
     }
+}
+
+
+
+.stepsIndicator {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0px;
+}
+
+.blue {
+  color: var(--color);
+}
+
+.summaryEmail {
+    font-weight: 900;
 }

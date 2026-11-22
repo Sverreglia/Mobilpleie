@@ -18,6 +18,8 @@ export async function createInvoiceDraft(orderId: number, credentials: string): 
         throw new Error("Kunne ikke opprette fakturautkast");
     }
 
+    alert(`Fakturautkast opprettet for order-id ${orderId}`);
+    window.location.reload();
     return response.json();
 }
 

@@ -13,6 +13,6 @@ export default async function getOrders(credentials: string): Promise<Order[]> {
     if (!response.ok) {
         throw new Error(`Kunne ikke hente ordre. Status: ${response.status}`);
     }
-
+  
     return response.json();
 }
