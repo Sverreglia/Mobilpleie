@@ -4,6 +4,7 @@ export default interface Service {
     upgradeFrom?: number[];
     additionalFor?: number[];
 
+    additionalServices: string;
     id: number;
     name: string;
     description: string;

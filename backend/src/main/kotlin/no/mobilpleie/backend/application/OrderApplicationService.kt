@@ -21,6 +21,7 @@ class OrderApplicationService (
         //Oppretter OG sender epost 
         fun createOrderAndSendEmail(request: CreateOrderRequest) {
             val order: OrderResponse = orderService.createOrder(request)
+            
             emailService.sendOrderConfirmation(order)
         }
 

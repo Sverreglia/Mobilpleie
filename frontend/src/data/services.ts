@@ -1,4 +1,3 @@
-
 import type Service from "./Service";
 import ceramicImage from "@/assets/images/pricing/ceramic.jpg"
 import interiorImage from "@/assets/images/pricing/interior.jpeg"
@@ -10,10 +9,6 @@ import premiumImage from "@/assets/images/pricing/premium.jpeg"
 
 const services: Service[] = [
     {
-
-
-
- 
         id: 1,
         name: "Innvendig vask",
         description: "Grundig innvendig vask av bilen.",
@@ -27,6 +22,7 @@ const services: Service[] = [
         imagePath: interiorImage,
         upgradeFrom: [],
         additionalFor: [3, 4, 5, 6],
+        additionalServices: "innvendig",
         cost: {
             size: {
                 liten: {
@@ -45,7 +41,7 @@ const services: Service[] = [
         }
     },
     {
-        id: 2,
+        id: 5,
         name: "Utvendig + innvendig vask",
         description: "Grundig innvendig og utvendig vask av bilen.",
         keypoints: [
@@ -58,6 +54,7 @@ const services: Service[] = [
         imagePath: insideOutImage,
         upgradeFrom: [],
         additionalFor: [],
+        additionalServices: "innvendig",
         cost: {
             size: {
                 liten: {
@@ -76,7 +73,7 @@ const services: Service[] = [
         }
     },
     {
-        id: 3,
+        id: 4,
         name: "Maskinpolering",
         description: "Maskinpolering som gir lakken økt glans og fjerner lette vaskeriper og ujevnheter.",
         keypoints: [
@@ -89,6 +86,7 @@ const services: Service[] = [
         imagePath: polishImage,
         upgradeFrom: [4],
         additionalFor: [1],
+        additionalServices: "utvendig",
         cost: {
             size: {
                 liten: {
@@ -107,7 +105,7 @@ const services: Service[] = [
         }
     },
     {
-        id: 4,
+        id: 2,
         name: "Utvendig vask",
         description: "Grundig utvendig vask med avfetting, håndvask og beskyttelse.",
         keypoints: [
@@ -121,6 +119,7 @@ const services: Service[] = [
         imagePath: exteriorImage,
         upgradeFrom: [],
         additionalFor: [1],
+        additionalServices: "utvendig",
         cost: {
             size: {
                 liten: {
@@ -139,7 +138,7 @@ const services: Service[] = [
         }
     },
     {
-        id: 5,
+        id: 3,
         name: "Premium utvendig vask",
         description: "Grundig utvendig vask med ekstra behandling av lakken for å fjerne forurensninger.",
         keypoints: [
@@ -152,6 +151,7 @@ const services: Service[] = [
         imagePath: premiumImage,
         upgradeFrom: [4, 2],
         additionalFor: [1],
+        additionalServices: "utvendig",
         cost: {
             size: {
                 liten: {
@@ -170,7 +170,7 @@ const services: Service[] = [
         }
     },
     {
-        id: 6,
+        id: 9,
         name: "Keramisk lakkforsegling",
         description: "Lakkfornyelse med maskinpolering og keramisk beskyttelse.",
         keypoints: [
@@ -184,6 +184,7 @@ const services: Service[] = [
         imagePath: ceramicImage,
         upgradeFrom: [2, 3, 4, 5],
         additionalFor: [1],
+        additionalServices: "utvendig",
         cost: {
             size: {
                 liten: {

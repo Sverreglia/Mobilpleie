@@ -80,7 +80,7 @@ select {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    overflow: scroll;
+    overflow-y: scroll;
     height: 400px;
 }
 
@@ -332,6 +332,7 @@ select {
     }
     .form {
         grid-template-columns: 1fr;
+        margin-bottom: 50px;
     }
 
     .orderContainer {

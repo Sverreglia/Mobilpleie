@@ -221,7 +221,7 @@
                                                 Etterspurt tidspunkt
                                             </td>
                                             <td th:text="${order.appointmentAt}" style="vertical-align:top;padding:6px 0;font-weight:700;">
-                                                Tidspunkt
+                                                Ønsker å bli kontaktet om ledig tidspunkt
                                             </td>
                                         </tr>
 
@@ -229,7 +229,7 @@
                                             <td style="vertical-align:top;padding:6px 0;">
                                                 Tidsestimat
                                             </td>
-                                            <td th:text="${order.appointmentAt} + ' timer'" style="vertical-align:top;padding:6px 0;font-weight:700;">
+                                            <td th:text="${order.duration} + ' minutter'" style="vertical-align:top;padding:6px 0;font-weight:700;">
                                                 0 timer
                                             </td>
                                         </tr>
@@ -339,7 +339,7 @@
                                                     font-size:16px;
                                                 ">
                                                 Subtotal
-                                                <span th:text="${order.price * 0.8} + ' kr'" style="float:right;">0,-</span>
+                                                <span th:text="${#numbers.formatDecimal(order.price * 0.8, 1, 0)} + ' kr'" style="float:right;">0,-</span>
                                             </td>
                                         </tr>
 
@@ -352,7 +352,7 @@
                                                     font-size:16px;
                                                 ">
                                                 Mva
-                                                <span th:text="${order.price*0.2} + ' kr'" style="float:right;">0,-</span>
+                                                <span th:text="${#numbers.formatDecimal(order.price * 0.2, 1, 0)} + ' kr'" style="float:right;">0,-</span>
                                             </td>
                                         </tr>
 

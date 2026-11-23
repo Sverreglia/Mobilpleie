@@ -51,5 +51,5 @@ data class CreateOrderRequest(
     @field:AssertTrue(message = "Du må bekrefte informasjonen")
     val utilitesConfirmed: Boolean,
 
-	  val appointmentAt: LocalDateTime
+	  val appointmentAt: LocalDateTime? = null
 )

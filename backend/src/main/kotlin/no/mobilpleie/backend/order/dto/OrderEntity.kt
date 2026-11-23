@@ -24,7 +24,7 @@ class OrderEntity (
 	//Her skal ikke info om kunden lagres, bare selve Id
 	val notes: String,
 
-	val appointmentAt: LocalDateTime,
+	val appointmentAt: LocalDateTime?,
 	val service_address: String,
 	val message_id: Int? = null,
 	

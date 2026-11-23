@@ -7,9 +7,11 @@ import styles from './OrderForm.module.css';
 import { sendBestilling } from "@/api/post/bestillingAPI";
 import { checkRegNummer } from "@/api/get/checkRegNummer";
 import services from "@/data/services"
+import additionalServices from "@/data/additionalServices";
 import validateForm from "@/features/booking/utilities/validate"
 
 import SubmitButton from "@/features/dashboard/components/actionButton/SubmitButton/SubmitButton";
+import Calendar from "@/features/booking/components/calendar/Calendar"
 
 import {
     // CalendarDays,
@@ -46,6 +48,8 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
     const [selectedServices, setSelectedService] = useState<number[]>([selectedService.id]);
     const [carSize, setCarSize] = useState(1);
     const [email, setEmail] = useState("Epost ikke satt");
+    const [hideCalendar, setHideCalendar] = useState(false);
+    const [appointmentAt, setAppointmentAt] = useState("");
 
     let total = 0;
 
@@ -64,11 +68,17 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
             setSelectedService(prev => [...prev, id]);
         }
 
-        
 
-        
-        
     }
+
+
+    
+
+    {/*Lagrer service objekt absert på valgt hovedtjeneste*/}
+    const selectedMainService = services.find(service => service.id === selectedServices[0]);
+
+    {/*Lager en liste med alle mulige tilleggstjenester basert på valgt tjeneste */}
+    const availableAdditionalServices = additionalServices.filter(additionalService => additionalService.category === selectedMainService?.additionalServices);
 
     //Funksjon for oppgradering av tjeneste, under utvikling
     // function upgradeService(oldId: number, newId: number) {
@@ -88,6 +98,9 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
                 total += service.cost.size[mapToId].price;
             }
         }
+
+
+
 
 
     
@@ -111,7 +124,7 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
                 
             ) as Response
                 if (response.ok) {
-                    window.location.href = "/bekreftelse"
+                    window.location.href = "/ny/bekreftelse"
                 }
 
             }
@@ -174,16 +187,16 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
             <h2>Ønsker du noe ekstra?</h2>
             <div className={styles.summaryDivider}></div>
             <div className={styles.additionalServiceContainer}>
-                {services.filter(service => !selectedServices.includes(service.id))
-                .map((service) => (
+                {/*Lager en ny liste som inneholder tjenestene utenom valgt tjeneste, mapper gjennom den*/}
+                {availableAdditionalServices.map(service => (
                     <AdditionalService
                         key={service.id}
                         service={service}
-                        size={"liten"}
+                        size={carSize}
                         selected={selectedServices.includes(service.id)}
                         OnClick={() => addService(service.id)}
                     />
-                    ))}
+                ))}
                         
                         
                             
@@ -222,10 +235,30 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
 
         <div className={styles.orderContainer}>
             <h2>Når passer det</h2>
+            <button
+                className={`${styles.nextButton} ${hideCalendar ? styles.active : ""}`}
+                type="button"
+                onClick={() => {
+                    setHideCalendar(prev => !prev);
+
+                    if (!hideCalendar) {
+                        setAppointmentAt("");
+                    }
+                }}
+            >
+                {hideCalendar
+                    ? "✓ Kontakt meg ved første ledige tidspunkt"
+                    : "Kontakt meg ved første ledige tidspunkt"}
+            </button>
             <div className={styles.summaryDivider}></div>
+            {!hideCalendar && (
+                <Calendar onChange={setAppointmentAt} />
+            )}
             <input
-                type="datetime-local"
+                type="hidden"
                 name="appointmentAt"
+                value={appointmentAt}
+
                
             />
             

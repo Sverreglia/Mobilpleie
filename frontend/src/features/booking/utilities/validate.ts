@@ -4,12 +4,9 @@ export default function validateForm(formData: FormData): boolean {
         "carModel",
         "carSize",
         
-        "appointmentAt",
         "name",
-        "message",
         "address",
         "number",
-        "email"
     ];
 
     for (const field of requiredFields) {

@@ -1,12 +1,12 @@
 
 import styles from "./additionalService.module.css";
-import type Service from "@/data/Service";
+import type additionalService from "@/data/additionalService";
 import { Check, SparklesIcon } from "lucide-react";
 
-type carSize = "liten" | "mellomstor" | "stor";
+type CarSize = number
 interface AdditionalServiceProps {
-    service: Service;
-    size: carSize;
+    service: additionalService;
+    size: CarSize;
     OnClick: () => void;
     selected: boolean;
 }
@@ -34,7 +34,7 @@ export default function AdditionalService({
 
             <div className={styles.price}>
                 <h3>
-                    {service.cost.size[size].price},-
+                    {service.cost[size]},-
                 </h3>
 
                 {selected && (

@@ -1,5 +1,6 @@
 import styles from "./VideoSection.module.css"
 import video from "@/assets/videos/detailingprocess.mp4"
+import { Link } from "react-router-dom";
 
 export default function VideoSection() {
     return (
@@ -19,7 +20,7 @@ export default function VideoSection() {
                     <h2>Eksklusiv bilpleie, utført i komforten av din egen oppkjørsel.</h2>
 
                     <div className={styles.videoTextButtons}>
-                        <a href="/bestill">Bestill bilpleie</a>
+                        <Link to="/bestill">Bestill bilpleie</Link>
                         <a href="tel:95404989">Ring oss</a>
                     </div>
 

@@ -203,12 +203,24 @@ line-height: 3.5rem;
   }
 
   .successCard h1 {
-    font-size: 4rem;
+    font-size: 3rem;
+  }
+
+  .badge {
+    font-size: 1.5rem;
   }
 
   .lead {
     font-size: 1.5rem;
     line-height: 2.5rem;
+  }
+
+  .step h3 {
+    font-size: 1.2rem;
+  }
+
+  .step p {
+    font-size: 1rem;
   }
 }
 

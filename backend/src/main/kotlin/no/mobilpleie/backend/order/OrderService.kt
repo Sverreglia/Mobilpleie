@@ -64,6 +64,7 @@ class OrderService (
             //STEG 4, isnert tjenester som peker til ordren
             //Oppretter et order objekt, med all riktig informasjon, klar for innsetting
             //Bruker entity for å sende ordre, bruker innebygd JPA ettersom løsningen trenger Iden som blir opprettet
+            
             order = OrderEntity(
                 customerId = customerId,
                 notes = request.message,

@@ -1,5 +1,10 @@
 
 import styles from "./bookingSuccess.module.css";
+import logo from "@/assets/images/logo/mobilpleielogo.png"
+import calendarblue from "@/assets/images/icons/calendarblue.png"
+import touch from "@/assets/images/icons/touch.png"
+import spray from "@/assets/images/icons/spray-bottle.png"
+
 
 function BookingSuccess() {
   return (
@@ -7,7 +12,7 @@ function BookingSuccess() {
       <section className={styles.successCard}>
         <div className={styles.successContent}>
           <div className={styles.successIcon}>
-            <img className={styles.logo} src="/images/logo/mobilpleielogo.png"></img>
+            <img className={styles.logo} src={logo}></img>
           </div>
 
           <span className={styles.badge}>
@@ -26,7 +31,7 @@ function BookingSuccess() {
           <div className={styles.steps}>
             <div className={styles.step}>
               <div className={styles.icon}>
-                <img src="/images/icons/calendarblue.png"/>
+                <img src={calendarblue}/>
               </div>
 
               <div>
@@ -39,7 +44,7 @@ function BookingSuccess() {
 
             <div className={styles.step}>
               <div className={styles.icon}>
-                <img src="/images/icons/touch.png"/>
+                <img src={touch}/>
               </div>
 
               <div>
@@ -52,7 +57,7 @@ function BookingSuccess() {
 
             <div className={styles.step}>
               <div className={styles.icon}>
-                <img src="/images/icons/spray-bottle.png"/>
+                <img src={spray}/>
               </div>
 
               <div>
@@ -68,8 +73,8 @@ function BookingSuccess() {
             Finner du ikke e-posten? Sjekk søppelpost. Lurer du på noe, ta gjerne kontakt: 954 04 989.
           </p>
 
-          <a href="/" className={styles.btn}>
-            Til forsiden →
+          <a href="/ny" className={styles.btn}>
+            Til forsiden 
           </a>
         </div>
 
