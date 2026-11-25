@@ -274,7 +274,7 @@
                                             <td style="vertical-align:top;padding:6px 0;">
                                                 Størrelse
                                             </td>
-                                            <td th:text="${order.carSize}" style="vertical-align:top;padding:6px 0;font-weight:700;">
+                                            <td th:text="${order.carSize == 1 ? 'Mellomstor' : (order.carSize == 2 ? 'Stor' : order.carSize)}" style="vertical-align:top;padding:6px 0;font-weight:700;">
                                                 Bilens størrelse
                                             </td>
                                         </tr>

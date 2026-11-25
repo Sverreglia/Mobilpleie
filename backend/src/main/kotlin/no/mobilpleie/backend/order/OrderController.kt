@@ -70,7 +70,7 @@ class OrderController(
     //API ENDEPUNKTER UNDER SKAL KUN VÆRE TILGJENGELIGE FOR ADMIN SIDE
     //Henter alle ordre
     @GetMapping
-    fun sendOrders(): List<OrderResponse> {
+    fun getOrders(): List<OrderResponse> {
 
         return orderService.getOrders()
     }
