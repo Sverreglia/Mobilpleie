@@ -29,7 +29,7 @@ function OrderCard({ order, setOrderDetails, setActiveOrderId, orderDetails }: O
     }
 
     
-    const formattedDate = new Intl.DateTimeFormat("nb-NO", {
+    const formattedDate = order.appointmentAt == null ? "Ikke satt" : new Intl.DateTimeFormat("nb-NO", {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -37,6 +37,8 @@ function OrderCard({ order, setOrderDetails, setActiveOrderId, orderDetails }: O
     minute: "2-digit",
     timeZone: "Europe/Oslo"
     }).format(new Date(order.appointmentAt));
+
+    
 
     const isActive = orderDetails?.orderId === order.orderId;
 

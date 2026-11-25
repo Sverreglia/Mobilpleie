@@ -7,7 +7,7 @@ export async function updateOrderStatus(
     notes: string
 ): Promise<unknown> {
     const response = await fetch(
-        `${API_URL}/api/orders/${orderId}`,
+        `${API_URL}/api/orders/${orderId}/status`,
         {
             method: "PATCH",
             headers: {

@@ -163,6 +163,26 @@ interface OrderRepository : JpaRepository<OrderEntity, Int> {
 
 
 
+    @Modifying
+    //Legger til notater, dersom andre notater er skrevet, legges de nye til, istedet for å overskrive
+    @Query (
+         """
+            UPDATE orders
+            SET appointment_at = :appointment
+            WHERE id = :id
+        """,
+
+        nativeQuery = true
+    )
+    fun updateOrderAppointment(
+        @Param("id") id: Int,
+        @Param("appointment") appointment: String,
+        
+    ) 
+
+
+
+
 
     @Modifying
     @Query (

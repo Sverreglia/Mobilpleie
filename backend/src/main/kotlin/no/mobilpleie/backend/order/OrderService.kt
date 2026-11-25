@@ -223,6 +223,17 @@ class OrderService (
     }
 
 
+    @Transactional
+    fun updateOrderAppointment(
+        id: Int,
+        appointment: String
+        
+        ) {
+        
+            orderRepository.updateOrderAppointment(id, appointment)
+    }
+
+
 
 
     @Transactional

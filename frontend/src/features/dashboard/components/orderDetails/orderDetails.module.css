@@ -160,6 +160,12 @@
     min-width: 0;
 }
 
+
+/* .showDateOrCalendar {
+    max-height: 200px;
+    overflow-y: scroll;
+} */
+
 .infoItem span {
     color: #64748b;
     font-size: 12px;

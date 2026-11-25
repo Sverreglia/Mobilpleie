@@ -183,7 +183,7 @@ function DashBoardStats({ cred }: DashBoardStatsProps) {
                                     
                                 </div>
                             </section>
-
+                                    
                             <section className={styles.orderContainerMobile}>
                                 {orderDetails ? (
                                     <OrderDetails
@@ -191,14 +191,7 @@ function DashBoardStats({ cred }: DashBoardStatsProps) {
                                         
                                         showInvoice={setShowInvoiceDraft}
                                         cred={cred}
-                                        formattedDate={new Intl.DateTimeFormat("nb-NO", {
-                                            weekday: "long",
-                                            day: "numeric",
-                                            month: "long",
-                                            hour: "2-digit",
-                                            minute: "2-digit",
-                                            timeZone: "Europe/Oslo"
-                                        }).format(new Date(orderDetails.appointmentAt))}
+                                        date={orderDetails.appointmentAt}
                                         closeMobile={closeOrderDetails}
                                     />
                                 ) : (

@@ -10,22 +10,25 @@
     import { deleteOrder } from "@/api/delete/deleteOrder";
     import { updateOrderStatus } from "@/api/put/updateOrderStatus";
 
-    import {FileText,Send,CircleCheck,Trash2,UserRound,MapPin,CalendarDays,Clock,X,CalendarX,} from "lucide-react";
+    import {FileText,Send,CircleCheck,Trash2,UserRound,MapPin,CalendarDays,Clock,X,CalendarX, ArrowRight,} from "lucide-react";
 
     import Actionbutton from "@/features/dashboard/components/actionButton/ActionButton/actionButton";
 
     import { useState, useRef, useEffect } from "react";
 
+    import ToReadableDateTime from "@/features/dashboard/components/ToReadableDatetime/ToReadableDatetime";
+    import { updateOrderAppointment } from "@/api/put/updateOrderAppointment"
+  
     interface orderDetailsProps {
         order: Order;
         showInvoice: (order: Order) => void;
         cred: string;
         closeMobile: (order: Order | null) => void;
-        formattedDate: string;
+        date: string;
         
     }
 
-    function OrderDetails({order, showInvoice, cred, formattedDate, closeMobile}: orderDetailsProps) {
+    function OrderDetails({order, showInvoice, cred, date, closeMobile}: orderDetailsProps) {
         //Mobileffekt, fjerner muligjet til å scrolle i body
         useEffect(() => {
             if (window.innerWidth > 768) return;
@@ -37,9 +40,19 @@
             };
         }, []);
 
+        async function handleSaveAppointment() {
+            await updateOrderAppointment(
+                order.orderId,
+                appointmentAt,
+                cred
+        );
+        }
+
         const [closeOnMobile, SetCloseOnMobile] = useState(false);
         const [scrollPosition, setScrollPosition] = useState(0);
-
+        const [calendarOpen, setCalendarOpen] = useState(false);
+        const [appointmentAt, setAppointmentAt] = useState("");
+        
         const [dragY, setDragY] = useState(0);
 
         const startY = useRef(0);
@@ -181,19 +194,28 @@
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
-                                Start navigasjon
+                                Google maps <ArrowRight/> {order.customer.address}
                             </a></strong>
                         </div>
                     </div>
 
-                    <div className={styles.infoItem}>
+                    <div className={`${styles.infoItem} ${styles.showDateOrCalendar}`}>
                         <div className={styles.iconBox}>
                             <CalendarDays size={19} />
                         </div>
 
                         <div>
                             <span>Dato og tid</span>
-                            <strong>{formattedDate}</strong>
+                            
+                            <ToReadableDateTime
+                                order={order}
+                                appointmentAt={appointmentAt}
+                                setAppointmentAt={setAppointmentAt}
+                                onSave={handleSaveAppointment}
+                            />
+                            
+
+
                         </div>
                     </div>
 
