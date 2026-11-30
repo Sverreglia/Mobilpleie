@@ -4,6 +4,14 @@
     gap: 15px;
 }
 
+/*Type date overflow på container på mobil, setter max-width til 200px*/
+.container input[type="date"] {
+    max-width: 200px;
+    
+    min-width: 0;
+    box-sizing: border-box;
+}
+
 .timeContainer {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -26,3 +34,4 @@
     color: white;
     cursor: pointer;
 }
+

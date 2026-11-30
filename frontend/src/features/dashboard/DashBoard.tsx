@@ -1,4 +1,4 @@
-import styles from "./dashBoardStats.module.css";
+import styles from "./dashBoard.module.css";
 //Liste med informasjon 
 import { calculateOrderStats, createStatList } from "./utilities/calculateOrderStats"
 
@@ -17,11 +17,11 @@ import OrderCard from "@/features/dashboard/components/orderCard/OrderCard"
 
 import type Order from "./types/Order"
 
-type DashBoardStatsProps = {
+type DashBoardProps = {
     cred: string;
 };
 
-function DashBoardStats({ cred }: DashBoardStatsProps) {
+function DashBoard({ cred }: DashBoardProps) {
     
     
     const [filter, setFilter] = useState("upcoming");
@@ -29,11 +29,9 @@ function DashBoardStats({ cred }: DashBoardStatsProps) {
     const [showInvoiceDraft, setShowInvoiceDraft] = useState<Order | null>(null);
 
     //Setter border til blå på valgt bestilling for utvidet informasjon
-    const [activeOrderId, setActiveOrderId] = useState<number | null>(null);
 
     function closeOrderDetails() {
         setOrderDetails(null);
-        setActiveOrderId(null);
     }
     //Henter ordre, error varsling og laster inn state
     const { orders, error, loading } = useOrders(cred);
@@ -54,21 +52,24 @@ function DashBoardStats({ cred }: DashBoardStatsProps) {
     
     
     const filteredOrders = filterOrder();
+    const nextOrder = filterOrder("upcoming")[0] ?? null;
 
-    function filterOrder() {
-        let filtered;
-        if (filter == "all") {
-            filtered = orders;
+    function filterOrder(status = filter) {
+        return orders
+            .filter(order =>
+                status === "all" || order.orderStatus === status
+            )
+            .slice()
+            .sort((a, b) => {
+                const dateA = new Date(a.appointmentAt).getTime();
+                const dateB = new Date(b.appointmentAt).getTime();
 
-        } else {
-            filtered = orders.filter((order) => order.orderStatus == filter)
+                if (status === "completed" || status === "cancelled" || status === "all") {
+                    return dateB - dateA;
+                }
 
-        }
-
-            return filtered.sort((b,a) =>
-                new Date(a.appointmentAt).getTime() -
-                new Date(b.appointmentAt).getTime())
-         
+                return dateA - dateB;
+            });
     }
 
 
@@ -150,12 +151,13 @@ function DashBoardStats({ cred }: DashBoardStatsProps) {
                                         Avbestilte
                                     </button>
 
-                                    <button
+                                    {/*Senere implementering*/}
+                                    {/* <button
                                         className={`${styles.filterButton} ${filter === "new" ? styles.buttonActive : ""}`}
                                         onClick={() => setFilter("new")}
                                     >
                                         +Ny bestilling
-                                    </button>
+                                    </button> */}
                                 </header>
 
                                 <div>
@@ -167,15 +169,11 @@ function DashBoardStats({ cred }: DashBoardStatsProps) {
                                         filteredOrders.map((order) => (
                                             
                                             <OrderCard
-                                           
-                                                closeOrderDetails={closeOrderDetails}
                                                 key={order.orderId}
+
                                                 order={order}
+                                                //Sender inn funksjon som oppdaterer aktiv ordre til valgt ordre, samt setter blå ramme rundt
                                                 setOrderDetails={setOrderDetails}
-                                                setShowInvoiceDraft={setShowInvoiceDraft}
-                                                cred={cred}
-                                                activeOrderId={activeOrderId}
-                                                setActiveOrderId={setActiveOrderId}
                                                 orderDetails={orderDetails}
                                             />
                                         ))
@@ -196,7 +194,7 @@ function DashBoardStats({ cred }: DashBoardStatsProps) {
                                     />
                                 ) : (
                                     <NextOrder
-                                        order={filteredOrders[0]}
+                                        order={nextOrder}
                                         showOrder={setOrderDetails}
                                     />
                                 )}
@@ -226,4 +224,4 @@ function DashBoardStats({ cred }: DashBoardStatsProps) {
 
 }
 
-export default DashBoardStats
+export default DashBoard

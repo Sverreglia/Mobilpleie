@@ -28,8 +28,8 @@ export function calculateOrderStats(orders: Order[]) {
             stats.upcomingOrders+=1;
         } 
 
-        if (order.orderStatus === "upcoming" || new Date(order.appointmentAt).toDateString() === today.toDateString()) {
-            stats.todaysOrder+=1;
+        if (new Date(order.appointmentAt).toDateString() === today.toDateString()) {
+            stats.todaysOrder += 1;
         }
 
     }) 
@@ -66,14 +66,8 @@ export function createStatList(statisticks: ReturnType<typeof calculateOrderStat
             icon: null,
             color: "yellow",
             symbol: "Kr"
-        },
-        {
-            title: "Utgifter",
-            value: 0,
-            icon: null,
-            color: "yellow",
-            symbol: "Kr"
         }
+        
     ];
 }
 

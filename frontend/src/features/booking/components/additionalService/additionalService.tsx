@@ -3,21 +3,21 @@ import styles from "./additionalService.module.css";
 import type additionalService from "@/data/additionalService";
 import { Check, SparklesIcon } from "lucide-react";
 
-type CarSize = number
 interface AdditionalServiceProps {
     service: additionalService;
-    size: CarSize;
+
+    //Henter valgt størrelse for å finne riktig pris på tillegstjenesten 
+    size: number;
+
+    //Funksjon uten argumenter eller returverdi. I løsningen legger onClick tjenesten til i selectedServices
     OnClick: () => void;
+
+    //Selected avgjør om tjenesten er valgt eller ikke, endrer stylingen
     selected: boolean;
 }
 
 
-export default function AdditionalService({
-    service,
-    size,
-    OnClick,
-    selected
-}: AdditionalServiceProps) {
+export default function AdditionalService({service, size, OnClick, selected}: AdditionalServiceProps) {
     return (
         <div
             onClick={OnClick}

@@ -255,7 +255,7 @@ select {
 }
 
 /* Fremhev totalen i sammendraget */
-.summaryRow:last-child {
+.summaryRow:first-child {
     background: #e8f8f8;
     padding: 14px;
     border-radius: 9px;
@@ -263,6 +263,23 @@ select {
     font-size: 18px;
     font-weight: 700;
 }
+
+.totalSpan {
+
+    
+    font-weight: 600;
+}
+
+.totalSpanPrice {
+    background-color: var(--greenBackground);
+    border-radius: 9px;
+        padding: 2px;
+
+    color: var(--green);
+    font-size: 20px;
+    font-weight: 900;
+}
+
 
 /* Navigasjonsknapper */
 .navigationButtons {

@@ -44,7 +44,7 @@
 .nextCustomer {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: start;
     text-align: center;
     gap: 8px;
 }
@@ -73,9 +73,9 @@
 .nextFooter span {
     font-size: 16px;
     font-weight: 500;
-    color: #16a34a;
+    color: var(--status-blue);
 
-    background: #e8f7ec;
+    background: var(--status-blue-back);
     padding: 12px;
     border-radius: 7px;
 }

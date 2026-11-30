@@ -20,13 +20,11 @@ import org.springframework.web.cors.CorsConfigurationSource
 @EnableMethodSecurity
 class SecurityConfig {
 
-    // Krypterer passord
     @Bean
     fun passwordEncoder(): PasswordEncoder {
         return BCryptPasswordEncoder()
     }
 
-    // Oppretter admin-bruker
     @Bean
     fun userDetailsService(
         passwordEncoder: PasswordEncoder
@@ -49,7 +47,6 @@ class SecurityConfig {
         return InMemoryUserDetailsManager(admin)
     }
 
-    // CORS-konfigurasjon
     @Bean
     fun corsConfigurationSource(): CorsConfigurationSource {
 
@@ -89,7 +86,6 @@ class SecurityConfig {
         return source
     }
 
-    // Spring Security
     @Bean
     fun securityFilterChain(
         http: HttpSecurity
@@ -100,25 +96,57 @@ class SecurityConfig {
                 it.configurationSource(corsConfigurationSource())
             }
             .csrf { it.disable() }
+            
             .authorizeHttpRequests {
                 it
-                    // Tillat CORS preflight
+                    // Tillat CORS preflight-forespørsler
                     .requestMatchers(
                         HttpMethod.OPTIONS,
                         "/**"
                     ).permitAll()
 
-                    // Beskytt ordre-endepunkt
+                    // Offentlig opprettelse av ordre
+                    .requestMatchers(
+                        HttpMethod.POST,
+                        "/api/orders"
+                    ).permitAll()
+
+                    // Offentlig kjøretøyoppslag
                     .requestMatchers(
                         HttpMethod.GET,
-                        "/api/orders"
+                        "/api/vehicles/**"
+                    ).permitAll()
+
+                    // Offentlig e-postsporing (tracking pixel)
+                    .requestMatchers(
+                        HttpMethod.GET,
+                        "/api/emails/tracking/**"
+                    ).permitAll()
+
+                    // Alle andre ordreoperasjoner krever ADMIN
+                    .requestMatchers(
+                        "/api/orders",
+                        "/api/orders/**"
                     ).hasRole("ADMIN")
 
-                    // Øvrige endepunkter
-                    .anyRequest().permitAll()
+                    // Fakturaoperasjoner krever ADMIN
+                    .requestMatchers(
+                        "/api/invoices",
+                        "/api/invoices/**"
+                    ).hasRole("ADMIN")
+
+                    // Andre e-postoperasjoner krever ADMIN
+                    .requestMatchers(
+                        "/api/emails/**"
+                    ).hasRole("ADMIN")
+
+                    // Alle endepunkter som ikke er definert over, avvises
+                    .anyRequest().denyAll()
             }
             .httpBasic(Customizer.withDefaults())
-            .formLogin { it.disable() }
+            .formLogin {
+                it.disable()
+            }
 
         return http.build()
     }

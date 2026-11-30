@@ -26,15 +26,15 @@ export async function checkRegNummer(
     }
 
     const data = await response.json();
-
     const vehicle = data.kjoretoydataListe?.[0];
 
     if (!vehicle) {
+        alert("Fant ingen kjøretøy.. prøve et annet registreringsnummmer.")
         throw new Error("Fant ingen kjøretøydata");
+        
     }
 
-    const technicalApproval =
-        vehicle.godkjenning.tekniskGodkjenning;
+    const technicalApproval = vehicle.godkjenning.tekniskGodkjenning;
 
     const technicalData = technicalApproval.tekniskeData;
 
@@ -48,8 +48,7 @@ export async function checkRegNummer(
         throw new Error("Kunne ikke hente bilens dimensjoner");
     }
 
-    const vehicleType =
-        technicalApproval.kjoretoyklassifisering.tekniskKode.kodeVerdi;
+    const vehicleType = technicalApproval.kjoretoyklassifisering.tekniskKode.kodeVerdi;
 
     const brand = root.merke[0].merke;
     const model = root.handelsbetegnelse[0];
@@ -103,11 +102,13 @@ function calculateCarSize(
         "xc90"
     ];
 
+
+    //Leter gjennom liste, slik at riktig størrelse returneres
     if (largeSUVs.some(name => normalizedModel.includes(name))) {
         return 2;
     }
 
-    // Eksempel på bruk av bilmerke og modell
+    
     if (
         normalizedBrand.includes("tesla") &&
         normalizedModel.includes("model x")
@@ -115,16 +116,16 @@ function calculateCarSize(
         return 2;
     }
 
-    // Store biler basert på dimensjoner
+   
     if (length >= 5000 || width >= 1950) {
         return 2;
     }
 
-    // Store terrenggående biler
+    
     if (vehicleType === "M1G" && length >= 4500) {
         return 2;
     }
 
-    // Alle andre biler blir mellomstore
+   
     return 1;
 }

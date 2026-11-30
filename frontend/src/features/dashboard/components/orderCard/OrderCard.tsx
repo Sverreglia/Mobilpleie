@@ -6,17 +6,16 @@ import type Order from "@/features/dashboard/types/Order";
 
 interface OrderCardProps {
     order: Order;
+    //Argument som sendes kan enten være av Order eller null
     setOrderDetails: (order: Order | null) => void;
-    setShowInvoiceDraft: (order: Order) => void;
-    cred: string;
-    activeOrderId: number | null;
-    setActiveOrderId: (id:number|null)=>void;
-    closeOrderDetails: () => void;
+
     orderDetails: Order | null;
 }
 
-function OrderCard({ order, setOrderDetails, setActiveOrderId, orderDetails }: OrderCardProps) {
-    console.log(order)
+function OrderCard({ order, setOrderDetails, orderDetails }: OrderCardProps) {
+
+    //Setter blå ramme rundt riktig OrderCard som vises i OrderDetails
+    const isActive = orderDetails?.orderId === order.orderId;
 
     function translateStatus(status: string): string {
         const translations: Record<string, string> = {
@@ -28,19 +27,19 @@ function OrderCard({ order, setOrderDetails, setActiveOrderId, orderDetails }: O
         return translations[status] || status;
     }
 
-    
+    //Formaterer dato fra UTC til mer lesbart, dersom dato er null settes teksten ikke satt, samt Calender komponent kan brukes til å oppdatere
     const formattedDate = order.appointmentAt == null ? "Ikke satt" : new Intl.DateTimeFormat("nb-NO", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: "Europe/Oslo"
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "Europe/Oslo"
     }).format(new Date(order.appointmentAt));
 
     
 
-    const isActive = orderDetails?.orderId === order.orderId;
+    
 
     return (
         <div className={`${styles.container} ${isActive ? styles.activeShownOrder : ""}`}>            
@@ -115,7 +114,6 @@ function OrderCard({ order, setOrderDetails, setActiveOrderId, orderDetails }: O
                     onClick={() => {
                         
                         setOrderDetails(order);
-                        setActiveOrderId(order.orderId);
                     }}
                 >
                     <ChevronRight
@@ -125,16 +123,7 @@ function OrderCard({ order, setOrderDetails, setActiveOrderId, orderDetails }: O
                 </button>
             </div>
             
-            {/* <div className={styles.actions}>
-                <OrderDetails
-
-                    closeMobile={close}
-                    order={order}
-                    setShowInvoiceDraft={setShowInvoiceDraft}
-                    cred={cred}
-                    formattedDate={formattedDate}
-                />
-            </div> */}
+            
 
         </div>
     );

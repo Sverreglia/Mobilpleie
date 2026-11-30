@@ -1,15 +1,17 @@
 import type Order from "@/features/dashboard/types/Order";
 import Calendar from "@/features/booking/components/calendar/Calendar";
 import ActionButton from "../actionButton/ActionButton/actionButton";
+import { updateOrderAppointment } from "@/api/put/updateOrderStatus";
+
 
 interface Props {
     order: Order;
     appointmentAt: string;
     setAppointmentAt: (date: string) => void;
-    onSave: () => Promise<unknown>;
+    cred: string
 }
 
-export default function ToReadableDateTime({order, appointmentAt, setAppointmentAt, onSave}: Props) {
+export default function ToReadableDateTime({order, appointmentAt, setAppointmentAt, cred}: Props) {
     console.log(order.appointmentAt)
     const formattedDate = order.appointmentAt
         ? new Intl.DateTimeFormat("nb-NO", {
@@ -30,7 +32,8 @@ export default function ToReadableDateTime({order, appointmentAt, setAppointment
             <Calendar onChange={setAppointmentAt} />
 
             <ActionButton
-                action={onSave}
+            
+                action={()=>updateOrderAppointment(order.orderId, appointmentAt, cred,)}
                 disable={!appointmentAt}
             >
                 Lagre tidspunkt
@@ -43,3 +46,7 @@ export default function ToReadableDateTime({order, appointmentAt, setAppointment
 
     
 }
+
+// action={() =>
+//                                 updateOrderStatus(order.orderId, "completed", cred, "")
+//                             }

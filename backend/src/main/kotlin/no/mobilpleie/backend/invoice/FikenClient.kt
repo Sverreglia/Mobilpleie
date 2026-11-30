@@ -41,8 +41,6 @@ class FikenClient(
             .retrieve()
             .toBodilessEntity()
 
-        println("FIKEN STATUS: ${response.statusCode}")
-        println("FIKEN HEADERS: ${response.headers}")
 
         val location = response.headers.location
             ?: throw RuntimeException("Fiken returnerte ingen Location-header")
@@ -52,7 +50,6 @@ class FikenClient(
             .substringAfterLast('/')
             .toLong()
 
-        println("FIKEN DRAFT ID: $draftId")
 
         return getDraft(draftId)
     }

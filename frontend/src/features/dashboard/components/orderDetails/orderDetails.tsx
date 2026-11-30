@@ -10,14 +10,14 @@
     import { deleteOrder } from "@/api/delete/deleteOrder";
     import { updateOrderStatus } from "@/api/put/updateOrderStatus";
 
-    import {FileText,Send,CircleCheck,Trash2,UserRound,MapPin,CalendarDays,Clock,X,CalendarX, ArrowRight,} from "lucide-react";
+    import {FileText,Send,CircleCheck,Trash2,UserRound,MapPin,CalendarDays,Clock,X,CalendarX, MessageCircle } from "lucide-react";
 
     import Actionbutton from "@/features/dashboard/components/actionButton/ActionButton/actionButton";
 
     import { useState, useRef, useEffect } from "react";
 
     import ToReadableDateTime from "@/features/dashboard/components/ToReadableDatetime/ToReadableDatetime";
-    import { updateOrderAppointment } from "@/api/put/updateOrderAppointment"
+    // import { updateOrderAppointment } from "@/api/put/updateOrderAppointment"
   
     interface orderDetailsProps {
         order: Order;
@@ -28,7 +28,7 @@
         
     }
 
-    function OrderDetails({order, showInvoice, cred, date, closeMobile}: orderDetailsProps) {
+    function OrderDetails({order, showInvoice, cred, closeMobile}: orderDetailsProps) {
         //Mobileffekt, fjerner muligjet til å scrolle i body
         useEffect(() => {
             if (window.innerWidth > 768) return;
@@ -40,17 +40,10 @@
             };
         }, []);
 
-        async function handleSaveAppointment() {
-            await updateOrderAppointment(
-                order.orderId,
-                appointmentAt,
-                cred
-        );
-        }
+       
 
         const [closeOnMobile, SetCloseOnMobile] = useState(false);
         const [scrollPosition, setScrollPosition] = useState(0);
-        const [calendarOpen, setCalendarOpen] = useState(false);
         const [appointmentAt, setAppointmentAt] = useState("");
         
         const [dragY, setDragY] = useState(0);
@@ -106,23 +99,23 @@
 
         return (
             <div  className={
-        closeOnMobile
-            ? `${styles.close} ${styles.container}`
-            : styles.container
-    }
-    style={{
-        transform: `translateY(${dragY}px)`,
-        transition: dragY === 0 ? "transform 0.3s ease" : "none"
-    }}
-    onScroll={handleScroll}
-    onTouchStart={handleTouchStart}
-    onTouchMove={handleTouchMove}
-    onTouchEnd={handleTouchEnd}
-    onAnimationEnd={(event) => {
-        if (event.target === event.currentTarget && closeOnMobile) {
-            closeMobile(null);
-        }
-    }}
+                closeOnMobile
+                    ? `${styles.close} ${styles.container}`
+                    : styles.container
+            }
+            style={{
+                transform: `translateY(${dragY}px)`,
+                transition: dragY === 0 ? "transform 0.3s ease" : "none"
+            }}
+                    onScroll={handleScroll}
+                    onTouchStart={handleTouchStart}
+                    onTouchMove={handleTouchMove}
+                    onTouchEnd={handleTouchEnd}
+                    onAnimationEnd={(event) => {
+                if (event.target === event.currentTarget && closeOnMobile) {
+                    closeMobile(null);
+                }
+            }}
             
             >
                 
@@ -151,14 +144,20 @@
                             upcoming ? styles.upcoming :
                             styles.cancelled
                         }`}>
-                            {order.orderStatus}
+                            {order.orderStatus === "upcoming"
+                            ? "Kommende"
+                            : order.orderStatus === "completed"
+                                ? "Fullført"
+                                : order.orderStatus === "cancelled"
+                                ? "Avbestilt"
+                                : order.orderStatus}
                         </span>
                     </div>
 
                     <div className={styles.headerMain}>
                         <div>
                             <h2>{order.carModel}</h2>
-                            <span>{order.carSize}</span>
+                            <span>{order.carSize == "1" ? "Mellomstor" : "Stor"}</span>
                         </div>
 
                         <div className={styles.price}>
@@ -178,7 +177,7 @@
 
                         <div>
                             <span>Kunde</span>
-                            <strong>{order.customer.name}</strong>
+                            <strong>{order.customer.name}, tlf: <a href={`tel:${order.customer.phone}`}>{order.customer.phone}</a></strong>
                         </div>
                     </div>
 
@@ -194,7 +193,7 @@
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
-                                Google maps <ArrowRight/> {order.customer.address}
+                                Google maps: {order.customer.address}
                             </a></strong>
                         </div>
                     </div>
@@ -206,13 +205,14 @@
 
                         <div>
                             <span>Dato og tid</span>
-                            
+                            <strong>
                             <ToReadableDateTime
                                 order={order}
                                 appointmentAt={appointmentAt}
                                 setAppointmentAt={setAppointmentAt}
-                                onSave={handleSaveAppointment}
+                                cred={cred}
                             />
+                            </strong>
                             
 
 
@@ -228,7 +228,22 @@
                             <span>Estimert varighet</span>
                             <strong>{order.duration} minutter</strong>
                         </div>
+                        
                     </div>
+
+                    <div className={styles.infoItem}>
+                        <div className={styles.iconBox}>
+                            <MessageCircle size={19} />
+                        </div>
+
+                        <div>
+                            <span>Melding</span>
+                            <strong>{order.notes}</strong>
+                        </div>
+                        
+                    </div>
+
+                    
                 </section>
 
                 
@@ -274,9 +289,7 @@
 
                         <Actionbutton
                             action={() => sendOrderMail(order.orderId, cred)}
-                            className={`${styles.actionButton} ${
-                                orderMailSent ? styles.disable : ""
-                            }`}
+                            className={`${styles.actionButton} ${orderMailSent ? styles.disable : ""}`}
                             disable={orderMailSent}
                         >
                             <Send size={17} />

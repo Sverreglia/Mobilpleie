@@ -53,9 +53,7 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
 
     let total = 0;
 
-    function resetSelectedServices() {
-        setSelectedService([]);
-    }
+    
 
     {/*Lager en hjelpefunksjkon slik at å sette inn nye id i lista er enklere syntaks. lista må opprettes på nytt for at useState skal fungerer*/}
     {/*Dersom bruker trykker flere ganger på samme tjenste blir den toglet av og på*/}
@@ -78,26 +76,26 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
     const selectedMainService = services.find(service => service.id === selectedServices[0]);
 
     {/*Lager en liste med alle mulige tilleggstjenester basert på valgt tjeneste */}
-    const availableAdditionalServices = additionalServices.filter(additionalService => additionalService.category === selectedMainService?.additionalServices);
+    const availableAdditionalServices = additionalServices.filter(additionalService => 
+        additionalService.category === selectedMainService?.additionalServices);
 
-    //Funksjon for oppgradering av tjeneste, under utvikling
-    // function upgradeService(oldId: number, newId: number) {
-    //     if (selectedServices.includes(oldId)) {
-    //         setSelectedService(prev =>
-    //         prev.map(item => item === oldId ? newId : item)
-    //     );
-    //     } else {
-    //         setSelectedService(prev => [...prev, newId]);
-    //     }
-    // }
+    
+
+    
 
     for (const id of selectedServices) {
-            const service = services.find(service => service.id === id);
-            const mapToId = carSize === 1 ? "mellomstor": carSize === 2 ? "stor" : "mellomstor";
-            if (service) {
-                total += service.cost.size[mapToId].price;
-            }
+        const service = services.find(service => service.id === id);
+        const additionalService = additionalServices.find(service => service.id === id);
+
+        if (service) {
+            const mapToId = carSize === 1 ? "mellomstor" : "stor";
+            total += service.cost.size[mapToId].price;
         }
+
+        if (additionalService) {
+            total += additionalService.cost[carSize];
+        }
+    }
 
 
 
@@ -138,7 +136,7 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
         <div className={styles.orderContainer}>
             <div className={styles.selectedServiceContainer}>
                 <h2>Tjeneste</h2>
-                <button type="button" className={styles.changeServiceButton} onClick={() => {onClose(); resetSelectedServices();}}>
+                <button type="button" className={styles.changeServiceButton} onClick={() => {onClose()}}>
                 <ArrowLeftRight size={26}/>
                 Bytt tjeneste
                 </button>
@@ -187,6 +185,7 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
             <h2>Ønsker du noe ekstra?</h2>
             <div className={styles.summaryDivider}></div>
             <div className={styles.additionalServiceContainer}>
+
                 {/*Lager en ny liste som inneholder tjenestene utenom valgt tjeneste, mapper gjennom den*/}
                 {availableAdditionalServices.map(service => (
                     <AdditionalService
@@ -194,6 +193,8 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
                         service={service}
                         size={carSize}
                         selected={selectedServices.includes(service.id)}
+                        // Arrow function brukes for å sende en funksjon som utfører addService med service.id ved klikk,
+                        // i stedet for å sende resultatet av funksjonskallet direkte som prop.
                         OnClick={() => addService(service.id)}
                     />
                 ))}
@@ -211,7 +212,7 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
             <h2>Bilinformasjon</h2>
             <div className={styles.summaryDivider}></div>
             <p>Skriv registreringsnummer for å fylle ut informasjon</p>
-            <input type='text' name="plate" placeholder='Reg nummmer' onChange={handleRegnummerChange}></input>
+            <input type='text' name="plate" placeholder='Reg nummmer' maxLength={7} onChange={handleRegnummerChange}></input>
             <input type="text" name="carModel" placeholder="Bilmodell *" className={styles.carModel} value={carModel.toLowerCase()} onChange={(e) => setCarModell(e.target.value)} />
 
             
@@ -329,16 +330,11 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
     async function handleRegnummerChange(event: ChangeEvent<HTMLInputElement>) {
         let regInput = event.target.value;
         
-
         if (regInput.length == 7) {
             const data = await checkRegNummer(regInput);
             
             setCarSize(data.carSize)
-            
             setCarModell(`${data.merke} ${data.modell}`);
-
-            console.log(data.merke);
-            console.log(data.modell);
 
         }
         
@@ -405,20 +401,36 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
                         </div>
                         
                             <div>
-                                {selectedServices.map(id => {
+                                {[...selectedServices]
+                                .sort((a, b) => {
+                                    if (a === selectedService.id) return -1;
+                                    if (b === selectedService.id) return 1;
+                                    return 0;
+                                })
+                                .map(id => {
                                     const service = services.find(service => service.id === id);
-                                    if (!service) return null;
-                                    return (
-                                        <div className={styles.summaryRow}>
-                                            <span className={styles.grey}>{service.name}</span>
-                                            <span>{service.cost.size["mellomstor"].price} kr</span>
-                                        </div>
-                                    )
-                                    
-                                }
-                                    
-                                    
-                                )}
+                                    const additionalService = additionalServices.find(service => service.id === id);
+
+                                    if (service) {
+                                        return (
+                                            <div key={id} className={styles.summaryRow}>
+                                                <span className={styles.grey}>{service.name}</span>
+                                                <span>{service.cost.size.mellomstor.price} kr</span>
+                                            </div>
+                                        );
+                                    }
+
+                                    if (additionalService) {
+                                        return (
+                                            <div key={id} className={styles.summaryRow}>
+                                                <span className={styles.grey}>{additionalService.name}</span>
+                                                <span>+ {additionalService.cost[carSize]} kr</span>
+                                            </div>
+                                        );
+                                    }
+
+                                    return null;
+                                })}
                             </div>
                             <div className={styles.summaryDivider}></div>
 
@@ -431,9 +443,10 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
                                 <span>Mva (25%)</span>
                                 <span>{total*0.2} kr</span>
                                 </div>
+                            <div className={styles.summaryDivider}></div>
                             <div className={styles.summaryRow}>
-                                <span>Total</span>
-                                <span>{total} kr</span>
+                                <span className={styles.totalSpan}>Total (inkl. mva)</span>
+                                <span className={styles.totalSpanPrice}>{total} kr</span>
                             </div>
                     </div>
                 </section>

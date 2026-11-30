@@ -177,6 +177,25 @@
     overflow-wrap: anywhere;
 }
 
+.infoItem h2 {
+    font-size: 15px;
+}
+
+.infoItem div strong div div div button {
+    width: 70px;
+}
+
+.infoItem div strong div div  {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+}
+
+.infoItem div strong div div h2,
+.infoItem div strong div div h3 {
+    display: none;
+}
+
 /* Services */
 
 .serviceList {

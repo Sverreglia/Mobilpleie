@@ -59,13 +59,16 @@ export default function Calendar({ onChange }: CalendarProps) {
   return (
     <div className={styles.container}>
       <h2>Velg dato</h2>
-
-      <input
+      <label htmlFor="appointment-date">
+        <input
+        placeholder="Velg dato"
         type="date"
         value={selectedDate}
         min={new Date().toLocaleDateString("en-CA")}
         onChange={(e) => handleDateChange(e.target.value)}
       />
+      </label>
+      
 
       {selectedDate && (
         <>

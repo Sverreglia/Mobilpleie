@@ -19,7 +19,7 @@ export default interface Order {
     carSize: String;
     discount: number;
     orderStatus: string;
-
+    notes: string;
     //Produkter
     services: Product[];
 
