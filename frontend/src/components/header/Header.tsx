@@ -55,7 +55,7 @@ export default function Header() {
 
       <div className={styles.socialIcons}>
   <a
-    href="https://www.instagram.com/"
+    href="https://www.instagram.com/mobilpleie/"
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Instagram"
@@ -64,7 +64,7 @@ export default function Header() {
   </a>
 
   <a
-    href="https://www.facebook.com/"
+    href="https://www.facebook.com/p/Mobilpleie-61590897541221/"
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Facebook"

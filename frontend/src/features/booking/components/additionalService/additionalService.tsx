@@ -1,7 +1,7 @@
 
 import styles from "./additionalService.module.css";
 import type additionalService from "@/data/additionalService";
-import { Check, SparklesIcon } from "lucide-react";
+import { Check, Armchair, ShieldCheck, Sparkles, Waves, SprayCan, Cog, Lightbulb } from "lucide-react";
 
 interface AdditionalServiceProps {
     service: additionalService;
@@ -16,15 +16,29 @@ interface AdditionalServiceProps {
     selected: boolean;
 }
 
+const serviceIcons = {
+    Armchair,
+    ShieldCheck,
+    Sparkles,
+    SprayCan,
+    Waves,
+    Cog,
+    Lightbulb
+    
+};
+
 
 export default function AdditionalService({service, size, OnClick, selected}: AdditionalServiceProps) {
+    const Icon = serviceIcons[
+        service.icon as keyof typeof serviceIcons
+    ];
     return (
         <div
             onClick={OnClick}
             className={`${styles.container} ${selected ? styles.selected : ""}`}
         >
             <div className={styles.image}>
-                <SparklesIcon/>
+                <Icon/>
             </div>
 
             <div className={styles.text}>

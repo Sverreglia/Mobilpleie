@@ -3,6 +3,7 @@ export default interface AdditionalService {
     name: string;
     description: string;
     category: string;
+    icon: string;
     cost: {
         [key: number]: number;
     };
