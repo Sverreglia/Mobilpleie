@@ -34,7 +34,7 @@ const services: Service[] = [
                     duration: 2.5
                 },
                 stor: {
-                    price: 1200,
+                    price: 1490,
                     duration: 3
                 }
             }
@@ -66,7 +66,7 @@ const services: Service[] = [
                     duration: 3
                 },
                 stor: {
-                    price: 1200,
+                    price: 1790,
                     duration: 3
                 }
             }
@@ -98,7 +98,7 @@ const services: Service[] = [
                     duration: 3.5
                 },
                 stor: {
-                    price: 1200,
+                    price: 3250,
                     duration: 3
                 }
             }
@@ -131,7 +131,7 @@ const services: Service[] = [
                     duration: 1
                 },
                 stor: {
-                    price: 1200,
+                    price: 590,
                     duration: 3
                 }
             }
@@ -163,7 +163,7 @@ const services: Service[] = [
                     duration: 1.5
                 },
                 stor: {
-                    price: 1200,
+                    price: 1390,
                     duration: 3
                 }
             }
@@ -192,11 +192,11 @@ const services: Service[] = [
                     duration: 1
                 },
                 mellomstor: {
-                    price: 7000,
+                    price: 8000,
                     duration: 7
                 },
                 stor: {
-                    price: 1200,
+                    price: 9000,
                     duration: 3
                 }
             }

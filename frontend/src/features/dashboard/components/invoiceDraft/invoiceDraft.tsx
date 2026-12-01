@@ -19,14 +19,28 @@ function InvoiceForm({ order, hideInvoice, cred }: InvoiceFormProps) {
 
     //Async foran her siden dette blir en arrow funksjon
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
+    event.preventDefault();
 
-        await execute(() => 
-            createInvoiceDraft(order.orderId, cred)
-        ) 
+    const formData = new FormData(event.currentTarget);
 
-        
-    };
+    await execute(() =>
+        createInvoiceDraft(
+            order.orderId,
+            cred,
+            {
+                name: formData.get("customerName") as string,
+                email: formData.get("customerEmail") as string,
+                phone: formData.get("customerPhone") as string,
+                address: formData.get("customerAddress") as string,
+                postalCode: formData.get("postalCode") as string,
+                postalPlace: formData.get("postalPlace") as string,
+                daysUntilDueDate: Number(formData.get("daysUntilDueDate")),
+                issueDate: formData.get("issueDate") as string,
+                invoiceText: formData.get("invoiceText") as string
+            }
+        )
+    );
+};
 
     
 
@@ -155,7 +169,7 @@ function InvoiceForm({ order, hideInvoice, cred }: InvoiceFormProps) {
                         <input
                             id="postalCode"
                             name="postalCode"
-                            type="text"
+                            type="number"
                         />
                     </div>
                 </section>

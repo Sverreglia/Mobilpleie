@@ -13,6 +13,7 @@ import no.mobilpleie.backend.invoice.dto.InvoiceDraftLine
 import no.mobilpleie.backend.invoice.dto.InvoiceDraftRequest
 import no.mobilpleie.backend.invoice.dto.ProductResponse
 import no.mobilpleie.backend.invoice.dto.Address
+import no.mobilpleie.backend.invoice.dto.CreateInvoiceRequest
 
 
 
@@ -24,26 +25,16 @@ class InvoiceService(
     private val fikenClient: FikenClient
 ) {
     //Metoden trenger først et objekt av typen OrderResponse
-    fun createDraft(order: OrderResponse): InvoiceResponse {
+    fun createDraft(order: OrderResponse, request: CreateInvoiceRequest): InvoiceResponse {
         val invoiceProducts: List<Long> = order.services.map { service ->
             service.fiken_product_id
         }
         
         //Må først sjekke at ikke disse verdiene er null
-        val customerInfo = order.customer
-            ?: throw RuntimeException("Ordren mangler kundeinformasjon")
-
-        val email = customerInfo.email
-            ?: throw RuntimeException("Kunden mangler e-postadresse")
-
-        val name = customerInfo.name
-            ?: throw RuntimeException("Kunden mangler navn")
-
-        val phone = customerInfo.phone
-            ?: throw RuntimeException("Kunden mangler telefonnummer")
-
-        val address = customerInfo.address
-            ?: throw RuntimeException("Kunden mangler adresse")
+        val email = request.email
+        val name = request.name
+        val phone = request.phone
+        val address = request.address
 
         //Prøver å hente kundenummer fra fiken, hvis ikke opprettes en ny kunde
         val customerId = fikenClient.getCustomerIdByEmail(email)
@@ -56,13 +47,13 @@ class InvoiceService(
                 
                 address = Address(
                     streetAddress = address,
-                    
-                    
+                    postalCode = request.postalCode,
+                    city = request.postalPlace,
                     country = "Norway"
                 ),
                 currency = "NOK",
                 language = "Norwegian",
-                daysUntilInvoicingDueDate = "14",
+                daysUntilInvoicingDueDate = request.daysUntilDueDate.toString(),
                 discount = null
             )
 
@@ -83,7 +74,8 @@ class InvoiceService(
         //Oppretter objektet som skal sendes til fiken
         val invoiceDraftRequest = InvoiceDraftRequest(
             customerId = customerId,
-            daysUntilDueDate = 14,
+            request.daysUntilDueDate,
+            invoiceText = request.invoiceText,
             currency = "NOK",
             type = "invoice",
             lines = invoiceLines

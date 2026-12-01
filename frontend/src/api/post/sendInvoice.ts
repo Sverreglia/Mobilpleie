@@ -1,6 +1,20 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
-export async function createInvoiceDraft(orderId: number, credentials: string): Promise<unknown> {
+interface InvoiceData {
+    name: string;
+    email: string;
+    phone: string;
+    address: string;
+    postalCode: string;
+    postalPlace: string;
+    daysUntilDueDate: number;
+    issueDate: string;
+    invoiceText: string;
+}
+
+
+export async function createInvoiceDraft(orderId: number, credentials: string, data: InvoiceData
+ ): Promise<unknown> {
     console.log(orderId)
     const response = await fetch(
         `${API_URL}/api/invoices`,
@@ -10,7 +24,7 @@ export async function createInvoiceDraft(orderId: number, credentials: string): 
                 "Content-Type": "application/json",
                 Authorization: `Basic ${credentials}`,
             },
-            body: JSON.stringify({ id: orderId }),
+            body: JSON.stringify({ id: orderId, ...data }),
         }
     );
 

@@ -27,6 +27,6 @@ class InvoiceController(
         @RequestBody request: CreateInvoiceRequest
     ) {
 
-        return invoiceApplicationService.createInvoiceDraft(request.id)
+        return invoiceApplicationService.createInvoiceDraft(request)
     }
 }

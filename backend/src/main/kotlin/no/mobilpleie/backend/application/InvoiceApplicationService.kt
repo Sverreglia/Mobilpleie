@@ -7,7 +7,8 @@ import no.mobilpleie.backend.invoice.InvoiceService
 //DTO imports
 import no.mobilpleie.backend.order.dto.OrderResponse
 import no.mobilpleie.backend.order.dto.CreateOrderRequest
-import org.springframework.stereotype.Service
+import org.springframework.stereotype.Service 
+import no.mobilpleie.backend.invoice.dto.CreateInvoiceRequest
 
 
 @Service
@@ -16,13 +17,12 @@ class InvoiceApplicationService (
     private val invoiceService: InvoiceService
 ) {
     
-    fun createInvoiceDraft(orderId: Int) {
-        val order = orderService.getOrder(orderId);
-        invoiceService.createDraft(order)  
-        orderService.setInvoiceCreated(true, orderId)    
-        
-        
-        
+    fun createInvoiceDraft(request: CreateInvoiceRequest) {
+        val order = orderService.getOrder(request.id)
+
+        invoiceService.createDraft(order, request)
+
+        orderService.setInvoiceCreated(true, request.id)
     }
     
 }
