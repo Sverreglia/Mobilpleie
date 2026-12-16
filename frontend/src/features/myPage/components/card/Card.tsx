@@ -1,22 +1,23 @@
 import type React from "react";
 import styles from "./styles.module.css";
 import { type ReactNode } from "react";
+import { NavLink } from "react-router-dom";
 
 interface Props {
     children: ReactNode;
     title: string;
-    onClick: () => void;
+    path: string;
     buttonText: string;
 }
 
-export default function Card({children, title, onClick, buttonText}: Props) {
+export default function Card({children, title, path, buttonText}: Props) {
     return (
         <>
             <div className={styles.container}>  
 
                 <div className={styles.header}>
                    <h2>{title}</h2>
-                   <a onClick={onClick}>{buttonText}</a>     
+                   <NavLink className={styles.link} to={path}>{buttonText} </NavLink>     
                 </div> 
 
                 {/* <div className={styles.childrenContainer}> */}

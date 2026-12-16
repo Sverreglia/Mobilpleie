@@ -1,4 +1,5 @@
 import styles from "./styles.module.css";
+import { Star } from "lucide-react";
 
 export default function Welcome() {
     return (
@@ -8,7 +9,7 @@ export default function Welcome() {
             <div>
                 <small className={styles.small}>God kveld</small>
                 <h2 className={styles.h2}>Lee Trinh</h2>
-                <span className={styles.span}>KundeId: 190</span>
+                <span className={styles.loyalityBadge}><Star fill="black"/>Gull-kunde</span>
                 <span className={styles.span}>Kunde siden september 2026</span>
             </div>
 

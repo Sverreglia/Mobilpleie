@@ -45,6 +45,8 @@
 
 /* Menyknapper */
 .navItem {
+    text-decoration: none;
+    text-transform: capitalize;
     display: flex;
     align-items: center;
     gap: 15px;
@@ -65,7 +67,7 @@
     text-align: left;
 
     cursor: pointer;
-    transition: background 0.2s ease;
+    /* transition: background 0.2s ease; */
 }
 
 .navItem svg {
@@ -87,3 +89,10 @@
 .active:hover {
     background: var(--color);
 }
+
+
+/* @media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+} */

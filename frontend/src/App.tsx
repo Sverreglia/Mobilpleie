@@ -23,8 +23,14 @@ import Contact from './pages/contact/Contact';
 
 
 import MyPageLayout from './pages/myPage/MyPageLayout';
+
 import MyPage from './pages/myPage/MyPage';
 import MyOrders from './pages/myPage/MyOrders';
+import MyProfile from './pages/myPage/MyProfile';
+import MyHistory from './pages/myPage/MyHistory.tsx';
+import MyCars from './pages/myPage/MyCars';
+import MyAgreement from './pages/myPage/MyAgreement';
+
 
 
 
@@ -54,7 +60,11 @@ import MyOrders from './pages/myPage/MyOrders';
                     
                     <Route path="/min-side" element={<MyPageLayout />}>
                         <Route index element={<MyPage />} />
-                        <Route index element={<MyOrders/>}/>
+                         <Route path="historikk" element={<MyHistory />} />
+                        <Route path="biler" element={<MyCars />} />
+                        <Route path="profil" element={<MyProfile />} />
+                        <Route path="avtale" element={<MyAgreement />} />
+                        
                     </Route>
                 </Routes>
                 

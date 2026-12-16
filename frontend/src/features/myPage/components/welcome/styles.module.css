@@ -49,3 +49,20 @@
 .badge .small {
     color: black;
 }
+
+.loyalityBadge {
+    /* border: 1px solid var(--color); */
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    background: gold;
+    color: #0A0A0A;
+    border-radius: 16px;
+    padding: 10px 4px;
+    max-width: 140px;
+    text-decoration: none;
+    margin-bottom: 10px;
+}

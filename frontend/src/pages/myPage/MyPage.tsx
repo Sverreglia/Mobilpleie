@@ -1,5 +1,6 @@
 import Overview from "@/features/myPage/components/overview/Overview";
 import OrderButton from "@/components/orderButton/OrderButton";
+import sidebarLinks from "./sidebarLinks";
 
 import styles from "./styles.module.css";
 
@@ -12,9 +13,13 @@ export default function MyPage() {
             </div>
 
             <Overview
-                showHistory={() => {
-                    console.log("hei");
-                }}
+                homeLink={sidebarLinks.home.path}
+                historyLink={sidebarLinks.history.path}
+                profileLink={sidebarLinks.history.path}
+                carsLink={sidebarLinks.history.path}
+                planLink={sidebarLinks.plan.path
+
+                }
             />
         </>
     );

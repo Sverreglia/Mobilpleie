@@ -5,6 +5,7 @@ import { calculateOrderStats, createStatList } from "./utilities/calculateOrderS
 //Komponenter
 import Stat from "./components/statistick/statistick"
 import Sidebar from "./components/sidebar/sidebar"
+import sidebarLinks from "./data/sidebarLinks";
 import NextOrder from "./components/nextOrder/nextOrder"
 import OrderDetails from "./components/orderDetails/orderDetails"
 import InvoiceDraft from "./components/invoiceDraft/invoiceDraft"
@@ -87,7 +88,10 @@ function DashBoard({ cred }: DashBoardProps) {
             
             <main className={styles.body}>
                 <div className={styles.sidebarWrapper}>
-                    <Sidebar/>
+                    <Sidebar
+                    links={sidebarLinks}
+                    
+                    />
                 </div>
                 
                 {/* <header>

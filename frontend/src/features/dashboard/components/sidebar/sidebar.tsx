@@ -1,13 +1,9 @@
 
 import styles from "./sidebar.module.css";
-import {
-    House,
-    // Mail,
-    // CalendarDays,
-    // Users,
-    // ChartNoAxesCombined,
-    // Package
-} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { NavLink } from "react-router-dom";
+
+
 
 //Kan enten definere interfacec slik, eller hardkode slik det er gjort i props
 // interface SidebarLink {
@@ -19,12 +15,14 @@ interface props {
     links: {
         title: string;
         path: string;
+        icon: LucideIcon;
+        end: boolean;
     }[];
 }
 
 import logo from "@/assets/images/logo/mobilpleielogo.png"
 
-function Sidebar() {
+function Sidebar({links}: props) {
     return (
         <aside className={styles.sidebar}>
 
@@ -34,22 +32,18 @@ function Sidebar() {
             </div>
 
             <nav className={styles.nav}>
+                {links.map((link)=> (
+                    <NavLink key={link.path} end={link.end} to={link.path} className={({ isActive }) =>
+            `${styles.navItem} ${isActive ? styles.active : ""}`
+        }>
+                        <link.icon />
+                        <span>{link.title}</span>
+                    </NavLink>
+                ))}
+                    
+                
 
-                <button className={`${styles.navItem} ${styles.active}`}>
-                    <House />
-                    <span>Bestillinger</span>
-                </button>
-
-                <button className={`${styles.navItem} ${styles.active}`}>
-                    <House />
-                    <span>Kunder</span>
-                </button>
-
-
-                <button className={`${styles.navItem} ${styles.active}`}>
-                    <House />
-                    <span>Vedlikehold</span>
-                </button>
+                
 
                 {/*Knapper under er til videre utvikling */}
 

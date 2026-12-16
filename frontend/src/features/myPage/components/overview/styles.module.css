@@ -7,27 +7,45 @@
 
 
 .container {
-    display: flex;
-    justify-content: center;
+    
+    
     align-items: center;
     padding: 18px 8px;
 }
 
 
+.subtitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+
+.subtleText {
+    font-size: 1.2rem;
+    font-weight: 300;
+}
+
 
 .carButton {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     border: 1.5px solid #e6e6e0;
     border-radius: 999px;
     padding: 8px 12px;
     text-decoration: none;
     font-weight: 700;
-    font-size: .86rem;
+    font-size: 1.6rem;
     background: #FAFAF7;
     cursor: pointer;
+    white-space: nowrap;
+    margin: 5px 0px;
 }
+
+
+
+
 
 .carButton:hover {
     border-color: black;
@@ -49,6 +67,7 @@
 
 .maintanancePlan {
     margin-top: 20px;
+    margin-bottom: 20px;
     border: 1px solid var(--color);
     color: white;
     background: var(--mainBackground);
@@ -56,3 +75,27 @@
     padding: 20px;
 }
 
+
+.actionButton {
+
+}
+
+
+
+
+
+.progressbar {
+    margin-top: 10px;
+     height: 12px;
+    border-radius: 999px;
+    background: #e6e6e0;
+    overflow: hidden;
+}
+
+
+.progressFill {
+    height: 100%;
+    border-radius: 999px;
+    background: #26c0dc;
+    transition: width 0.4s ease;
+}
