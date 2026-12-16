@@ -1,0 +1,37 @@
+.link {
+    background-color: var(--color);
+    padding: 20px 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+    animation: shadowPulse 5s infinite ease-in-out;
+    text-decoration: none;
+    color: white;
+    display: block;
+    transition: all 0.5s ease;
+
+}
+
+.link:hover {
+    background: white;
+    color: var(--color);
+}
+ 
+
+@keyframes shadowPulse {
+  0% {
+    box-shadow: 0 0 0 var(--color);
+  }
+
+  20% {
+    box-shadow: 0 0 50px var(--color);
+  }
+
+  40% {
+    box-shadow: 0 0 0 var(--color);
+  }
+
+  100% {
+    box-shadow: 0 0 0 var(--color);
+  }
+}

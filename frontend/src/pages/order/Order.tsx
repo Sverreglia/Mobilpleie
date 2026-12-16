@@ -32,19 +32,21 @@ function Order() {
     return (
         
         <main className={styles.main}>
+            <section className={styles.servicesContainer}>
+                {/* Tjenesten */}
+                {services.map((service) => (
+                    <ServiceContainer
+                        key={service.id}
+                        service={service}
+                        onSelect={() => {
+                            setIsBookingOpen(true);
+                            setSelectedService(service);
+                        ;
+                        }}
+                    />
+                ))}
+            </section>
             
-            {/* Tjenesten */}
-            {services.map((service) => (
-                <ServiceContainer
-                    key={service.id}
-                    service={service}
-                    onSelect={() => {
-                        setIsBookingOpen(true);
-                        setSelectedService(service);
-                       ;
-                    }}
-                />
-            ))}
             
 
             {/* Bookingvindu */}

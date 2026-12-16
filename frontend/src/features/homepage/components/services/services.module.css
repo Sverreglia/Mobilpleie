@@ -1,0 +1,13 @@
+.section {
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    gap: 40px;
+}
+
+@media (max-width:1250px) {
+    .section {
+        flex-direction: column;
+        padding: 0px 10px;
+    }
+}

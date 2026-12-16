@@ -85,7 +85,7 @@ function DashBoard({ cred }: DashBoardProps) {
         
         <>
             
-            <div className={styles.body}>
+            <main className={styles.body}>
                 <div className={styles.sidebarWrapper}>
                     <Sidebar/>
                 </div>
@@ -212,7 +212,7 @@ function DashBoard({ cred }: DashBoardProps) {
 
                 </section>
         
-        </div>
+        </main>
         
         
             

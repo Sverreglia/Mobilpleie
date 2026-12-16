@@ -1,4 +1,13 @@
 :root {
+    /*Font size*/
+    --font-text: 1.8rem;
+    --font-subtitle: 2.5rem;
+    --font-title: 5.5rem;
+
+
+
+    /*Passer på at skjerm ikke zoomes inn på mobil*/
+    --font-input: 16px;
 
 
     --color: rgb(40, 194, 221);

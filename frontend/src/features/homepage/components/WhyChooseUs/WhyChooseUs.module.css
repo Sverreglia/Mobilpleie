@@ -1,0 +1,112 @@
+
+.section {
+    color: white;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 0px 10px;
+
+}
+
+.textContainer {
+    max-width: 600px;
+    line-height: 32px;
+    font-size: 18px;
+    
+}
+
+.textContainer a {
+    margin-top: 40px;
+}
+
+.textContainer div:last-child {
+    margin-top: 40px;
+}
+
+.h2 {
+    color: var(--color);
+    font-size: 2.5rem;
+    text-transform:uppercase;
+    margin-bottom: 20px;
+}
+
+.h1 {
+    font-size: 5.5rem;
+    font-weight: 500;
+    margin-bottom: 17px;
+    line-height: 5.5rem;
+    text-transform: capitalize;
+}
+
+
+.imageContainer {
+    border-radius: 20px;
+    max-width: 600px;
+    position: relative;
+}
+
+.img {
+    border-radius: 20px;
+    width: 100%;
+}
+
+
+@media (max-width: 1260px) {
+    .section {
+        flex-direction: column;
+        align-items: center;
+    }
+
+
+    .textContainer {
+        max-width: 700px;
+        
+        
+    
+    }
+
+    .imageContainer {
+        max-width: 700px;
+    }
+}
+
+
+.imageContainer {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 255, 255, 0.475),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    animation: shine 17s infinite;
+}
+
+@keyframes shine {
+    0%, 11.76% {
+        left: -100%;
+    }
+    23.53%, 100% {
+        left: 150%;
+    }
+}

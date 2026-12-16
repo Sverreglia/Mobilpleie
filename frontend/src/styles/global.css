@@ -1,16 +1,38 @@
+* {
+    box-sizing: border-box;
+}
+
+
 main {
-    background-image: linear-gradient(to bottom, #020814, #050c1d);
+    
     /* box-sizing: border-box; */
 }
 
 body {
-    background: var(--mainBackground);
+    /* background-image: linear-gradient(to bottom, #020814, #050c1d); */
+    margin: 0;
+    background-image: var(--mainBackground);
     font-family: 'Montserrat', sans-serif;
 }
+
+html {
+    font-size: 62.5%;
+}
+
 
 html,
 body,
 #root {
     min-height: 100%;
     margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+    margin: 0;
+
+}
+
+p {
+    font-size: var(--font-text);
+    line-height: 3.2rem;
 }

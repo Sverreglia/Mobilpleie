@@ -3,7 +3,7 @@ import type { SubmitEvent } from "react";
 import { useState } from "react";
 
 import type { ChangeEvent } from "react";
-import styles from './OrderForm.module.css';
+import styles from "./OrderForm.module.css";
 import { sendBestilling } from "@/api/post/bestillingAPI";
 import { checkRegNummer } from "@/api/get/checkRegNummer";
 import services from "@/data/services"
@@ -12,6 +12,8 @@ import validateForm from "@/features/booking/utilities/validate"
 
 import SubmitButton from "@/features/dashboard/components/actionButton/SubmitButton/SubmitButton";
 import Calendar from "@/features/booking/components/calendar/Calendar"
+
+import Input from "@/components/input/Input"
 
 import {
     // CalendarDays,
@@ -212,8 +214,24 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
             <h2>Bilinformasjon</h2>
             <div className={styles.summaryDivider}></div>
             <p>Skriv registreringsnummer for å fylle ut informasjon</p>
-            <input type='text' name="plate" placeholder='Reg nummmer' maxLength={7} onChange={handleRegnummerChange}></input>
-            <input type="text" name="carModel" placeholder="Bilmodell *" className={styles.carModel} value={carModel.toLowerCase()} onChange={(e) => setCarModell(e.target.value)} />
+            <Input 
+            required={true} 
+            inputText="Regnummer" 
+            type="text" name="plate" 
+            placeholder="Reg nummmer" 
+            maxLength={7} 
+            onChange={handleRegnummerChange}/>
+
+            <Input 
+            type="text" 
+            name="carModel" 
+            placeholder="Bilmodell *" 
+            value={carModel.toLowerCase()} 
+            onChange={(e) => setCarModell(e.target.value)} 
+
+            inputText="Modell"
+            required={true}
+            />
 
             
             
@@ -269,7 +287,7 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
             
             <h2>Kontaktinformasjon</h2>
             <div className={styles.summaryDivider}></div>
-            <div>
+            <div className={styles.contactInputFieldContainer}>
 
                 
 
@@ -280,15 +298,49 @@ function OrderForm({ onClose, selectedService }: OrderFormProps) {
                 
 
                 {/* Melding */}
-                <input type="text" name="name" placeholder="Ola Nordmann *" />
+                <Input 
+                type="text" 
+                name="name" 
+                placeholder="Ola Nordmann *" 
+                inputText="Navn"
+                required={true}
+                />
                 
 
                 {/* Kunde */}
                 
-                <input type="text" name="address" placeholder="Eksempelveien 123 *" />
-                <input type="tel" name="number" placeholder="12345678 *" />
-                <input type="email" name="email" onChange={(e) => setEmail(e.target.value)} placeholder="ola@example.com *" />
-                <input type="text" name="message" placeholder="Melding" />
+                <Input 
+                type="text" 
+                name="address"
+                placeholder="Eksempelveien 123 *" 
+                inputText="Addresse"
+                required={true}
+                />
+
+                <Input 
+                type="tel" 
+                name="number" 
+                placeholder="12345678 *" 
+                inputText="Telefon"
+                required={true}
+                />
+
+                <Input 
+                type="email" 
+                name="email" 
+                onChange={(e) => setEmail(e.target.value)} 
+                placeholder="ola@example.com *" 
+                inputText="Email"
+                required={true}
+                />
+
+                <Input 
+                type="text" 
+                name="message" 
+                placeholder="Melding" 
+                inputText="Melding"
+                required={true}
+                />
 
             </div>
         </div>,

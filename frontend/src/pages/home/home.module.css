@@ -1,0 +1,21 @@
+.main {
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+    color: white;
+}
+
+
+.callToaction {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    line-height: 5rem;
+    font-size: 4rem;
+    font-weight: 700;
+    color: white;
+    text-align: center;
+}
+
+.callToActionContainer {
+    padding: 0px 350px;
+}

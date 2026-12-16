@@ -1,0 +1,64 @@
+.orderButton {
+    width: 200px;
+    margin-top: 40px;
+    
+}
+
+.section {
+    display: flex;
+    justify-content: center;
+    color: white;
+    padding: 0px 40px;
+}
+
+
+.textContainer {
+    max-width: 500px;
+    
+}
+
+.text {
+    font-size: 1.8rem;
+    line-height: 3.2rem;
+}
+
+.title {
+    margin-bottom: 20px;
+    font-size: 5.5rem;
+    font-weight: 600;
+    line-height: 5.9rem;
+}
+
+.imageContainer {
+    max-width: 400px;
+}
+
+.imageContainer img {
+    height: auto;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 10px;
+}
+
+@media (max-width: 1000px) {
+
+    .section {
+        flex-direction: column;
+        gap:40px;
+        align-items: center;
+        padding: 0px 10px;
+    }
+
+    .imageContainer {
+    max-width: 500px;
+    }
+
+    .textContainer {
+        max-width: 100%;
+        
+    }
+    
+
+
+    
+}

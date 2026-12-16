@@ -5,7 +5,7 @@ export const navigation = [
   { href: '/bestill/', label: 'Bestill bilpleie', order: true },
   { href: '/tjenester-priser/', label: 'Priser' },
   { href: '/kontakt/', label: 'Kontakt' },
-  { href: '/referanser-anmeldelser/', label: 'Referanser' },
+  { href: '/referanser-anmeldelser/', label: 'Bedrift' },
   { href: '/om-oss/', label: 'Om oss' }
   
 ];

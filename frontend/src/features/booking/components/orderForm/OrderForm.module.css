@@ -93,7 +93,7 @@ select {
     font-family: inherit;
     color: #172b3a;
     background-color: #fff;
-    border: 1px solid #dce2e9;
+    /* border: 1px solid #dce2e9; */
     border-radius: var(--smallContainerRadius);
     outline: none;
     box-sizing: border-box;
@@ -149,14 +149,9 @@ select {
     transition: all 0.2s ease;
 }
 
-.orderContainer select:hover {
-    border-color: #aeb8c7;
-}
 
-.orderContainer select:focus {
-    border-color: #24bfd5;
-    box-shadow: 0 0 0 3px rgba(36, 191, 213, 0.12);
-}
+
+
 
 /* Placeholder */
 .orderContainer input::placeholder {
@@ -164,11 +159,7 @@ select {
 }
 
 /* Fokus */
-.orderContainer input:focus,
-.orderContainer select:focus {
-    border-color: #24bfd5;
-    box-shadow: 0 0 0 3px rgba(36, 191, 213, 0.12);
-}
+
 
 .orderContainer select {
     margin-bottom: 12px;
@@ -176,9 +167,7 @@ select {
 }
 
 /* Hover */
-.orderContainer input:hover {
-    border-color: #aeb8c7;
-}
+
 
 /* Avstand mellom inputfelt */
 .orderContainer input:not([type="hidden"]) {

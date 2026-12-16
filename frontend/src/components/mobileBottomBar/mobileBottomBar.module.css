@@ -1,0 +1,31 @@
+.container {
+    display: none;
+    background-color: var(--color);
+    
+    justify-content: center;
+    position: fixed;
+    bottom: 0px;
+    font-size: 1.7rem;
+    width: 100%;
+    padding: 10px;
+    gap: 40px;
+}
+
+.container div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.container div a {
+    text-decoration: none;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .container {
+        display: flex;
+    }
+    
+}

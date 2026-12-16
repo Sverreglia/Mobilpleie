@@ -130,7 +130,7 @@
 
 .payment h2 {
     color: #16a34a;
-    font-size: 22px;
+    font-size: 18px;
     margin: 0;
 }
 
@@ -140,6 +140,13 @@
     font-size: 12px;
     font-weight: 700;
 }
+
+.appointmentOrange {
+    color: orange;
+    font-weight: 900;
+    
+}
+
 
 .completed {
     background: var(--greenBackground);

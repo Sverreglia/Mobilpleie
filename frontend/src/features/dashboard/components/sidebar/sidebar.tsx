@@ -9,6 +9,19 @@ import {
     // Package
 } from "lucide-react";
 
+//Kan enten definere interfacec slik, eller hardkode slik det er gjort i props
+// interface SidebarLink {
+//     title: string;
+//     path: string;
+// }
+
+interface props {
+    links: {
+        title: string;
+        path: string;
+    }[];
+}
+
 import logo from "@/assets/images/logo/mobilpleielogo.png"
 
 function Sidebar() {
@@ -25,6 +38,17 @@ function Sidebar() {
                 <button className={`${styles.navItem} ${styles.active}`}>
                     <House />
                     <span>Bestillinger</span>
+                </button>
+
+                <button className={`${styles.navItem} ${styles.active}`}>
+                    <House />
+                    <span>Kunder</span>
+                </button>
+
+
+                <button className={`${styles.navItem} ${styles.active}`}>
+                    <House />
+                    <span>Vedlikehold</span>
                 </button>
 
                 {/*Knapper under er til videre utvikling */}

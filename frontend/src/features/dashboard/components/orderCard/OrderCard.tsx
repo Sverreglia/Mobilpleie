@@ -86,8 +86,10 @@ function OrderCard({ order, setOrderDetails, orderDetails }: OrderCardProps) {
             <div className={styles.time}>
                 <div className={styles.timeInner}>
                     <div className={styles.scheduleItem}>
-                        <CalendarDays size={20} />
-                        <span>{formattedDate}</span>
+                        <CalendarDays size={20} className={order.appointmentAt == null ? styles.appointmentOrange : ""}/>
+                        <span className={order.appointmentAt == null ? styles.appointmentOrange : ""}>
+                            {formattedDate}
+                        </span>
                     </div>
 
                     {/* <div className={styles.scheduleItem}>

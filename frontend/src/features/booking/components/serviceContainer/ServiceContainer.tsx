@@ -1,6 +1,7 @@
 import styles from "./serviceContainer.module.css";
 import type Service from "@/data/Service";
 import { CircleCheck } from "lucide-react";
+import { Link } from "react-router-dom"
 
 
 function ServiceContainer({
@@ -8,7 +9,7 @@ function ServiceContainer({
     onSelect 
 }:  {
     service: Service;
-    onSelect: () => void;
+    onSelect?: () => void;
 }
     
 ) {
@@ -19,11 +20,13 @@ function ServiceContainer({
 
             {/* Bilde og tjenestenavn */}
                 <header className={styles.serviceHeader}>
-                    <img
-                        src={service.imagePath}
-                        alt="Innvendig vask av bil"
-                        className={styles.serviceImage}
-                    />
+                    <div className={styles.imageContainer}>
+                        <img
+                            src={service.imagePath}
+                            alt="Innvendig vask av bil"
+                            className={styles.serviceImage}
+                        />
+                    </div>
 
                     <h2>{service.name}</h2>
                 </header>
@@ -47,7 +50,9 @@ function ServiceContainer({
                 </section>
 
                 {/* Velg tjeneste */}
-                <button
+
+                {onSelect ? (
+                    <button
                     type="button"
                     className={styles.selectButton}
                     onClick={onSelect}
@@ -55,6 +60,14 @@ function ServiceContainer({
                 >
                     Velg tjeneste
                 </button>
+                ): (
+                    <Link to="/bestill" className={styles.selectButton}>
+                        Bestill time
+                    </Link>
+                ) }
+                
+
+                
 
         </article>
     

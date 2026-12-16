@@ -1,0 +1,51 @@
+.section {
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    padding: 0px 10px;
+}
+
+
+
+.image {
+    height: auto;
+    width: 100%;
+    border-radius: 2%;
+    max-width: 500px;
+}
+
+.textContainer .badge {
+    color: var(--color);
+    text-transform: uppercase;
+}
+
+.textContainer {
+    max-width: 500px;
+    
+    height: auto;
+    font-size: 1.8rem;
+    line-height: 3.2rem;
+}
+
+.textContainer h2 {
+    margin-bottom: 20px;
+    font-size: var(--font-title);
+    line-height: var(--font-title);
+}
+
+.textContainer span {
+    text-transform: capitalize;
+    color: var(--color);
+}
+
+@media (max-width:1070px) {
+    .section {
+        flex-direction: column;
+    }
+
+    .imageContainer {
+        order:2;
+    }
+}

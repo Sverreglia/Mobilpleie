@@ -1,0 +1,25 @@
+.container {
+    border-radius: var(--mainRadius);
+    background-color: white;
+    color: black;
+    padding: 20px;
+
+        
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.header h2 {
+    font-size: var(--font-subtitle);
+}
+
+
+/* .childrenContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px 8px;
+} */

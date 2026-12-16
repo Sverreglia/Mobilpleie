@@ -10,6 +10,10 @@
   position: relative;
   z-index: 100;
   background-color: #050c1d;
+
+
+  /* background-color: rgba(0, 0, 0, 0.405);
+  backdrop-filter: blur(20px); */
 }
 
 
@@ -46,7 +50,7 @@
 .navigation li a {
   display: block;
   letter-spacing: 2px;
-  font-size: 1rem;
+  font-size: 1.6rem;
   font-weight: 400;
 
   color: var(--textcolor, white);

@@ -49,7 +49,7 @@ const services: Service[] = [
             "Støvsuging",
             "Utvendig håndvask",
             "Vask av felger og dekk",
-            "Lakkbeskyttelse"
+            "Premium våtvoks"
         ],
         imagePath: insideOutImage,
         upgradeFrom: [],
@@ -114,7 +114,7 @@ const services: Service[] = [
             "Håndvask",
             "Vask av felger og dekk",
             "Dekkshine",
-            "Lakkbeskyttelse"
+            "Premium Våtvoks"
         ],
         imagePath: exteriorImage,
         upgradeFrom: [],

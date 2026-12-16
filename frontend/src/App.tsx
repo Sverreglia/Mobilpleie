@@ -3,17 +3,28 @@
     import Header from './components/header/Header';
     import Footer from './components/footer/Footer';
 
+    import MobileBottomBar from './components/mobileBottomBar/MobileBottomBar';
+
     import Order from './pages/order/Order';
 
     import Home from './pages/home/home';
 
     import Admin from './pages/admin/Admin';
 
+    import About from "./pages/about/about"
+
     import BookingSuccess from './pages/BookingSuccess/BookingSuccess';
 
     import './styles/variables.css'
     import './styles/fonts.css';
     import './App.css'
+import Price from './pages/price/Price';
+import Contact from './pages/contact/Contact';
+
+
+import MyPageLayout from './pages/myPage/MyPageLayout';
+import MyPage from './pages/myPage/MyPage';
+import MyOrders from './pages/myPage/MyOrders';
 
 
 
@@ -21,26 +32,40 @@
     const location = useLocation();
     const isAdmin = location.pathname.startsWith("/admin");
     const isBookingSuccess = location.pathname.startsWith("/bekreftelse");
+    const isMyPage = location.pathname.startsWith("/min-side");
+
 
 
     return (
         <>
-            {!isAdmin && !isBookingSuccess && <Header />}
+            {!isMyPage && !isAdmin && !isBookingSuccess && <Header />}
 
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/bestill/" element={<Order />} />
-                    <Route path="/tjenester-priser/" element={<Home />} />
-                    <Route path="/kontakt/" element={<Home />} />
+                    <Route path="/tjenester-priser/" element={<Price />} />
+                    <Route path="/kontakt/" element={<Contact />} />
                     <Route path="/referanser-anmeldelser/" element={<Home />} />
-                    <Route path="/om-oss/" element={<Home />} />
+                    <Route path="/om-oss/" element={<About />} />
 
                     <Route path="/bekreftelse/" element={<BookingSuccess />} />
 
                     <Route path="/admin/" element={<Admin />} />
+                    
+                    <Route path="/min-side" element={<MyPageLayout />}>
+                        <Route index element={<MyPage />} />
+                        <Route index element={<MyOrders/>}/>
+                    </Route>
                 </Routes>
+                
+            {!isMyPage && !isAdmin && !isBookingSuccess && 
+            <>
 
-            {!isAdmin && !isBookingSuccess && <Footer />}
+                <MobileBottomBar/>
+                <Footer />
+            
+            </>
+            }
         </>
         );
     }
