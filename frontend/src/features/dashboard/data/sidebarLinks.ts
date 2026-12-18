@@ -9,19 +9,19 @@ const sidebarLinks = [
     },
     {
         title: "Bestillinger",
-        path: "/admin/bestillinger",
+        path: "/admin",
         icon: CalendarCheck,
         end: false
     },
      {
         title: "Kunder",
-        path: "/admin/kunder",
+        path: "/admin",
         icon: House,
         end: false
     },
      {
         title: "Vedlikehold",
-        path: "/admin/maintanance",
+        path: "/admin",
         icon: ShieldCheck,
         end: false
     }

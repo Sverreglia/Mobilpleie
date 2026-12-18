@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innlogging - Mobilpleie</title>
+</head>
+
+<body style="
+    margin: 0;
+    padding: 20px 0;
+    background-color: #f7f7f7;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111;
+">
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0"
+       style="background-color:#f7f7f7;">
+    <tr>
+        <td align="center" style="padding:0 10px;">
+
+            <table width="100%" cellpadding="0" cellspacing="0" border="0"
+                   style="
+                       max-width:600px;
+                       background:#ffffff;
+                       border:1px solid #e5e7eb;
+                       border-radius:8px;
+                   ">
+                <tr>
+                    <td style="padding:24px;">
+
+                        <!-- Logo -->
+                        <img
+                            src="https://mobilpleie.no/images/logo/logo-gjennomsiktig.png"
+                            width="110"
+                            alt="Mobilpleie"
+                            style="display:block; border:0; margin-bottom:30px;"
+                        >
+
+                        <!-- Content -->
+                        <h2 style="font-size:22px; color:#111;">
+                            Her er din innloggingslenke!
+                        </h2>
+
+                        <p style="font-size:14px; color:#555; line-height:1.6;">
+                            Klikk på knappen nedenfor for å logge inn på
+                            din kundekonto hos Mobilpleie.
+                        </p>
+
+                        <!-- Login button -->
+                        <table cellpadding="0" cellspacing="0" border="0"
+                               style="margin:25px 0;">
+                            <tr>
+                                <td style="
+                                    background:rgb(40,194,221);
+                                    border-radius:6px;
+                                ">
+                                    <a th:href="${loginLink}"
+                                       style="
+                                           display:inline-block;
+                                           padding:14px 24px;
+                                           color:#ffffff;
+                                           font-size:15px;
+                                           font-weight:700;
+                                           text-decoration:none;
+                                       ">
+                                        Logg inn
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <p style="font-size:13px; color:#777; line-height:1.6;">
+                            Lenken er gyldig i 15 minutter og kan kun brukes én gang.
+                        </p>
+
+                        <p style="font-size:13px; color:#777;">
+                            Hvis du ikke har bedt om denne innloggingslenken,
+                            kan du se bort fra denne e-posten.
+                        </p>
+
+                        <hr style="border:0; border-top:1px solid #e5e7eb; margin:25px 0;">
+
+                        <p style="font-size:12px; color:#9ca3af;">
+                            Med vennlig hilsen,<br>
+                            <strong>Lia Mobilpleie</strong>
+                        </p>
+
+                    </td>
+                </tr>
+            </table>
+
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

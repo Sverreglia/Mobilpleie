@@ -248,6 +248,18 @@ class OrderService (
     fun setInvoiceCreated(bool: Boolean, orderId: Int) {
         orderRepository.setInvoiceCreated(bool, orderId)
     }
+
+
+
+
+
+    fun getCustomerOrders(
+        id: Int
+    ): List<OrderResponse> {
+
+        val orderRows: List<OrderProjection> = orderRepository.getCustomerOrders(id)
+        return mapOrderRowsToResponse(orderRows)
+    }
 }
 
 

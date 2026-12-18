@@ -123,6 +123,17 @@ class SecurityConfig {
                         "/api/emails/tracking/**"
                     ).permitAll()
 
+                    .requestMatchers(
+                        HttpMethod.POST,
+                        "/api/customer-auth/request"
+                    ).permitAll()
+
+                    // Kundeordre – token valideres manuelt i controlleren
+                    .requestMatchers(
+                        HttpMethod.GET,
+                        "/api/customer/orders"
+                    ).permitAll()
+
                     // Alle andre ordreoperasjoner krever ADMIN
                     .requestMatchers(
                         "/api/orders",
@@ -140,6 +151,7 @@ class SecurityConfig {
                         "/api/emails/**"
                     ).hasRole("ADMIN")
 
+                    .requestMatchers("/error").permitAll()
                     // Alle endepunkter som ikke er definert over, avvises
                     .anyRequest().denyAll()
             }

@@ -4,6 +4,7 @@ import Welcome from "@/features/myPage/components/welcome/Welcome"
 import Button from "@/features/myPage/components/button/Button"
 
 import { Car, Star } from "lucide-react";
+import type Order from "@/features/dashboard/types/Order";
 
 interface props {
     homeLink: string;
@@ -11,13 +12,16 @@ interface props {
     carsLink: string;
     profileLink: string;
     planLink: string;
+    order: Order
 }
 
-export default function Overview({historyLink, carsLink, planLink}: props) {
+export default function Overview({historyLink, carsLink, planLink, order}: props) {
     return (
         <>
             <div>
-                <Welcome/>
+                <Welcome
+                customerName={order.customer.name}
+                />
 
 
 

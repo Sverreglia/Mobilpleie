@@ -13,6 +13,10 @@ import org.thymeleaf.TemplateEngine
 import org.thymeleaf.context.Context
 import java.util.UUID
 
+
+//DTO
+// import no.mobilpleie.backend.customer.dto.loginResponse
+
 @Service
 class EmailService(
     private val templateEngine: TemplateEngine,
@@ -83,6 +87,46 @@ class EmailService(
     fun trackEmailOpen(token: String) {
         emailRepository.updateEmailStatus(token)
     }
+
+
+    
+    @Transactional
+    fun sendLogin(token: String, email: String) {
+
+        val loginLink = "http://localhost:5173/min-side?token=$token"
+
+        val context = Context()
+        context.setVariable("loginLink", loginLink)
+
+        val htmlContent = templateEngine.process("login", context)
+
+        val headers = HttpHeaders().apply {
+            contentType = MediaType.APPLICATION_JSON
+            setBearerAuth(resendApiKey)
+        }
+
+        val body = mapOf(
+            "from" to "Mobilpleie <kontakt@mobilpleie.no>",
+            "to" to listOf(email),
+            "subject" to "Her er din innlogging til Mobilpleie",
+            "html" to htmlContent
+        )
+
+        val request = HttpEntity(body, headers)
+
+        restTemplate.postForEntity(
+            "https://api.resend.com/emails",
+            request,
+            String::class.java
+        )
+    }
+
+
+
+
+
+
+
 
     private fun sendHtmlEmail(
         order: OrderResponse,

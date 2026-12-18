@@ -20,9 +20,10 @@ import type Order from "./types/Order"
 
 type DashBoardProps = {
     cred: string;
+    logout: ()=>void;
 };
 
-function DashBoard({ cred }: DashBoardProps) {
+function DashBoard({ cred, logout }: DashBoardProps) {
     
     
     const [filter, setFilter] = useState("upcoming");
@@ -90,6 +91,7 @@ function DashBoard({ cred }: DashBoardProps) {
                 <div className={styles.sidebarWrapper}>
                     <Sidebar
                     links={sidebarLinks}
+                    logout={logout}
                     
                     />
                 </div>

@@ -275,8 +275,89 @@ interface OrderRepository : JpaRepository<OrderEntity, Int> {
         @Param("bool") bool: Boolean,
         @Param("orderId") orderId: Int
     )
+
+
+
+
+    //MIN SIDE SPØRRINGER ---------------------------------------------
+
+    @Query(
+        value = """
+                SELECT
+            -- Ordre
+            o.id AS order_id,
+            o.created_at AS order_created_at,
+            o.car_model,
+            o.car_size,
+            o.status AS order_status,
+            o.discount,
+            o.notes,
+            o.appointment_at,
+            o.service_address,
+            o.invoice_created,
+
+            -- Kunde
+            c.id AS customer_id,
+            c.name AS customer_name,
+            c.phone_number AS customer_phone,
+            c.email AS customer_email,
+            c.address AS customer_address,
+
+            -- Tjenester
+            s.description as description,
+            sp.fiken_product_id AS fiken_product_id,
+            sp.id AS service_price_id,
+            sp.price AS service_price,
+            sp.duration_minutes,
+            s.id AS service_id,
+            s.name AS service_name,
+
+            -- E-post
+            se.id AS sent_email_id,
+            se.status AS email_status,
+            et.id AS email_template_id,
+            et.name AS email_template_name,
+            eo.opened_at AS email_opened_at
+
+        FROM orders AS o
+
+        LEFT JOIN customers AS c
+            ON o.customer_id = c.id
+
+        LEFT JOIN order_items AS oi
+            ON o.id = oi.order_id
+
+        LEFT JOIN service_prices AS sp
+            ON oi.service_price_id = sp.id
+
+        LEFT JOIN services AS s
+            ON sp.service_id = s.id
+
+        LEFT JOIN sent_emails AS se
+            ON o.id = se.order_id
+
+        LEFT JOIN email_templates AS et
+            ON se.email_template_id = et.id
+
+        LEFT JOIN email_opened AS eo
+            ON se.id = eo.sent_email_id
+
+        where c.id = :customerId
+
+        """,
+
+        nativeQuery = true
+    )
+    fun getCustomerOrders(@Param("customerId") customerId: Int ): List<OrderProjection>
     
     
 
 }
 //Objekt opprettes til denne som siste steg før sending til database, definerer som entity da denne dataten vil være lik som tabell i database
+
+
+
+
+
+
+

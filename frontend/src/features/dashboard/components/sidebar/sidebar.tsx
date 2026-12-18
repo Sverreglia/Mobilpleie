@@ -1,6 +1,6 @@
 
 import styles from "./sidebar.module.css";
-import type { LucideIcon } from "lucide-react";
+import { LogOut, type LucideIcon } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 
@@ -18,11 +18,12 @@ interface props {
         icon: LucideIcon;
         end: boolean;
     }[];
+    logout: ()=>void;
 }
 
 import logo from "@/assets/images/logo/mobilpleielogo.png"
 
-function Sidebar({links}: props) {
+function Sidebar({links, logout}: props) {
     return (
         <aside className={styles.sidebar}>
 
@@ -39,7 +40,12 @@ function Sidebar({links}: props) {
                         <link.icon />
                         <span>{link.title}</span>
                     </NavLink>
+
+                    
                 ))}
+                <button className={`${styles.navItem} ${styles.active}`} onClick={logout}>
+                    <LogOut/>Logg ut
+                </button>
                     
                 
 

@@ -23,11 +23,9 @@ function Admin() {
 
     return (
         <>
-            <button onClick={handleLogout}>
-                Logg ut
-            </button>
+            
 
-            <DashBoardStats cred={credentials} />
+            <DashBoardStats cred={credentials} logout={handleLogout} />
         </>
     );
 }

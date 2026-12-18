@@ -2,7 +2,8 @@
     display: grid;
     grid-template-columns: 250px minmax(0, 1fr);
     background-color: white !important;
-    height: 100vh;
+    height: 100%;
+    min-height: 100vh;
 }
 
 
@@ -56,10 +57,12 @@
     padding: 10px;
     border-radius: var(--mainRadius);
     color: var(--grey);
+    font-weight: 900;
+    font-size: 1.6rem;
 }
 
 .buttonActive {
-    background-color: var(--activeBlue);
+    background-color: var(--color);
     color: white;
 }
 
