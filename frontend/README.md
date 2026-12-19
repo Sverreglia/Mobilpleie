@@ -1,3 +1,17 @@
+# Utvidelse av frontend
+Hver /pages/side bygges opp m.h.a komponenter fra feature mappen.
+Hvordan komponentene skal plasseres skjer via styling.module.css til siden.
+
+Komponenter som brukes over flere funksjonsområder legges i /src/components mappe med relevant navn
+Komponenter som kunn brukes av en side legges i /feature/side mappe 
+
+#Komponentstruktur
+Hver komponent har egen mappe med tsx. fil og egen styling: styling.module.css
+
+# Ved importering av komponenter: 
+Bruk @/ - da dette er definert som /src - mappen under utvikling og produksjon.
+
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
